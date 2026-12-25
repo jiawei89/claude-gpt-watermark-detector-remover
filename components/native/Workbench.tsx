@@ -579,20 +579,22 @@ export default function Workbench({
               spellCheck={false}
             />
             {countRow}
+            <div className="wm-actions">
+              <button
+                type="button"
+                className="wm-btn wm-primary"
+                data-jtbd-action="detect"
+                onClick={runDetect}
+              >
+                {sourceReady ? s.detectReady : s.detectNotReady}
+              </button>
+            </div>
             <div data-capability="clean-uploaded-file" data-operation="tool-spec" data-state={cState} data-jtbd={s.jtbdClean}>
               {dropZone(false)}
               <div className="wm-actions">
                 <button
                   type="button"
                   className="wm-btn wm-primary"
-                  data-jtbd-action="detect"
-                  onClick={runDetect}
-                >
-                  {sourceReady ? s.detectReady : s.detectNotReady}
-                </button>
-                <button
-                  type="button"
-                  className="wm-btn wm-secondary"
                   data-jtbd-action="clean"
                   onClick={() => runClean(false)}
                 >
