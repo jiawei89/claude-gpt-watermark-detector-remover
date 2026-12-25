@@ -402,7 +402,6 @@ a:hover { color: var(--accent-deep); }
   font-weight: 700;
   font-size: 0.82rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   padding: 6px 14px;
   border-radius: 999px;
   border: 2.5px solid var(--secondary);

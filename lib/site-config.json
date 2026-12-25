@@ -1588,5 +1588,8 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-GS66M2C9JV"
   }
 }
