@@ -1,0 +1,44 @@
+{
+  "title": "Privacy Policy – Claude GPT Watermark Detector Remover",
+  "description": "How Claude GPT Watermark Detector Remover handles your text: free detection and cleanup run in your browser and never upload; cloud rewording sends input to this site's server.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy states what happens to the text you paste here, for the two ways the product works. It was written to be read, not to be skimmed past.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "accounts-payments",
+      "title": "Accounts and payments",
+      "body": "Buying Pro or a credit pack creates an account tied to your checkout email so your allowance and credits can be tracked. Payment details are handled by our payment processor and never reach this site's own storage."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "body": "The site counts page views and tool usage in aggregate to know what works. These counts are not linked to the text you process."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the policy changes in a way that matters, the change is dated at the top of this page. Continued use after a change means you accept the updated policy."
+    },
+    {
+      "id": "free-use",
+      "title": "Free use: on your device",
+      "body": "Detection and cleanup run entirely in your browser. The text you paste or the .txt or .md file you drop is processed on your own device and is never uploaded to this site or anyone else. When you close the page, it is gone."
+    },
+    {
+      "id": "paid-cloud",
+      "title": "Paid cloud rewriting",
+      "body": "Deep rewording on a paid plan or credit pack sends your input to this site's server so a stronger cloud model can process it. Inputs are used to produce your result, to meter your allowance, and are deletable on request through the contact page. They are not sold or shared for advertising."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy – Claude GPT Watermark Detector Remover"
+  }
+}

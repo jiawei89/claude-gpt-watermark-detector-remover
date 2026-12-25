@@ -1,0 +1,193 @@
+{
+  "title": "Claude / GPT Watermark Detector & Remover – Free & Online",
+  "description": "Free Claude / GPT watermark detector & remover. Paste text, see every hidden marker with its code point, clean it on your device, and re-check until it is clean.",
+  "h1": "Claude / GPT Watermark Detector & Remover",
+  "heroText": "Paste your text, run a free check, clean what it finds, and re-check until the report comes back clean. The free check and cleanup run entirely on your own device: no sign-up, no daily count, and your text never leaves your browser. A deeper cloud rewrite is available on the paid plans.",
+  "ctas": [
+    {
+      "label": "Check my text now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Detect only",
+      "href": "/detector/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-gets-detected",
+      "title": "What the check finds",
+      "body": "Four kinds of text watermark signal, each reported on its own line.",
+      "items": [
+        {
+          "title": "Invisible characters",
+          "body": "Zero-width and direction marks such as U+200B, U+200C, U+200D and U+FEFF, with each one's code point, count and position in your text."
+        },
+        {
+          "title": "Leftover markup",
+          "body": "Assistant-style artifacts that survive a copy and paste, reported the same way."
+        },
+        {
+          "title": "Stylistic signals",
+          "body": "Patterns that give AI generated text away, such as em-dash density and repeated AI-flavored phrasing."
+        },
+        {
+          "title": "A confidence verdict",
+          "body": "Each finding carries a detection confidence level, so you can tell a single stray character from a systematic watermark pattern."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps, one loop, and an honest verdict at the end. The need is real: a [public forum thread](https://www.reddit.com/r/ChatGPT/comments/1fnn0r1/openai_are_you_gonna_release_a_text_watermarking/) asking OpenAI for exactly this tool drew 527 upvotes and 557 comments of people who wanted it, and a [separate thread](https://www.reddit.com/r/OpenAI/comments/1iymo4u/how_to_get_rid_of_the_new_chatgpt_watermarks/) on removing the watermarks drew 85 comments.",
+      "steps": [
+        {
+          "title": "Paste or drop a file",
+          "body": "Paste text or upload a .txt or .md file. Nothing is uploaded for the free check; the file is read in your browser."
+        },
+        {
+          "title": "Detect",
+          "body": "The tool scores every finding with its code point, count, position and a confidence verdict, so you can verify each line yourself."
+        },
+        {
+          "title": "Clean",
+          "body": "A deterministic cleanup strips the flagged artifacts, and deeper signature-targeted text rewriting rephrases what a character strip cannot fix."
+        },
+        {
+          "title": "Re-check",
+          "body": "The same detector runs on the cleaned result. If anything survives, the report says so plainly instead of claiming success."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Honest limits",
+      "body": "What this tool can and cannot tell you.",
+      "items": [
+        {
+          "title": "It checks text, not authorship",
+          "body": "A clean report means the flagged artifacts are gone. It is not a general AI detector and cannot prove who or what wrote the text."
+        },
+        {
+          "title": "It does not promise a clean result",
+          "body": "If the re-check still finds signals, the tool labels the result not yet clean rather than overstating it."
+        },
+        {
+          "title": "Free covers detection and cleanup",
+          "body": "Deep cloud rewriting is a paid feature; the free check and cleanup stay on your device. On-device AI text analysis is established practice, as the [open-source WebLLM project](https://github.com/mlc-ai/web-llm) shows, and this check follows the same principle: the work happens where your text already is."
+        }
+      ]
+    },
+    {
+      "id": "start-clean",
+      "title": "Start with a check",
+      "body": "Run your text through the checker above; the full removal loop lives on the remover page.",
+      "items": [
+        {
+          "title": "Remove a watermark now",
+          "body": "Head to the [GPT & Claude watermark remover](/remover/) for the full clean-and-recheck loop, or the [detector only](/detector/) if you just want the report."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How can I tell if Claude wrote a piece of text?",
+      "answer": "No tool can prove authorship, and none should claim to. What you can check is whether the text carries a text watermark: hidden zero-width characters, leftover assistant markup, or the stylistic fingerprints AI models tend to leave. Paste the text above and read the per-finding report; each line names the exact code point and position, so you can verify the finding yourself instead of trusting a score."
+    },
+    {
+      "question": "Does my text get uploaded anywhere?",
+      "answer": "For the free check and cleanup, no. Everything runs in your browser on your own device, and your text never leaves it. Only the paid cloud rewrite sends your text to the site's server, because that step needs a stronger cloud model."
+    },
+    {
+      "question": "What is a zero-width character?",
+      "answer": "An invisible Unicode code point, such as U+200B or U+FEFF, that occupies no visible space but can carry a watermark algorithm's hidden pattern. Paste watermarked text into a plain editor and you will not see it; the detector lists every occurrence with its code point, count and position so you can see exactly where it sits."
+    },
+    {
+      "question": "Why does the re-check sometimes say not yet clean?",
+      "answer": "Because the honest answer is more useful than a green light. Some signals are stylistic rather than mechanical, so a cleanup cannot always erase them. When the re-check finds anything left, the report labels the result not yet clean and shows what remains. On the remover page the same loop continues until the report is clean, with a paid cloud rewrite for the harder cases."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Not for anything on this page. The check and cleanup are free, run on your device, and ask for no sign-in at any point. An account only comes with buying a paid plan for cloud rewriting, and even then the free path stays open. Questions about a report you got? The [contact page](/contact/) form is the way in."
+    },
+    {
+      "question": "What do the paid plans add?",
+      "answer": "One thing: deep signature-targeted rewriting in the cloud, beyond what a character strip can fix locally, followed by the same automatic re-check. The free device path keeps covering detection and cleanup. Exact prices, allowances and the credit pack are listed on the [pricing page](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Claude GPT Watermark Detector Remover",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free online detector and remover for hidden text watermark artifacts in Claude and GPT output, with per-finding code point reports and a clean re-check.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I tell if Claude wrote a piece of text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No tool can prove authorship. You can check whether the text carries a text watermark: hidden zero-width characters, leftover assistant markup, or stylistic fingerprints AI models tend to leave, each reported with its exact code point and position."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my text get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For the free check and cleanup, no: everything runs in your browser. Only the paid cloud rewrite sends your text to the site's server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a zero-width character?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An invisible Unicode code point such as U+200B or U+FEFF that occupies no visible space but can carry a watermark algorithm's hidden pattern."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the re-check sometimes say not yet clean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some signals are stylistic rather than mechanical, so cleanup cannot always erase them; the report labels those results not yet clean and shows what remains."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not for the check and cleanup: they are free, run on your device and need no sign-in. An account only comes with a paid plan for cloud rewriting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the paid plans add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Deep signature-targeted rewriting in the cloud with the same automatic re-check; prices and allowances are on the pricing page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

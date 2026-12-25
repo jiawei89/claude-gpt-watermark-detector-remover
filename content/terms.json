@@ -1,0 +1,44 @@
+{
+  "title": "Terms of Service – Claude GPT Watermark Detector Remover",
+  "description": "The terms of use for Claude GPT Watermark Detector Remover: what the service provides, what you may process with it, billing and cancellation.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Claude GPT Watermark Detector Remover. By using the site or buying a plan, you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "The site provides an on-device watermark detector and remover for text, free of charge, and a paid cloud rewriting service that deeply rewrites flagged text. The free tool is provided as it is; the paid plans deliver the features and allowances listed on the pricing page."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you may process",
+      "body": "You may process text you have the right to edit. You may not use the service to help pass off AI-generated text as human-authored where that would violate a rule you are bound by, such as an academic-integrity policy or a publication's disclosure requirements. The tool reports its findings honestly, including when a text is not yet clean."
+    },
+    {
+      "id": "no-guarantee",
+      "title": "No guarantee of detector results",
+      "body": "The verified-clean label means this site's own detector found nothing significant left. Third-party AI detectors use different methods and may disagree. The service does not promise a specific outcome in any third-party system."
+    },
+    {
+      "id": "billing",
+      "title": "Billing, cancellation and refunds",
+      "body": "Pro charges monthly or yearly as chosen at checkout; pack credits are one-time purchases and never expire. You can cancel anytime and keep access to the end of the paid period. Refunds follow the 14-day money-back guarantee stated on the pricing page."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The service is provided as it is, without warranties beyond what these terms and applicable law require. To the extent the law allows, the site's liability for any claim is limited to the amount you paid it in the twelve months before the claim."
+    },
+    {
+      "id": "contact-terms",
+      "title": "Questions about these terms",
+      "body": "Write through the message form on the contact page. Questions about a charge are answered within the refund window described above."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service – Claude GPT Watermark Detector Remover"
+  }
+}

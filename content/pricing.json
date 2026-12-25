@@ -1,0 +1,192 @@
+{
+  "title": "Plans & Pricing – Claude GPT Watermark Detector Remover",
+  "description": "Use the detector and remover free in your browser, no sign-up needed. Pro adds deep cloud rewording at 380 generations a month for $5/month, or $50/year. One-time credit packs from $2.99.",
+  "h1": "Plans & Pricing",
+  "heroText": "Free detection and cleanup run on your own device with no sign-in and no count. You pay only when you want a long document deeply reworded by a stronger cloud model. Pick a monthly plan, a yearly plan, or a one-time credit pack; cancel anytime.",
+  "ctas": [
+    {
+      "label": "Start free in the browser",
+      "href": "/remover/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every plan includes the free browser tool. Paid choices add deep cloud rewriting: a stronger cloud model rewrites flagged text with more nuance than the on-device pass, for long documents and stubborn drafts.",
+      "items": [
+        {
+          "title": "Free – $0",
+          "body": "The full watermark detector and remover in your browser. On-device cleanup, findings report, re-check label and export. No sign-up, no daily limit, nothing uploaded."
+        },
+        {
+          "title": "Pro – $5 / month",
+          "body": "380 cloud generations a month. Deep rewording of long documents through a stronger cloud model, with before-and-after comparison scoring. Cancel anytime."
+        },
+        {
+          "title": "Pro yearly – $4.17 / month",
+          "body": "Same 380 cloud generations a month, billed $50 yearly instead of $60. Save 17%. Cancel anytime; the plan runs to the end of the paid year."
+        },
+        {
+          "title": "Credit pack – $2.99 once",
+          "body": "95 cloud generations once, credited to your account. Pack credits never expire. No subscription, no renewal."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "One sentence per row; everything the plans share is listed above.",
+      "table": {
+        "caption": "Free, Pro and credit pack side by side",
+        "columns": [
+          "What you get",
+          "Free",
+          "Pro monthly",
+          "Pro yearly",
+          "Credit pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$5 / month",
+              "$50 / year ($4.17 / month)",
+              "$2.99 once"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "On-device detection and cleanup",
+              "Included",
+              "Included",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "device",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "Cloud generations",
+              "None (sold separately)",
+              "380 / month",
+              "380 / month",
+              "95, never expire"
+            ],
+            "status": "working",
+            "recordKey": "gens",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "Deep cloud rewording",
+              "Not included",
+              "Included",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "cloud",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "Credits expiry",
+              "—",
+              "Reset each month",
+              "Reset each month",
+              "Never expire"
+            ],
+            "status": "working",
+            "recordKey": "expiry",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "Best for",
+              "Everyday cleanup",
+              "Ongoing projects",
+              "Long projects, 2 months free",
+              "One-off jobs"
+            ],
+            "status": "working",
+            "recordKey": "fit",
+            "observedAt": "2026-12-25"
+          }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, answered once here."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a free trial of cloud rewriting?",
+      "answer": "No. Free use is the complete on-device tool, and cloud generations are sold, not sampled. The cheapest way to try cloud rewriting is the $2.99 credit pack, which you can buy once with no subscription."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Claude GPT Watermark Detector Remover",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "5",
+            "priceCurrency": "USD",
+            "description": "380 cloud generations a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "50",
+            "priceCurrency": "USD",
+            "description": "380 cloud generations a month, billed yearly"
+          },
+          {
+            "@type": "Offer",
+            "name": "Credit pack",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "description": "95 cloud generations, never expire"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro carries a 14-day money-back guarantee: write to us through the contact page within 14 days of a charge and we refund it in full. Credit packs are refundable within 14 days if fewer than 10 credits are used."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Cookie Policy – Claude GPT Watermark Detector Remover",
+  "description": "How this site uses cookies: essential cookies only, plus privacy-friendly analytics. Your pasted text is never stored in a cookie.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "This site uses as few cookies as possible. The free watermark remover runs entirely in your browser: the text you paste or upload stays on your device and is never sent to us or written into any cookie."
+    },
+    {
+      "id": "essential-cookies",
+      "title": "Essential cookies",
+      "body": "If you buy a plan, a short-lived session cookie keeps you signed in and a cookie remembers that you closed a notice. These cookies do not track you and cannot be turned off without breaking sign-in."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "body": "We count page visits with privacy-friendly, cookie-light analytics so we know which pages help people find the tool. The analytics never receive the text you paste, and the reports show no personal profile of you."
+    },
+    {
+      "id": "paid-cloud-use",
+      "title": "Cloud text rewriting on paid plans",
+      "body": "The paid plan adds a stronger cloud model for deeper text rewriting. A cloud generation sends the text you submit to our server so the model can rewrite it there. Free detection and cleanup never leave your device."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you put my text in cookies?",
+      "answer": "No. Cookies on this site hold only session and preference data. Pasted text is processed on your device and never stored in a cookie, and it is not uploaded unless you run a paid cloud generation."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy"
+  }
+}

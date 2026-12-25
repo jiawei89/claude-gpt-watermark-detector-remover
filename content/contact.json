@@ -1,0 +1,56 @@
+{
+  "title": "Contact & Support – Claude GPT Watermark Detector Remover",
+  "description": "Questions about a detection result, a cleaned file, billing or your data? Write to the site's owner through the message form on this page.",
+  "h1": "Contact & Support",
+  "heroText": "Write to the owner of Claude GPT Watermark Detector Remover through the message form on this page. Tell us what you were working on and include the details below, and you will get a reply on your next working day.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include in your message",
+      "body": "The more specific your message, the faster it can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the text you ran, the finding or label you got, and what you expected instead. The findings report attached to your export is the fastest way to show this."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and where you got stuck. Requests shape what gets built next."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "Include the plan or pack you bought and roughly when. Refund requests are answered within the 14-day guarantee described on the pricing page."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed. Cloud-rewriting inputs are deletable on request; free on-device work never leaves your browser in the first place."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Clear limits, so your message lands in the right place.",
+      "items": [
+        {
+          "title": "Guaranteed passes on third-party AI detectors",
+          "body": "The tool cleans the artifacts it checks for and labels its own re-check. It cannot promise a result in someone else's detector, and support cannot tune your text for one."
+        },
+        {
+          "title": "Academic-integrity disputes",
+          "body": "If a school or publisher has flagged your work, this site's findings report may inform your own understanding, but the decision sits with them."
+        },
+        {
+          "title": "Legal advice on AI-generated content",
+          "body": "Questions about copyright, disclosure rules or platform policies need a professional in your jurisdiction."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact & Support – Claude GPT Watermark Detector Remover"
+  }
+}

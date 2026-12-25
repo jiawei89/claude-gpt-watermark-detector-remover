@@ -1,0 +1,84 @@
+{
+  "title": "Refund Policy – Claude GPT Watermark Detector Remover",
+  "description": "Our refund promise: 14 days, no questions asked, on your first subscription charge. How to cancel and how to get a refund.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Contact support",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "refund-promise",
+      "title": "Our refund promise",
+      "body": "Every plan carries a 14-day money-back guarantee on your first charge. If the tool does not do what you expected — say the chatgpt watermark cleanup missed artifacts you wanted removed, or a paid rewrite still does not read as clean text — write to us within 14 days of paying and we refund that payment in full."
+    },
+    {
+      "id": "plans",
+      "title": "Plans and what is refundable",
+      "body": "The refund rules differ by plan type, because a subscription renews and a one-time pack does not.",
+      "table": {
+        "caption": "Refund rules by plan",
+        "columns": [
+          "Plan",
+          "Price",
+          "Refund rule"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro monthly",
+              "$5 a month",
+              "First charge refundable within 14 days; later months refundable within 14 days if unused"
+            ],
+            "status": "working",
+            "recordKey": "refund-pro-monthly"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$50 a year",
+              "First charge refundable within 14 days; renewals refundable within 14 days if unused"
+            ],
+            "status": "working",
+            "recordKey": "refund-pro-yearly"
+          },
+          {
+            "cells": [
+              "Credit pack",
+              "$2.99 once",
+              "Refundable within 14 days if no generation from the pack has been used"
+            ],
+            "status": "working",
+            "recordKey": "refund-credit-pack"
+          }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "You can cancel a subscription any time. Cancelling stops the next renewal immediately, and the plan keeps working to the end of the period you already paid for. Used cloud generations are not refundable after the 14-day window, because the work has been done."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send us a message through the form on the contact page. Include the email address you paid with and the date of the charge, so we can find your payment. We reply within two business days and refund through the original payment method."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to my credits when I cancel?",
+      "answer": "Cancelling stops future charges. You keep using the plan until the paid period ends, and unused pack credits never expire, so nothing you paid for is lost."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "available": [
+    "/images/entities/zwsp.svg",
+    "/images/entities/zwnj.svg",
+    "/images/entities/zwj.svg",
+    "/images/entities/feff.svg",
+    "/images/entities/markup.svg",
+    "/images/entities/punct.svg",
+    "/images/entities/burst.svg",
+    "/images/entities/price.svg",
+    "/images/entities/device.svg",
+    "/images/entities/gens.svg",
+    "/images/entities/cloud.svg",
+    "/images/entities/expiry.svg",
+    "/images/entities/fit.svg",
+    "/images/entities/refund-pro-monthly.svg",
+    "/images/entities/refund-pro-yearly.svg",
+    "/images/entities/refund-credit-pack.svg"
+  ],
+  "missing": []
+}
