@@ -766,6 +766,22 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-table th, .wm-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .wm-table th { font-size: 0.85rem; color: var(--text-muted); }
 .wm-table-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+/* Policy documents (the four LegalDoc pages) read in one measured column so
+   lines stay within the 45-90 character reading measure, sharing the
+   sections' container edge and padding. */
+.wm-legal { max-width: 68ch; margin: 40px auto 0; padding: 0 var(--pad); min-inline-size: 0; inline-size: 100%; }
+.wm-legal h1 { margin: 0 0 14px; font-size: 1.9rem; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
+.wm-legal-lede { color: var(--text-soft); line-height: 1.6; margin-bottom: 30px; }
+.wm-legal-lede p { margin: 0 0 10px; }
+.wm-legal-sec { margin-top: 30px; }
+.wm-legal-sec h2 { margin: 0 0 10px; font-size: 1.3rem; line-height: 1.25; }
+.wm-legal-body { color: var(--text-soft); line-height: 1.6; }
+.wm-legal-body p { margin: 0 0 10px; }
+.wm-legal-items { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.wm-legal-items h3 { margin: 0 0 4px; font-size: 1rem; }
+.wm-legal-items li > div { color: var(--text-soft); font-size: 0.95rem; line-height: 1.55; }
+.wm-legal-faq { margin-top: 34px; }
+.wm-legal-faq h2 { margin: 0 0 4px; font-size: 1.3rem; line-height: 1.25; }
 .wm-footer-brand { min-width: 0; }
 .wm-brand-footer { display: flex; align-items: center; gap: 10px; }
 .wm-footer-tag { margin: 12px 0 0; font-size: 0.9rem; color: var(--text-soft); max-width: 34ch; line-height: 1.5; }
