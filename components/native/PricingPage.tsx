@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { Rich } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { fmt } from "@/lib/fmt";
@@ -13,7 +14,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const s = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader currentPath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="wm-page-head">
           <h1>{content.h1}</h1>
@@ -34,7 +35,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

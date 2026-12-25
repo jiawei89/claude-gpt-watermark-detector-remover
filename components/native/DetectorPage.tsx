@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import Workbench from "./Workbench";
 import { Rich } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -12,7 +13,7 @@ export default function DetectorPage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader currentPath="/detector/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="wm-tool-hero">
           <div className="wm-hero-head">
@@ -45,7 +46,7 @@ export default function DetectorPage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

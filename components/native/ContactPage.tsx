@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { Rich } from "./richtext";
 import ContactForm from "./ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -11,7 +12,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const s = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader currentPath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="wm-page-head">
           <h1>{content.h1}</h1>
@@ -44,7 +45,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           </div>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

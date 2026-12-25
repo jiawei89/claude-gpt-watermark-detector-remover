@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import Workbench from "./Workbench";
 import { Rich } from "./richtext";
@@ -17,7 +18,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader currentPath="/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="wm-tool-hero">
           <div className="wm-hero-head">
@@ -50,7 +51,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

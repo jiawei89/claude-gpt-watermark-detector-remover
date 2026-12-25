@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import Workbench from "./Workbench";
 import { Rich } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -20,7 +21,7 @@ export default function RemoverPage({ content, config }: NativeRouteProps) {
   const faq = content.faq ?? [];
   return (
     <>
-      <SiteHeader currentPath="/remover/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="wm-tool-hero">
           <div className="wm-hero-head">
@@ -42,7 +43,7 @@ export default function RemoverPage({ content, config }: NativeRouteProps) {
           <RemoverSection key={sec.id} sec={sec} s={s} faq={faq} />
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { Rich } from "./richtext";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -14,7 +15,7 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
   const faq = content.faq ?? [];
   return (
     <>
-      <SiteHeader currentPath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <article className="wm-legal">
           <h1>{content.h1}</h1>
@@ -46,7 +47,7 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
           ) : null}
         </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
