@@ -418,7 +418,7 @@ export default function Workbench({
           <div className="wm-finding-head">
             <h4 className="wm-finding-title">{f.title}</h4>
             <span className={`wm-verdict wm-verdict-${f.confidence}`}>
-              {f.confidence === "high" ? s.confidenceHigh : f.confidence === "medium" ? s.confidenceMedium : s.confidenceLow}
+              {f.confidence === "high" ? s.verdictHigh : f.confidence === "medium" ? s.verdictMedium : s.verdictLow}
             </span>
           </div>
           <p className="wm-finding-meta">
@@ -451,7 +451,7 @@ export default function Workbench({
   );
 
   const cleanedPanel = (kind: "clean" | "rewrite", out: string, after: Detection | null, removed: number) => {
-    const isClean = !!after && after.clean;
+    const isClean = !!after && after.mechanical === 0;
     const mechLeft = after ? after.mechanical : 0;
     const note = isClean
       ? s.recheckCleanLine
@@ -503,7 +503,6 @@ export default function Workbench({
               type="button"
               className="wm-btn wm-primary"
               data-jtbd-action="remove"
-              aria-disabled={!sourceReady}
               onClick={() => runClean(true)}
             >
               {sourceReady ? s.removeButton : s.removeNotReady}
@@ -535,7 +534,7 @@ export default function Workbench({
             id={textId}
             ref={sourceRef}
             className="wm-source"
-            data-tool-input="text"
+            data-tool-input="source"
             value={text}
             onChange={onChange}
             placeholder={s.sourcePlaceholder}
@@ -548,7 +547,6 @@ export default function Workbench({
               type="button"
               className="wm-btn wm-primary"
               data-jtbd-action="detect"
-              aria-disabled={!sourceReady}
               onClick={runDetect}
             >
               {sourceReady ? s.detectReady : s.detectNotReady}
@@ -574,7 +572,7 @@ export default function Workbench({
               id={textId}
               ref={sourceRef}
               className="wm-source"
-              data-tool-input="text"
+              data-tool-input="source"
               value={text}
               onChange={onChange}
               placeholder={s.sourcePlaceholder}
@@ -588,7 +586,6 @@ export default function Workbench({
                   type="button"
                   className="wm-btn wm-primary"
                   data-jtbd-action="detect"
-                  aria-disabled={!sourceReady}
                   onClick={runDetect}
                 >
                   {sourceReady ? s.detectReady : s.detectNotReady}
@@ -597,7 +594,6 @@ export default function Workbench({
                   type="button"
                   className="wm-btn wm-secondary"
                   data-jtbd-action="clean"
-                  aria-disabled={!sourceReady}
                   onClick={() => runClean(false)}
                 >
                   {sourceReady ? s.cleanButton : s.cleanNotReady}

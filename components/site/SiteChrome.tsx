@@ -13,10 +13,10 @@ import { SiteEvents } from "@/components/SiteEvents";
 // This launch is free-first: no account area at all — free use needs no
 // account; sign-in and checkout return with the paid plan.
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const s = uiStringsFor(config.language);
   const pathname = usePathname();
-  const current = normalizeRoutePath(pathname ?? "/");
+  const current = normalizeRoutePath(currentPath ?? pathname ?? "/");
   return (
     <header className="wm-header">
       <a className="wm-skip" href="#main">{s.skipToContent}</a>
