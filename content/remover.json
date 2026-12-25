@@ -211,7 +211,7 @@
             "name": "How do I remove a gpt watermark from my text?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Paste the text into the remover and run it. Cleanup strips every invisible character and leftover markup, then flagged sentences are rewritten and the built-in re-check gives a confidence score and a verified-clean or not-yet-clean label before you export."
+              "text": "Paste the text into the remover and run it. Cleanup strips every invisible character and leftover markup, decorative punctuation is normalized to plain ASCII, and the built-in re-check gives a confidence verdict and a verified-clean or not-yet-clean label before you export."
             }
           },
           {

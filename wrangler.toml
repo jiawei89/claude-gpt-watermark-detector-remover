@@ -21,6 +21,11 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-1302b4dd-2d8-claude-gpt-wate.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_1302b4dd-2d8"
+# This launch is free-first: nothing offers checkout. Flip to "true" (and
+# create this site's own Stripe products/prices per the pricing contract) at
+# the paid go-live; until then /api/pay/checkout answers 503.
+PUBLIC_SALES_ALLOWED = "false"
 
 [env.preview]
 name = "claude-gpt-watermark-detector-remover-preview"
@@ -41,6 +46,14 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-1302b4dd-2d8-claude-gpt-wate.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_1302b4dd-2d8"
+PUBLIC_SALES_ALLOWED = "false"
+
+# This site's own D1 database (QA data isolated from production).
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "claude-gpt-wm-preview"
+database_id = "12067bb3-2ef3-4e06-8ed5-e161c428f6f1"
 
 [env.production]
 name = "claude-gpt-watermark-detector-remover"
@@ -61,3 +74,11 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-1302b4dd-2d8-claude-gpt-wate.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_1302b4dd-2d8"
+PUBLIC_SALES_ALLOWED = "false"
+
+# This site's own D1 database (separate from preview so QA data stays apart).
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "claude-gpt-wm-prod"
+database_id = "7d3818d9-6e65-4595-983d-02ed86d08e89"

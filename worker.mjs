@@ -1,3 +1,6 @@
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleApi } from "./backend/api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -202,6 +205,16 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform-owned relay receiver, mounted before any static fallback.
+    try {
+      const relay = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (relay) return relay;
+    } catch { /* receiver not configured: nothing to relay */ }
+    // The site's own API (backend contract): rewrite, pay, auth, contact.
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      const api = await handleApi(request, env, ctx);
+      if (api) return api;
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

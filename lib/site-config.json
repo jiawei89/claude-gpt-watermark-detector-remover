@@ -6,464 +6,393 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Claude / GPT Watermark Detector & Remover – Free & Online",
-    "description": "Free Claude / GPT watermark detector & remover. Paste text, see every hidden marker with its code point, clean it on your device, and re-check until it is clean.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Detector & Remover",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "ee30db47c360aafe834757dec132acb83ee8a69d0e133c7b63dba2d591c0bb69",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:930962a9d94f2cbba038ac7de13d476be69cb87a738733ede3f6e3611fb9fa71",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/detector/",
-    "contentKey": "detector",
-    "title": "GPT & Claude Watermark Detector – Check Text Free",
-    "description": "Free GPT and Claude watermark checker. Paste text and get a per-finding report: every hidden character's code point, count, position and a confidence verdict.",
-    "index": true,
-    "canonical": "/detector/",
-    "navLabel": "Detector",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/detector/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "68fa51dd1127c552f7f5ca3bd1adbf563a29979015a941d0a50e69302c88cb2f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a6bbd2777dc3f9b8a73f1cd8a106d456fdbf03d7bf1e404b24cf0d3de2b54c6f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/remover/",
-    "contentKey": "remover",
-    "title": "Remove GPT & Claude Watermarks from Text Online – Free",
-    "description": "Paste AI-generated text and remove GPT & Claude watermarks in your browser: invisible characters stripped, leftover markup cleaned, and every result re-checked and labelled. Free, no sign-up.",
-    "index": true,
-    "canonical": "/remover/",
-    "navLabel": "Remover",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/remover/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a141282baa1c77f10c9eeeb4f75c7f0f5ee08569200c230442b23edd2f6586a3",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:55282671b6e3512e9e79a681dc585a2466a0a97b86862d74c3761ffec4d97230",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Plans & Pricing – Claude GPT Watermark Detector Remover",
-    "description": "Use the detector and remover free in your browser, no sign-up needed. Pro adds deep cloud rewording at 380 generations a month for $5/month, or $50/year. One-time credit packs from $2.99.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "c461a5300d4e3145070f9d7574d98707c9429fd448996eddecb1dd3c84bd9a2c",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:8bc998e62fd8d19f572399ed0d66cffe3d8c41e10a27254fb8131ffcfcff540b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact & Support – Claude GPT Watermark Detector Remover",
-    "description": "Questions about a detection result, a cleaned file, billing or your data? Write to the site's owner through the message form on this page.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "11392c90769d7ac0a2c540d19b4727b45cee81093866660ce1498b42b5371a75",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:2e6735b2243cfa8dc69e0a7979294a680f1c7bbadf76c0a0390238b705251146",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Claude GPT Watermark Detector Remover",
-    "description": "How Claude GPT Watermark Detector Remover handles your text: free detection and cleanup run in your browser and never upload; cloud rewording sends input to this site's server.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "069ea28d62f6550a7171dfa5b42fd576ca9ff9c63c41f250c240408ea3f518ba",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:60de9e3c81c5c5ed680f6b5e27c12499a74feb6103ff2370f5bfcba9a6850f98",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Claude GPT Watermark Detector Remover",
-    "description": "The terms of use for Claude GPT Watermark Detector Remover: what the service provides, what you may process with it, billing and cancellation.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1c9d2d0b24409b33bb6d1bfd57be75896d3d4daad7e863f302c59547a1d4ba3e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e52b6aff8947e4fc27e360178196ff260d140c7ea38130398c9bda361e3c08ba",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – Claude GPT Watermark Detector Remover",
-    "description": "How this site uses cookies: essential cookies only, plus privacy-friendly analytics. Your pasted text is never stored in a cookie.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy – Claude GPT Watermark Detector Remover",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7fc2a87e354f6aa5880710cc69bb1720d263409cd4f8ed2de0348739e81f84a1",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a2b632567913560fcd6edd7ce53d9135df776411245b49c4c02d8cbeea36b220",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – Claude GPT Watermark Detector Remover",
-    "description": "Our refund promise: 14 days, no questions asked, on your first subscription charge. How to cancel and how to get a refund.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy – Claude GPT Watermark Detector Remover",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1cae7efe6d7ca3dca55582fae6678d883aba9f324f7cb1998dc80ec6f8de67fe",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:31742b284fca9b57f109a03ddd787f830dcc0b533283f977f8423bd385d863af",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Claude / GPT Watermark Detector & Remover – Free & Online",
+      "description": "Free Claude / GPT watermark detector & remover. Paste text, see every hidden marker with its code point, clean it on your device, and re-check until it is clean.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Detector & Remover",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ee30db47c360aafe834757dec132acb83ee8a69d0e133c7b63dba2d591c0bb69",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:930962a9d94f2cbba038ac7de13d476be69cb87a738733ede3f6e3611fb9fa71",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/detector/",
+      "contentKey": "detector",
+      "title": "GPT & Claude Watermark Detector – Check Text Free",
+      "description": "Free GPT and Claude watermark checker. Paste text and get a per-finding report: every hidden character's code point, count, position and a confidence verdict.",
+      "index": true,
+      "canonical": "/detector/",
+      "navLabel": "Detector",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/detector/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "68fa51dd1127c552f7f5ca3bd1adbf563a29979015a941d0a50e69302c88cb2f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a6bbd2777dc3f9b8a73f1cd8a106d456fdbf03d7bf1e404b24cf0d3de2b54c6f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/remover/",
+      "contentKey": "remover",
+      "title": "Remove GPT & Claude Watermarks from Text Online – Free",
+      "description": "Paste AI-generated text and remove GPT & Claude watermarks in your browser: invisible characters stripped, leftover markup cleaned, and every result re-checked and labelled. Free, no sign-up.",
+      "index": true,
+      "canonical": "/remover/",
+      "navLabel": "Remover",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/remover/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a141282baa1c77f10c9eeeb4f75c7f0f5ee08569200c230442b23edd2f6586a3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:55282671b6e3512e9e79a681dc585a2466a0a97b86862d74c3761ffec4d97230",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Plans & Pricing – Claude GPT Watermark Detector Remover",
+      "description": "Use the detector and remover free in your browser, no sign-up needed. Pro adds deep cloud rewording at 380 generations a month for $5/month, or $50/year. One-time credit packs from $2.99.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c461a5300d4e3145070f9d7574d98707c9429fd448996eddecb1dd3c84bd9a2c",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:8bc998e62fd8d19f572399ed0d66cffe3d8c41e10a27254fb8131ffcfcff540b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact & Support – Claude GPT Watermark Detector Remover",
+      "description": "Questions about a detection result, a cleaned file, billing or your data? Write to the site's owner through the message form on this page.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "11392c90769d7ac0a2c540d19b4727b45cee81093866660ce1498b42b5371a75",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2e6735b2243cfa8dc69e0a7979294a680f1c7bbadf76c0a0390238b705251146",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Claude GPT Watermark Detector Remover",
+      "description": "How Claude GPT Watermark Detector Remover handles your text: free detection and cleanup run in your browser and never upload; cloud rewording sends input to this site's server.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "069ea28d62f6550a7171dfa5b42fd576ca9ff9c63c41f250c240408ea3f518ba",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:60de9e3c81c5c5ed680f6b5e27c12499a74feb6103ff2370f5bfcba9a6850f98",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Claude GPT Watermark Detector Remover",
+      "description": "The terms of use for Claude GPT Watermark Detector Remover: what the service provides, what you may process with it, billing and cancellation.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1c9d2d0b24409b33bb6d1bfd57be75896d3d4daad7e863f302c59547a1d4ba3e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e52b6aff8947e4fc27e360178196ff260d140c7ea38130398c9bda361e3c08ba",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Claude GPT Watermark Detector Remover",
+      "description": "How this site uses cookies: essential cookies only, plus privacy-friendly analytics. Your pasted text is never stored in a cookie.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – Claude GPT Watermark Detector Remover",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7fc2a87e354f6aa5880710cc69bb1720d263409cd4f8ed2de0348739e81f84a1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a2b632567913560fcd6edd7ce53d9135df776411245b49c4c02d8cbeea36b220",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Claude GPT Watermark Detector Remover",
+      "description": "Our refund promise: 14 days, no questions asked, on your first subscription charge. How to cancel and how to get a refund.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – Claude GPT Watermark Detector Remover",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1cae7efe6d7ca3dca55582fae6678d883aba9f324f7cb1998dc80ec6f8de67fe",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:31742b284fca9b57f109a03ddd787f830dcc0b533283f977f8423bd385d863af",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    }
+  ],
   "nav": [
-  {
-    "label": "Detector & Remover",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Detector & Remover",
+      "href": "/"
+    },
+    {
+      "label": "Detector",
+      "href": "/detector/"
+    },
+    {
+      "label": "Remover",
+      "href": "/remover/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Detector",
-        "href": "/detector/"
-      },
-      {
-        "label": "Remover",
-        "href": "/remover/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Detector",
+          "href": "/detector/"
+        },
+        {
+          "label": "Remover",
+          "href": "/remover/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#e9eef2",
-  "surface": "#ffffff",
-  "text": "#1b2430",
-  "accent": "#c81d6b",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One white proof-sheet card on a pale light-table ground; eve",
-  "navigationModel": "The header names the visitor jobs: Detector & Remover, Detec",
-  "heroComposition": "One compact headline line at display size, then the tool car",
-  "radiusFamily": "One family: 14px panels, 9px controls; nested corners take t",
-  "buttonGeometry": "Solid flat fills, 48px tall, 9px radius; the primary is mage",
-  "surfaceTreatment": "Panels are white or one tone step from the ground, fills nev",
-  "backgroundTexture": "None — flat cool light-table grey; the findings report and t",
-  "dataDisplay": "Findings as row cards: code point in mono, count badge, posi",
-  "iconLanguage": "Simple filled geometric glyphs drawn in the palette at one w",
-  "sectionSequence": [
-    "tool-first-screen",
-    "what-gets-detected",
-    "how-it-works",
-    "limitations",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "The report row's sliver fades into the inline text mark when",
-    "The verdict stamp arrives with a short settle, resting in it",
-    "Button and control transitions at 150ms ease; nothing loops"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#e9eef2",
     "surface": "#ffffff",
     "text": "#1b2430",
     "accent": "#c81d6b",
-    "secondary": "#14555c",
-    "gradient": {
-      "angle": 165,
-      "from": "#e5d5e2",
-      "to": "#dfafca"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One white proof-sheet card on a pale light-table ground; eve",
+    "navigationModel": "The header names the visitor jobs: Detector & Remover, Detec",
+    "heroComposition": "One compact headline line at display size, then the tool car",
+    "radiusFamily": "One family: 14px panels, 9px controls; nested corners take t",
+    "buttonGeometry": "Solid flat fills, 48px tall, 9px radius; the primary is mage",
+    "surfaceTreatment": "Panels are white or one tone step from the ground, fills nev",
+    "backgroundTexture": "None — flat cool light-table grey; the findings report and t",
+    "dataDisplay": "Findings as row cards: code point in mono, count badge, posi",
+    "iconLanguage": "Simple filled geometric glyphs drawn in the palette at one w",
+    "sectionSequence": [
+      "tool-first-screen",
+      "what-gets-detected",
+      "how-it-works",
+      "limitations",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "The report row's sliver fades into the inline text mark when",
+      "The verdict stamp arrives with a short settle, resting in it",
+      "Button and control transitions at 150ms ease; nothing loops"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#e9eef2",
+      "surface": "#ffffff",
+      "text": "#1b2430",
+      "accent": "#c81d6b",
+      "secondary": "#14555c",
+      "gradient": {
+        "angle": 165,
+        "from": "#e5d5e2",
+        "to": "#dfafca"
+      },
+      "font": "'Public Sans',system-ui,sans-serif",
+      "headingFont": "'Archivo',system-ui,sans-serif"
     },
-    "font": "'Public Sans',system-ui,sans-serif",
-    "headingFont": "'Archivo',system-ui,sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact title line at display size, nothing above the to",
-    "tool": "one white proof-sheet card, split into paste and findings la",
-    "cards": "flat fill one tone step from the ground, no outline, no icon",
-    "primaryButton": "solid magenta #C81D6B, white label, 48px tall, 9px radius; d",
-    "secondaryButton": "white fill, 2px ink #1B2430 edge, ink label, same height and",
-    "textInput": "white fill, 2px edge #7E8D9A (3:1 against white), 9px radius",
-    "select": "same family as the text input with the design's own teal che",
-    "slider": "visible-edge track, magenta fill to a round thumb, current v",
-    "uploadArea": "2px dashed #7E8D9A edge on the surface-alt fill with a Choos",
-    "quietAction": "underlined text link, tap area at least 24px; hover deepens"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.1
+    "variantDefaults": {
+      "hero": "one compact title line at display size, nothing above the to",
+      "tool": "one white proof-sheet card, split into paste and findings la",
+      "cards": "flat fill one tone step from the ground, no outline, no icon",
+      "primaryButton": "solid magenta #C81D6B, white label, 48px tall, 9px radius; d",
+      "secondaryButton": "white fill, 2px ink #1B2430 edge, ink label, same height and",
+      "textInput": "white fill, 2px edge #7E8D9A (3:1 against white), 9px radius",
+      "select": "same family as the text input with the design's own teal che",
+      "slider": "visible-edge track, magenta fill to a round thumb, current v",
+      "uploadArea": "2px dashed #7E8D9A edge on the surface-alt fill with a Choos",
+      "quietAction": "underlined text link, tap area at least 24px; hover deepens"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Find the marks you can't see.",
-    "lede": "Paste your text, see every hidden watermark artifact with its code point, and clean it in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.1
       },
-      {
-        "type": "hero",
-        "variant": "one compact title line only, nothing above the tool"
-      },
-      {
-        "type": "tool",
-        "variant": "proof sheet: paste lane left (textarea, .txt/.md chip), live",
-        "capability": "detect-watermark-artifacts"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-gets-detected",
-                "emphasis": "lead"
-              },
-              {
-                "type": "media",
-                "variant": "signature figure: the invisible-marks drawing set to the rea",
-                "source": "what-gets-detected"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "sticky": true,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "quiet aside panel, one tone step from the ground",
-                "source": "limitations",
-                "emphasis": "quiet"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "four plain steps, numbered at text size: paste, detect, clea",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "actions",
-            "variant": "one magenta button saying the tool's own verb, scrolling bac",
-            "source": "start-clean"
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Find the marks you can't see.",
+      "lede": "Paste your text, see every hidden watermark artifact with its code point, and clean it in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -472,11 +401,11 @@
         },
         {
           "type": "hero",
-          "variant": "one compact title line only"
+          "variant": "one compact title line only, nothing above the tool"
         },
         {
           "type": "tool",
-          "variant": "proof sheet, split lanes: paste left with file chip and thre",
+          "variant": "proof sheet: paste lane left (textarea, .txt/.md chip), live",
           "capability": "detect-watermark-artifacts"
         },
         {
@@ -493,7 +422,7 @@
                 },
                 {
                   "type": "media",
-                  "variant": "signature figure from /images/invisible-marks.png set to the",
+                  "variant": "signature figure: the invisible-marks drawing set to the rea",
                   "source": "what-gets-detected"
                 }
               ]
@@ -505,7 +434,7 @@
               "children": [
                 {
                   "type": "prose",
-                  "variant": "quiet aside, one tone step from the ground",
+                  "variant": "quiet aside panel, one tone step from the ground",
                   "source": "limitations",
                   "emphasis": "quiet"
                 }
@@ -522,7 +451,7 @@
               "children": [
                 {
                   "type": "steps",
-                  "variant": "four plain steps at text size",
+                  "variant": "four plain steps, numbered at text size: paste, detect, clea",
                   "source": "how-it-works"
                 }
               ]
@@ -534,7 +463,7 @@
           "children": [
             {
               "type": "actions",
-              "variant": "one magenta button, the tool's own verb, scrolls to the tool",
+              "variant": "one magenta button saying the tool's own verb, scrolling bac",
               "source": "start-clean"
             }
           ]
@@ -545,1015 +474,1119 @@
       ]
     }
   },
-  "/detector/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact title line naming the detector"
-        },
-        {
-          "type": "tool",
-          "variant": "detector preset: findings-only lanes, no clean actions, a sa",
-          "capability": "detect-watermark-artifacts"
-        },
-        {
-          "type": "prose",
-          "variant": "signal list, each with its code point family",
-          "source": "detection-signals"
-        },
-        {
-          "type": "prose",
-          "source": "limitations",
-          "emphasis": "quiet"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "actions",
-              "variant": "one magenta button back to the detector above",
-              "source": "start"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line only"
+          },
+          {
+            "type": "tool",
+            "variant": "proof sheet, split lanes: paste left with file chip and thre",
+            "capability": "detect-watermark-artifacts"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-gets-detected",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "signature figure from /images/invisible-marks.png set to the",
+                    "source": "what-gets-detected"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "quiet aside, one tone step from the ground",
+                    "source": "limitations",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "four plain steps at text size",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one magenta button, the tool's own verb, scrolls to the tool",
+                "source": "start-clean"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/detector/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line naming the detector"
+          },
+          {
+            "type": "tool",
+            "variant": "detector preset: findings-only lanes, no clean actions, a sa",
+            "capability": "detect-watermark-artifacts"
+          },
+          {
+            "type": "prose",
+            "variant": "signal list, each with its code point family",
+            "source": "detection-signals"
+          },
+          {
+            "type": "prose",
+            "source": "limitations",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one magenta button back to the detector above",
+                "source": "start"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/remover/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line naming the remover"
+          },
+          {
+            "type": "tool",
+            "variant": "remover preset: cleaned text beside original, re-check label",
+            "capability": "remove-flagged-artifacts"
+          },
+          {
+            "type": "steps",
+            "variant": "the clean pipeline in plain numbered steps",
+            "source": "how-removal-works"
+          },
+          {
+            "type": "prose",
+            "source": "limitations",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one magenta button saying Clean & re-check, scrolls to the t",
+                "source": "closing"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "short headline, billing toggle beside it"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan cards side by side: Free, Pro with annual toggle,",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "comparison table, recommended column tinted",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line naming Contact"
+          },
+          {
+            "type": "form",
+            "variant": "the message form with its sent/status line, placed where the",
+            "capability": "contact-form",
+            "children": [
+              {
+                "type": "input",
+                "label": "Your email",
+                "name": "email",
+                "required": true,
+                "inputType": "email"
+              },
+              {
+                "type": "select",
+                "label": "What is this about",
+                "name": "topic",
+                "required": true,
+                "options": [
+                  "A detection result",
+                  "Billing",
+                  "Suggest a detection signal",
+                  "Something else"
+                ]
+              },
+              {
+                "type": "textarea",
+                "label": "Message",
+                "name": "message",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help-with",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line"
+          },
+          {
+            "type": "prose",
+            "source": "free-use"
+          },
+          {
+            "type": "prose",
+            "source": "paid-cloud"
+          },
+          {
+            "type": "prose",
+            "source": "accounts-payments"
+          },
+          {
+            "type": "prose",
+            "source": "analytics"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line"
+          },
+          {
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "no-guarantee"
+          },
+          {
+            "type": "prose",
+            "source": "billing"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "contact-terms"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "essential-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "analytics"
+          },
+          {
+            "type": "prose",
+            "source": "paid-cloud-use"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line"
+          },
+          {
+            "type": "table",
+            "source": "plans"
+          },
+          {
+            "type": "prose",
+            "source": "refund-promise"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/remover/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact title line naming the remover"
-        },
-        {
-          "type": "tool",
-          "variant": "remover preset: cleaned text beside original, re-check label",
-          "capability": "remove-flagged-artifacts"
-        },
-        {
-          "type": "steps",
-          "variant": "the clean pipeline in plain numbered steps",
-          "source": "how-removal-works"
-        },
-        {
-          "type": "prose",
-          "source": "limitations",
-          "emphasis": "quiet"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "actions",
-              "variant": "one magenta button saying Clean & re-check, scrolls to the t",
-              "source": "closing"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "short headline, billing toggle beside it"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan cards side by side: Free, Pro with annual toggle,",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "comparison table, recommended column tinted",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line naming Contact"
-        },
-        {
-          "type": "form",
-          "variant": "the message form with its sent/status line, placed where the",
-          "capability": "contact-form",
-          "children": [
-            {
-              "type": "input",
-              "label": "Your email",
-              "name": "email",
-              "required": true,
-              "inputType": "email"
-            },
-            {
-              "type": "select",
-              "label": "What is this about",
-              "name": "topic",
-              "required": true,
-              "options": [
-                "A detection result",
-                "Billing",
-                "Suggest a detection signal",
-                "Something else"
-              ]
-            },
-            {
-              "type": "textarea",
-              "label": "Message",
-              "name": "message",
-              "required": true
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "what-to-include"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-help-with",
-          "emphasis": "quiet"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line"
-        },
-        {
-          "type": "prose",
-          "source": "free-use"
-        },
-        {
-          "type": "prose",
-          "source": "paid-cloud"
-        },
-        {
-          "type": "prose",
-          "source": "accounts-payments"
-        },
-        {
-          "type": "prose",
-          "source": "analytics"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line"
-        },
-        {
-          "type": "prose",
-          "source": "the-service"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "no-guarantee"
-        },
-        {
-          "type": "prose",
-          "source": "billing"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "contact-terms"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-store"
-        },
-        {
-          "type": "prose",
-          "source": "essential-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "analytics"
-        },
-        {
-          "type": "prose",
-          "source": "paid-cloud-use"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line"
-        },
-        {
-          "type": "table",
-          "source": "plans"
-        },
-        {
-          "type": "prose",
-          "source": "refund-promise"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-request"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [
-  {
-    "id": "contact-form",
-    "title": "Send a message",
-    "summary": "Sends the contact form's message to the site owner.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim"
+    {
+      "id": "contact-form",
+      "title": "Send a message",
+      "summary": "Sends the contact form's message to the site owner.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Only the message, topic and return address are sent.",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true,
+          "multiline": true
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Only the message, topic and return address are sent.",
-    "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation"
+        }
+      ],
+      "states": {
+        "idle": "The form sits with its fields and the send button",
+        "working": "The status line says the message is being sent",
+        "success": "The status line confirms it was sent and when to expect a reply",
+        "error": "The status line names what went wrong",
+        "empty": "Empty fields show their labels"
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Message",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Confirmation"
-      }
-    ],
-    "states": {
-      "idle": "The form sits with its fields and the send button",
-      "working": "The status line says the message is being sent",
-      "success": "The status line confirms it was sent and when to expect a reply",
-      "error": "The status line names what went wrong",
-      "empty": "Empty fields show their labels"
-    },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "email must contain @",
-        "message": "Enter a valid email address"
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email must contain @",
+          "message": "Enter a valid email address"
+        },
+        {
+          "id": "message-length",
+          "rule": "message must be at least 10 characters",
+          "message": "Tell us a little more"
+        }
+      ],
+      "limits": {
+        "notes": "One message per submission; no file attachments."
       },
-      {
-        "id": "message-length",
-        "rule": "message must be at least 10 characters",
-        "message": "Tell us a little more"
-      }
-    ],
-    "limits": {
-      "notes": "One message per submission; no file attachments."
-    },
-    "telemetry": [
-      "cta-click"
-    ]
-  }
-],
+      "telemetry": [
+        "cta-click"
+      ]
+    }
+  ],
   "toolSpecs": [
-  {
-    "id": "detect-watermark-artifacts",
-    "title": "Watermark detector",
-    "jtbd": "Detect watermark artifacts in pasted text on-device: score invisible unicode characters, leftover assistant markup and stylistic signals, and show each finding with code point, count, position and a confidence verdict.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "text",
-        "label": "Paste your text"
-      }
-    ],
-    "output": {
-      "label": "Findings report"
+    {
+      "id": "detect-watermark-artifacts",
+      "title": "Watermark detector",
+      "jtbd": "Detect watermark artifacts in pasted text on-device: score invisible unicode characters, leftover assistant markup and stylistic signals, and show each finding with code point, count, position and a confidence verdict.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Paste your text"
+        }
+      ],
+      "output": {
+        "label": "Findings report"
+      },
+      "acceptance": [
+        {
+          "id": "zwsp",
+          "given": {
+            "source": "Hello​world​again"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "U+200B"
+            },
+            {
+              "kind": "contains",
+              "value": "Zero-width space"
+            },
+            {
+              "kind": "contains",
+              "value": "2"
+            },
+            {
+              "kind": "contains",
+              "value": "confidence"
+            }
+          ]
+        },
+        {
+          "id": "markup",
+          "given": {
+            "source": "<p class=\"font-claude-response-body\">Revenue rose 20%.</p>"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "font-claude-response-body"
+            },
+            {
+              "kind": "contains",
+              "value": "Leftover markup"
+            }
+          ]
+        },
+        {
+          "id": "clean",
+          "given": {
+            "source": "The quick brown fox jumps over the lazy dog."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No watermark artifacts"
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "given": {
+            "source": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste some text"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The text never leaves the visitor's device; the detector runs in the browser and works offline."
     },
-    "acceptance": [
-      {
-        "id": "zwsp",
-        "given": {
-          "source": "Hello​world​again"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "U+200B"
-          },
-          {
-            "kind": "contains",
-            "value": "Zero-width space"
-          },
-          {
-            "kind": "contains",
-            "value": "2"
-          },
-          {
-            "kind": "contains",
-            "value": "confidence"
-          }
-        ]
+    {
+      "id": "remove-flagged-artifacts",
+      "title": "Clean & re-check",
+      "jtbd": "Remove flagged watermark artifacts from pasted text on-device by deterministic cleanup and signature-targeted rewording, then re-run the same detector and label the result verified-clean or not yet clean.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Paste your text"
+        }
+      ],
+      "output": {
+        "label": "Cleaned text + re-check label"
       },
-      {
-        "id": "markup",
-        "given": {
-          "source": "<p class=\"font-claude-response-body\">Revenue rose 20%.</p>"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "font-claude-response-body"
+      "acceptance": [
+        {
+          "id": "strip-zwsp",
+          "given": {
+            "source": "Sure — it's a genuine inflection point.​"
           },
-          {
-            "kind": "contains",
-            "value": "Leftover markup"
-          }
-        ]
-      },
-      {
-        "id": "clean",
-        "given": {
-          "source": "The quick brown fox jumps over the lazy dog."
+          "expect": [
+            {
+              "kind": "not-contains",
+              "value": "​"
+            },
+            {
+              "kind": "contains",
+              "value": "Verified clean"
+            },
+            {
+              "kind": "contains",
+              "value": "Sure"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "No watermark artifacts"
-          }
-        ]
-      },
-      {
-        "id": "empty",
-        "given": {
-          "source": ""
+        {
+          "id": "strip-markup",
+          "given": {
+            "source": "<p class=\"font-claude-response-body\">The numbers agree.</p>"
+          },
+          "expect": [
+            {
+              "kind": "not-contains",
+              "value": "class="
+            },
+            {
+              "kind": "contains",
+              "value": "The numbers agree."
+            },
+            {
+              "kind": "contains",
+              "value": "re-check"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Paste some text"
-          }
-        ],
-        "expectedState": "error"
-      }
+        {
+          "id": "empty",
+          "given": {
+            "source": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste some text"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Cleanup and re-check run entirely in the browser; nothing is uploaded."
+    },
+    {
+      "id": "clean-uploaded-file",
+      "title": "File cleaner",
+      "jtbd": "Clean a pasted or uploaded .txt or .md file locally in the browser: strip invisible characters and leftover markup attributes, and return the cleaned text with a findings report and the re-check label.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Or paste text"
+        },
+        {
+          "id": "file",
+          "kind": "file",
+          "label": "Upload .txt / .md",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Cleaned file + findings report"
+      },
+      "acceptance": [
+        {
+          "id": "paste-clean",
+          "given": {
+            "source": "Meeting notes — draft one​"
+          },
+          "expect": [
+            {
+              "kind": "not-contains",
+              "value": "​"
+            },
+            {
+              "kind": "contains",
+              "value": "Verified clean"
+            },
+            {
+              "kind": "contains",
+              "value": "Meeting notes"
+            }
+          ]
+        },
+        {
+          "id": "nothing-given",
+          "given": {
+            "source": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste text or choose a file"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The file is read by the browser's File API and never uploaded; up to 10 MB, .txt and .md only."
+    },
+    {
+      "id": "deep-rewrite-recheck",
+      "title": "Deep rewrite (Pro)",
+      "jtbd": "Rewrite flagged text in the cloud with a de-AI-flavoured prompt, then re-run the same detector and show a before/after feature comparison with the re-check label.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Paste your text"
+        }
+      ],
+      "output": {
+        "label": "Rewritten text + comparison score + re-check label"
+      },
+      "acceptance": [
+        {
+          "id": "rewrite",
+          "given": {
+            "source": "Delve into the details. It is important to note that this is a genuine inflection point.​"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Rewritten"
+            },
+            {
+              "kind": "not-contains",
+              "value": "​"
+            },
+            {
+              "kind": "contains",
+              "value": "re-check"
+            }
+          ]
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "This is the only pass that sends text to the site's server; cloud input is kept for 7 days. The free passes never upload. Pro: 380 cloud generations a month; one-time credit packs from $2.99; long tex"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Detect watermark artifacts in pasted text on-device: score invisible unicode characters, leftover assistant markup and stylistic signals, and show each finding with code point, count, position and a confidence verdict.",
+      "Remove flagged watermark artifacts from pasted text on-device by deterministic cleanup and signature-targeted rewording, then re-run the same detector and label the result verified-clean or not yet clean.",
+      "Clean a pasted or uploaded .txt or .md file locally in the browser: strip invisible characters and leftover markup attributes, and return the cleaned text with a findings report and the re-check label."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The text never leaves the visitor's device; the detector runs in the browser and works offline."
+    "requiresAuth": true,
+    "requiresBilling": false
   },
-  {
-    "id": "remove-flagged-artifacts",
-    "title": "Clean & re-check",
-    "jtbd": "Remove flagged watermark artifacts from pasted text on-device by deterministic cleanup and signature-targeted rewording, then re-run the same detector and label the result verified-clean or not yet clean.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "text",
-        "label": "Paste your text"
-      }
-    ],
-    "output": {
-      "label": "Cleaned text + re-check label"
-    },
-    "acceptance": [
-      {
-        "id": "strip-zwsp",
-        "given": {
-          "source": "Sure — it's a genuine inflection point.​"
-        },
-        "expect": [
-          {
-            "kind": "not-contains",
-            "value": "​"
-          },
-          {
-            "kind": "contains",
-            "value": "Verified clean"
-          },
-          {
-            "kind": "contains",
-            "value": "Sure"
-          }
-        ]
-      },
-      {
-        "id": "strip-markup",
-        "given": {
-          "source": "<p class=\"font-claude-response-body\">The numbers agree.</p>"
-        },
-        "expect": [
-          {
-            "kind": "not-contains",
-            "value": "class="
-          },
-          {
-            "kind": "contains",
-            "value": "The numbers agree."
-          },
-          {
-            "kind": "contains",
-            "value": "re-check"
-          }
-        ]
-      },
-      {
-        "id": "empty",
-        "given": {
-          "source": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Paste some text"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Cleanup and re-check run entirely in the browser; nothing is uploaded."
-  },
-  {
-    "id": "clean-uploaded-file",
-    "title": "File cleaner",
-    "jtbd": "Clean a pasted or uploaded .txt or .md file locally in the browser: strip invisible characters and leftover markup attributes, and return the cleaned text with a findings report and the re-check label.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "text",
-        "label": "Or paste text"
-      },
-      {
-        "id": "file",
-        "kind": "file",
-        "label": "Upload .txt / .md",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Cleaned file + findings report"
-    },
-    "acceptance": [
-      {
-        "id": "paste-clean",
-        "given": {
-          "source": "Meeting notes — draft one​"
-        },
-        "expect": [
-          {
-            "kind": "not-contains",
-            "value": "​"
-          },
-          {
-            "kind": "contains",
-            "value": "Verified clean"
-          },
-          {
-            "kind": "contains",
-            "value": "Meeting notes"
-          }
-        ]
-      },
-      {
-        "id": "nothing-given",
-        "given": {
-          "source": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Paste text or choose a file"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The file is read by the browser's File API and never uploaded; up to 10 MB, .txt and .md only."
-  },
-  {
-    "id": "deep-rewrite-recheck",
-    "title": "Deep rewrite (Pro)",
-    "jtbd": "Rewrite flagged text in the cloud with a de-AI-flavoured prompt, then re-run the same detector and show a before/after feature comparison with the re-check label.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "text",
-        "label": "Paste your text"
-      }
-    ],
-    "output": {
-      "label": "Rewritten text + comparison score + re-check label"
-    },
-    "acceptance": [
-      {
-        "id": "rewrite",
-        "given": {
-          "source": "Delve into the details. It is important to note that this is a genuine inflection point.​"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Rewritten"
-          },
-          {
-            "kind": "not-contains",
-            "value": "​"
-          },
-          {
-            "kind": "contains",
-            "value": "re-check"
-          }
-        ]
-      }
-    ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "This is the only pass that sends text to the site's server; cloud input is kept for 7 days. The free passes never upload. Pro: 380 cloud generations a month; one-time credit packs from $2.99; long tex"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Detect watermark artifacts in pasted text on-device: score invisible unicode characters, leftover assistant markup and stylistic signals, and show each finding with code point, count, position and a confidence verdict.","Remove flagged watermark artifacts from pasted text on-device by deterministic cleanup and signature-targeted rewording, then re-run the same detector and label the result verified-clean or not yet clean.","Clean a pasted or uploaded .txt or .md file locally in the browser: strip invisible characters and leftover markup attributes, and return the cleaned text with a findings report and the re-check label."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "32105165c5d60abb4fc5c2d481f3822524c71e39d5a0008c716661ebc6b14d6e",
   "assetPlan": [
-  {
-    "path": "/images/entities/zwsp.svg",
-    "subject": "Zero-width space",
-    "purpose": "",
-    "alt": "Zero-width space",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "zwsp",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/zwnj.svg",
-    "subject": "Zero-width non-joiner",
-    "purpose": "",
-    "alt": "Zero-width non-joiner",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "zwnj",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/zwj.svg",
-    "subject": "Zero-width joiner",
-    "purpose": "",
-    "alt": "Zero-width joiner",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "zwj",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/feff.svg",
-    "subject": "Byte order mark",
-    "purpose": "",
-    "alt": "Byte order mark",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "feff",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/markup.svg",
-    "subject": "Leftover assistant markup",
-    "purpose": "",
-    "alt": "Leftover assistant markup",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "markup",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/punct.svg",
-    "subject": "Em-dashes and fancy quotes",
-    "purpose": "",
-    "alt": "Em-dashes and fancy quotes",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "punct",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/burst.svg",
-    "subject": "Uniform sentence rhythm",
-    "purpose": "",
-    "alt": "Uniform sentence rhythm",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "burst",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/device.svg",
-    "subject": "On-device detection and cleanup",
-    "purpose": "",
-    "alt": "On-device detection and cleanup",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "device",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/gens.svg",
-    "subject": "Cloud generations",
-    "purpose": "",
-    "alt": "Cloud generations",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gens",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud.svg",
-    "subject": "Deep cloud rewording",
-    "purpose": "",
-    "alt": "Deep cloud rewording",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cloud",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/expiry.svg",
-    "subject": "Credits expiry",
-    "purpose": "",
-    "alt": "Credits expiry",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "expiry",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/fit.svg",
-    "subject": "Best for",
-    "purpose": "",
-    "alt": "Best for",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "fit",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-pro-monthly.svg",
-    "subject": "Pro monthly",
-    "purpose": "",
-    "alt": "Pro monthly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-pro-monthly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-pro-yearly.svg",
-    "subject": "Pro yearly",
-    "purpose": "",
-    "alt": "Pro yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-pro-yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-credit-pack.svg",
-    "subject": "Credit pack",
-    "purpose": "",
-    "alt": "Credit pack",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-credit-pack",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/zwsp.svg",
+      "subject": "Zero-width space",
+      "purpose": "",
+      "alt": "Zero-width space",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "zwsp",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/zwnj.svg",
+      "subject": "Zero-width non-joiner",
+      "purpose": "",
+      "alt": "Zero-width non-joiner",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "zwnj",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/zwj.svg",
+      "subject": "Zero-width joiner",
+      "purpose": "",
+      "alt": "Zero-width joiner",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "zwj",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/feff.svg",
+      "subject": "Byte order mark",
+      "purpose": "",
+      "alt": "Byte order mark",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "feff",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/markup.svg",
+      "subject": "Leftover assistant markup",
+      "purpose": "",
+      "alt": "Leftover assistant markup",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "markup",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/punct.svg",
+      "subject": "Em-dashes and fancy quotes",
+      "purpose": "",
+      "alt": "Em-dashes and fancy quotes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "punct",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/burst.svg",
+      "subject": "Uniform sentence rhythm",
+      "purpose": "",
+      "alt": "Uniform sentence rhythm",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "burst",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/device.svg",
+      "subject": "On-device detection and cleanup",
+      "purpose": "",
+      "alt": "On-device detection and cleanup",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "device",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/gens.svg",
+      "subject": "Cloud generations",
+      "purpose": "",
+      "alt": "Cloud generations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "gens",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud.svg",
+      "subject": "Deep cloud rewording",
+      "purpose": "",
+      "alt": "Deep cloud rewording",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cloud",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/expiry.svg",
+      "subject": "Credits expiry",
+      "purpose": "",
+      "alt": "Credits expiry",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "expiry",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/fit.svg",
+      "subject": "Best for",
+      "purpose": "",
+      "alt": "Best for",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "fit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-pro-monthly.svg",
+      "subject": "Pro monthly",
+      "purpose": "",
+      "alt": "Pro monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-pro-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-pro-yearly.svg",
+      "subject": "Pro yearly",
+      "purpose": "",
+      "alt": "Pro yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-pro-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-credit-pack.svg",
+      "subject": "Credit pack",
+      "purpose": "",
+      "alt": "Credit pack",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-credit-pack",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#E9EEF2;--surface:#FFFFFF;--surface-alt:#F6F8FA;--text:#1B2430;--text-quiet:#4A5768;--accent:#C81D6B;--accent-deep:#A51155;--on-accent:#FFFFFF;--secondary:#14555C;--line:#C9D3DB;--edge:#7E8D9A;--radius:14px;--radius-control:9px;--font-display:'Archivo',system-ui,sans-serif;--font-body:'Public Sans',system-ui,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,monospace;color-scheme:light}html{background:var(--background)}body{font-family:var(--font-body);color:var(--text);line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;line-height:1.15}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control)}a,button{transition:background-color .15s ease,color .15s ease,border-color .15s ease}button.ss-primary:hover{background:var(--accent-deep)}button.ss-primary:active{background:var(--accent-deep);transform:translateY(1px)}button.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}button.ss-primary[aria-disabled='true']:hover{background:var(--accent)}button.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:var(--radius-control)}button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}button.ss-secondary:active{background:#EDF1F5}button.quiet-action{text-decoration:underline;background:none;border:0;color:var(--secondary);cursor:pointer}button.quiet-action:hover{color:var(--accent-deep)}textarea,input,select{border:2px solid var(--edge);border-radius:var(--radius-control);background:var(--surface);font-family:var(--font-body)}textarea:focus,input:focus,select:focus{outline:none;border-color:var(--secondary)}.dropzone{border:2px dashed var(--edge);background:var(--surface-alt)}.dropzone.drag-over{border-style:solid;border-color:var(--accent);background:#FBEDF4}.code-point{font-family:var(--font-mono)}.mark-sliver{background:var(--accent);color:var(--on-accent);border-radius:2px;padding:0 .15em}.stamp-clean{color:var(--secondary);border:2.5px solid var(--secondary);border-radius:6px;font-family:var(--font-display)}:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.header-wordmark{white-space:nowrap}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-form",
-    "detect-watermark-artifacts",
-    "remove-flagged-artifacts",
-    "clean-uploaded-file",
-    "deep-rewrite-recheck"
+    "executableCapabilityIds": [
+      "contact-form",
+      "detect-watermark-artifacts",
+      "remove-flagged-artifacts",
+      "clean-uploaded-file",
+      "deep-rewrite-recheck"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Archivo:wght@400;500;600;700;800&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Detector & Remover",
-        "href": "/"
-      },
-      {
-        "label": "Detector",
-        "href": "/detector/"
-      },
-      {
-        "label": "Remover",
-        "href": "/remover/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Detector & Remover",
+          "href": "/"
+        },
+        {
+          "label": "Detector",
+          "href": "/detector/"
+        },
+        {
+          "label": "Remover",
+          "href": "/remover/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "An independent site run by its owner, not affiliated with Anthropic or OpenAI. Detection and cleanup find verifiable artifacts only; no tool can guarantee a result against every detector."
 }
