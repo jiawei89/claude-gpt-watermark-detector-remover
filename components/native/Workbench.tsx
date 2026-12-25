@@ -597,6 +597,17 @@ export default function Workbench({
                 {sourceReady ? s.detectReady : s.detectNotReady}
               </button>
             </div>
+            <div className="wm-quiet-row">
+              <details className="wm-more">
+                <summary>{s.moreOptions}</summary>
+                {dropZone(false)}
+              </details>
+            </div>
+          </div>
+          <div className="wm-part wm-lane" aria-live="polite">
+            <p className="wm-lane-head">{s.findingsTitle}</p>
+            <p className="wm-lane-hint">{s.findingsHint}</p>
+            {laneBody}
             <div data-capability="clean-uploaded-file" data-operation="tool-spec" data-state={cState} data-jtbd={s.jtbdClean}>
               <div className="wm-actions">
                 <button
@@ -608,41 +619,30 @@ export default function Workbench({
                   {sourceReady ? s.cleanButton : s.cleanNotReady}
                 </button>
               </div>
-              <div className="wm-quiet-row">
-                <details className="wm-more">
-                  <summary>{s.moreOptions}</summary>
-                  {dropZone(false)}
-                </details>
-                <div
-                  className="wm-scope-rewrite"
-                  data-capability="deep-rewrite-recheck"
-                  data-operation="tool-spec"
-                  data-state={rState}
-                  data-jtbd={s.jtbdRewrite}
-                  aria-controls={textId}
-                >
-                  <button type="button" className="wm-quiet" data-jtbd-action="rewrite" onClick={runRewrite}>
-                    {s.rewriteButton}
-                  </button>
-                  {rState === "working" ? progressBlock(rProgress, s.rewriteWorking) : null}
-                  {rewriteError ? (
-                    <p className="wm-error" role="alert" data-tool-blocker="rewrite-unavailable">{rewriteError}</p>
-                  ) : null}
-                  {rState === "success" && rewritten !== null ? cleanedPanel("rewrite", rewritten, null, 0) : null}
-                </div>
-              </div>
-              <p className="wm-paid-line">{s.paidLine}</p>
               {cState === "error" && cError ? (
                 <p className="wm-error" role="alert">{cError}</p>
               ) : null}
               {cState === "working" ? progressBlock(cProgress, cStage) : null}
               {cState === "success" && cleaned !== null ? cleanedPanel("clean", cleaned, recheck, removedCount) : null}
             </div>
-          </div>
-          <div className="wm-part wm-lane" aria-live="polite">
-            <p className="wm-lane-head">{s.findingsTitle}</p>
-            <p className="wm-lane-hint">{s.findingsHint}</p>
-            {laneBody}
+            <div
+              className="wm-scope-rewrite"
+              data-capability="deep-rewrite-recheck"
+              data-operation="tool-spec"
+              data-state={rState}
+              data-jtbd={s.jtbdRewrite}
+              aria-controls={textId}
+            >
+              <button type="button" className="wm-quiet" data-jtbd-action="rewrite" onClick={runRewrite}>
+                {s.rewriteButton}
+              </button>
+              {rState === "working" ? progressBlock(rProgress, s.rewriteWorking) : null}
+              {rewriteError ? (
+                <p className="wm-error" role="alert" data-tool-blocker="rewrite-unavailable">{rewriteError}</p>
+              ) : null}
+              {rState === "success" && rewritten !== null ? cleanedPanel("rewrite", rewritten, null, 0) : null}
+            </div>
+            <p className="wm-paid-line">{s.paidLine}</p>
           </div>
         </div>
       </div>

@@ -633,15 +633,27 @@ async function handleContact(request, env) {
   const bucket = (contactRate.get(bucketKey) ?? []).filter((t) => now - t < HOUR);
   if (bucket.length >= 5) return apiError(request, 429, "rate_limited", undefined, env);
   const mailed = await env.DB
-    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ? AND created_at > ?")
-    .bind(email, now - HOUR)
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE json_extract(payload, '$.email') = ? AND created_at > ?")
+    .bind(email, new Date(now - HOUR).toISOString())
     .first();
   if ((mailed?.n ?? 0) >= 5) return apiError(request, 429, "rate_limited", undefined, env);
   bucket.push(now);
   contactRate.set(bucketKey, bucket);
+  // Contract shape the owner's inbox reads: id "msg_" + 16 hex, the page the
+  // message was sent from, a payload JSON (name, email, message) and an
+  // ISO-8601 created_at.
+  const hex = [...crypto.getRandomValues(new Uint8Array(8))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  const payload = JSON.stringify({
+    name: String(body?.name ?? "").trim().slice(0, 200),
+    email,
+    topic: topic.slice(0, 200),
+    message,
+  });
   await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (email, topic, message, created_at) VALUES (?, ?, ?, ?)")
-    .bind(email, topic.slice(0, 200), message, now)
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(`msg_${hex}`, new URL(request.url).pathname.slice(0, 200), payload, new Date(now).toISOString())
     .run();
   return json({ sent: true }, 200, env);
 }

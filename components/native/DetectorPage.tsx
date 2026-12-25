@@ -59,7 +59,7 @@ export default function DetectorPage({ content, config }: NativeRouteProps) {
 function DetectorSection({ sec, s }: { sec: PageSection; s: UiStrings }) {
   if (sec.id === "detection-signals") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id={sec.id}>
         <div className="wm-sec-split">
           <div>
             <h2>{sec.title}</h2>
@@ -79,7 +79,7 @@ function DetectorSection({ sec, s }: { sec: PageSection; s: UiStrings }) {
   }
   if (sec.id === "limitations") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id={sec.id}>
         <h2>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         <ul className="wm-aside-list">
@@ -95,7 +95,7 @@ function DetectorSection({ sec, s }: { sec: PageSection; s: UiStrings }) {
   }
   if (sec.id === "start") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id={sec.id}>
         <div className="wm-closing">
           <h2>{sec.title}</h2>
           <Rich text={sec.body} className="wm-sec-body" />
@@ -115,7 +115,7 @@ function DetectorSection({ sec, s }: { sec: PageSection; s: UiStrings }) {
     );
   }
   return (
-    <section className="wm-sec">
+    <section className="wm-sec" id={sec.id}>
       <h2>{sec.title}</h2>
       <Rich text={sec.body} className="wm-sec-body" />
     </section>
