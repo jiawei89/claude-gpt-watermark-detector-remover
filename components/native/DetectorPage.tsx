@@ -11,6 +11,10 @@ import type { PageSection } from "@/lib/content";
 
 export default function DetectorPage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
+  // The closing section (its action links back to #tool) is the page's last
+  // section, after the FAQ, so a visitor convinced by the page starts there.
+  const closing = content.sections.find((sec) => sec.id === "start");
+  const sections = content.sections.filter((sec) => sec.id !== "start");
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -31,7 +35,7 @@ export default function DetectorPage({ content, config }: NativeRouteProps) {
             </div>
           </div>
         </div>
-        {content.sections.map((sec) => (
+        {sections.map((sec) => (
           <DetectorSection key={sec.id} sec={sec} s={s} />
         ))}
         <section className="wm-sec" aria-labelledby="detector-faq-title">
@@ -45,6 +49,7 @@ export default function DetectorPage({ content, config }: NativeRouteProps) {
             ))}
           </div>
         </section>
+        {closing ? <DetectorSection key={closing.id} sec={closing} s={s} /> : null}
       </main>
       <SiteFooter config={siteConfig} />
     </>

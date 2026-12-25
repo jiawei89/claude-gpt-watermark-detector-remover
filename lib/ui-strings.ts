@@ -85,6 +85,7 @@ export type UiStrings = {
   sampleLabel: string;
   trySample: string;
   resetLabel: string;
+  moreOptions: string;
   // Workbench states, chrome words and the contact form
   instrumentLabel: string;
   laneEmpty: string;
@@ -213,6 +214,7 @@ const en: UiStrings = {
   sampleLabel: "Sample",
   trySample: "Load the sample",
   resetLabel: "Clear",
+  moreOptions: "More options",
   instrumentLabel: "Watermark detector and remover",
   laneEmpty: "Nothing checked yet.",
   occurrenceWord: "occurrence",

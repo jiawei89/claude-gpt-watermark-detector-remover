@@ -684,6 +684,13 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-lane-hint { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
 .wm-lane-empty { margin: 6px 0; font-size: 0.95rem; color: var(--text-muted); }
 .wm-quiet-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: auto; }
+.wm-sample-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+.wm-lane .wm-sample-row { margin-top: auto; }
+.wm-sample-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; }
+.wm-more { margin-top: 12px; }
+.wm-more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.92rem; min-height: 44px; display: flex; align-items: center; }
+.wm-more summary:hover { color: var(--accent-hover); }
+.wm-more[open] summary { margin-bottom: 10px; }
 .wm-linklike { background: none; border: 0; padding: 8px 6px; min-height: 44px; color: var(--accent); font-weight: 600; font-size: 0.92rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .wm-linklike:hover { color: var(--accent-hover); }
 .wm-linklike:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }

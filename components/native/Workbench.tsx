@@ -219,7 +219,13 @@ export default function Workbench({
     setText(SAMPLE_TEXT);
     setFileName(null);
     resetResults();
-    toIdle();
+    if (mode === "remove") {
+      // The sample is a demo: load the example and run the clean right away
+      // so the visitor sees a real output, not just a filled textarea.
+      runClean(true, SAMPLE_TEXT);
+    } else {
+      toIdle();
+    }
   };
 
   const clearAll = () => {
@@ -232,15 +238,16 @@ export default function Workbench({
     sourceRef.current?.focus();
   };
 
-  const runClean = (withPunct: boolean) => {
-    if (!text.trim()) {
+  const runClean = (withPunct: boolean, source?: string) => {
+    const input = source ?? text;
+    if (!input.trim()) {
       setCError(withPunct ? s.emptyTextError : s.emptyFileError);
       setCState("error");
       return;
     }
-    const before = detectArtifacts(text);
+    const before = detectArtifacts(input);
     setDetection(before);
-    setAnalyzed(text);
+    setAnalyzed(input);
     setCError(null);
     setCState("working");
     setCProgress(10);
@@ -260,7 +267,7 @@ export default function Workbench({
       setCProgress,
       setCStage,
       () => {
-        const out = withPunct ? normalizePunct(cleanText(text)) : cleanText(text);
+        const out = withPunct ? normalizePunct(cleanText(input)) : cleanText(input);
         const after = detectArtifacts(out);
         setCleaned(out);
         setRemovedCount(Math.max(0, before.mechanical - after.mechanical));
@@ -405,7 +412,8 @@ export default function Workbench({
   );
 
   const quietRow = (
-    <div className="wm-quiet-row">
+    <div className="wm-sample-row">
+      <span className="wm-sample-tag">{s.sampleLabel}</span>
       <button type="button" className="wm-linklike" data-shipsite-sample onClick={loadSample}>{s.trySample}</button>
       <button type="button" className="wm-linklike" onClick={clearAll}>{s.resetLabel}</button>
     </div>
@@ -511,7 +519,6 @@ export default function Workbench({
           {cState === "error" && cError ? (
             <p className="wm-error" role="alert">{cError}</p>
           ) : null}
-          {quietRow}
           {cState === "working" ? progressBlock(cProgress, cStage) : null}
           {dState !== "idle" && detection && detection.findings.length > 0 ? (
             <div className="wm-findings-wrap">
@@ -520,6 +527,7 @@ export default function Workbench({
             </div>
           ) : null}
           {cState === "success" && cleaned !== null ? cleanedPanel("clean", cleaned, recheck, removedCount) : null}
+          {quietRow}
         </div>
       </section>
     );
@@ -555,8 +563,8 @@ export default function Workbench({
           {dState === "error" && error ? (
             <p className="wm-error" role="alert">{error}</p>
           ) : null}
-          {quietRow}
           {laneBody}
+          {quietRow}
         </div>
       </section>
     );
@@ -590,7 +598,10 @@ export default function Workbench({
               </button>
             </div>
             <div data-capability="clean-uploaded-file" data-operation="tool-spec" data-state={cState} data-jtbd={s.jtbdClean}>
-              {dropZone(false)}
+              <details className="wm-more">
+                <summary>{s.moreOptions}</summary>
+                {dropZone(false)}
+              </details>
               <div className="wm-actions">
                 <button
                   type="button"
