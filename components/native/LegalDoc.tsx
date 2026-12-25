@@ -1,6 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
-import { Rich } from "./richtext";
+import { Rich, Inline } from "./richtext";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection, PageTable } from "@/lib/content";
@@ -30,7 +30,7 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
                 {faq.map((f) => (
                   <details key={f.question} className="wm-faq-item">
                     <summary>{f.question}</summary>
-                    <p className="wm-faq-a">{f.answer}</p>
+                    <p className="wm-faq-a"><Inline text={f.answer} /></p>
                   </details>
                 ))}
               </div>
@@ -54,7 +54,7 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
 
 function LegalSection({ sec }: { sec: PageSection }) {
   return (
-    <section className="wm-legal-sec">
+    <section id={sec.id} className="wm-legal-sec">
       <h2>{sec.title}</h2>
       <Rich text={sec.body} className="wm-legal-body" />
       {sec.table ? <DataTable table={sec.table} /> : null}

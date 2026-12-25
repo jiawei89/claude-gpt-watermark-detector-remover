@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import Workbench from "./Workbench";
-import { Rich } from "./richtext";
+import { Rich, Inline } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { detectArtifacts } from "@/lib/watermark";
 import { SAMPLE_TEXT } from "@/lib/sample-text";
@@ -49,7 +49,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             {(content.faq ?? []).map((f) => (
               <details key={f.question} className="wm-faq-item">
                 <summary>{f.question}</summary>
-                <p className="wm-faq-a">{f.answer}</p>
+                <p className="wm-faq-a"><Inline text={f.answer} /></p>
               </details>
             ))}
           </div>

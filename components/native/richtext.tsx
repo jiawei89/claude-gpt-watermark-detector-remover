@@ -27,6 +27,10 @@ function inline(text: string, keyBase: string): ReactNode[] {
   return parts;
 }
 
+export function Inline({ text }: { text: string }) {
+  return <>{inline(text, "i")}</>;
+}
+
 export function Rich({ text, className }: { text: string; className?: string }) {
   const paras = text.split(/\n{2,}/);
   return (

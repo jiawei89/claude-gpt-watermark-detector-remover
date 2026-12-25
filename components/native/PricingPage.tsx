@@ -51,7 +51,7 @@ function PricingSection({
 }) {
   if (sec.id === "plans") {
     return (
-      <section className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
         <div className="wm-plan-grid">
           {(sec.items ?? []).map((item) => (
@@ -67,7 +67,7 @@ function PricingSection({
   }
   if (sec.id === "comparison") {
     return (
-      <section className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         {sec.table ? <DataTable table={sec.table} /> : null}
@@ -76,7 +76,7 @@ function PricingSection({
   }
   if (sec.id === "faq") {
     return (
-      <section className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         <div className="wm-faq-list">
@@ -91,7 +91,7 @@ function PricingSection({
     );
   }
   return (
-    <section className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+    <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
       <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
       <Rich text={sec.body} className="wm-sec-body" />
       {sec.table ? <DataTable table={sec.table} /> : null}

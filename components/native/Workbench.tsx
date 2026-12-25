@@ -598,19 +598,21 @@ export default function Workbench({
               </button>
             </div>
             <div data-capability="clean-uploaded-file" data-operation="tool-spec" data-state={cState} data-jtbd={s.jtbdClean}>
-              <details className="wm-more">
-                <summary>{s.moreOptions}</summary>
-                {dropZone(false)}
-              </details>
               <div className="wm-actions">
                 <button
                   type="button"
-                  className="wm-btn wm-primary"
+                  className="wm-btn wm-secondary"
                   data-jtbd-action="clean"
                   onClick={() => runClean(false)}
                 >
                   {sourceReady ? s.cleanButton : s.cleanNotReady}
                 </button>
+              </div>
+              <div className="wm-quiet-row">
+                <details className="wm-more">
+                  <summary>{s.moreOptions}</summary>
+                  {dropZone(false)}
+                </details>
                 <div
                   className="wm-scope-rewrite"
                   data-capability="deep-rewrite-recheck"
@@ -641,7 +643,6 @@ export default function Workbench({
             <p className="wm-lane-head">{s.findingsTitle}</p>
             <p className="wm-lane-hint">{s.findingsHint}</p>
             {laneBody}
-            {quietRow}
           </div>
         </div>
       </div>

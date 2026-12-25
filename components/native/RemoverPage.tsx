@@ -1,7 +1,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import Workbench from "./Workbench";
-import { Rich } from "./richtext";
+import { Rich, Inline } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
@@ -129,7 +129,7 @@ function RemoverSection({
           {faq.map((f) => (
             <details key={f.question} className="wm-faq-item">
               <summary>{f.question}</summary>
-              <p className="wm-faq-a">{f.answer}</p>
+              <p className="wm-faq-a"><Inline text={f.answer} /></p>
             </details>
           ))}
         </div>
