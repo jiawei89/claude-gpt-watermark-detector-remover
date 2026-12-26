@@ -266,6 +266,17 @@
       "copyContractRef": "copy:31742b284fca9b57f109a03ddd787f830dcc0b533283f977f8423bd385d863af",
       "verdict": "not_applicable",
       "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/watermark-algorithm-updates/",
+      "contentKey": "watermark-algorithm-updates",
+      "role": "guide",
+      "title": "How Watermark Signals Change After a Model Update",
+      "description": "Which watermark signals shift when a model updates, which barely move, and how to re-verify your own text step by step with code-point-level findings.",
+      "index": true,
+      "navLabel": "Watermark updates",
+      "lastModified": "2026-12-26",
+      "canonical": "/watermark-algorithm-updates/"
     }
   ],
   "nav": [
@@ -280,6 +291,10 @@
     {
       "label": "Remover",
       "href": "/remover/"
+    },
+    {
+      "label": "Watermark updates",
+      "href": "/watermark-algorithm-updates/"
     },
     {
       "label": "Pricing",

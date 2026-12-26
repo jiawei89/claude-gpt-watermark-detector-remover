@@ -61,7 +61,7 @@
     {
       "id": "start",
       "title": "Check your text",
-      "body": "The detector above is ready. If the report comes back dirty, clean it on the remover page and re-check there.",
+      "body": "The detector above is ready. If the report comes back dirty, clean it on the remover page and re-check there. After a model update, re-verify your saved sample against the new report: the [watermark algorithm updates guide](/watermark-algorithm-updates/) walks through what changes and how to re-check, step by step.",
       "items": [
         {
           "title": "Next step",

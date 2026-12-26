@@ -1,0 +1,138 @@
+{
+  "title": "How Watermark Signals Change After a Model Update",
+  "description": "Which watermark signals shift when a model updates, which barely move, and how to re-verify your own text step by step with code-point-level findings.",
+  "h1": "Watermark Algorithm Updates: What Changes and How to Re-Verify Your Text",
+  "heroText": "Short answer: after a model update, byte-level marks — zero-width characters, direction marks, leftover markup — stay essentially the same, because they are inserted characters, not model behaviour. Stylistic signals drift with the new model's writing habits, so the same counts can legitimately rise or fall. This guide explains what each signal family can prove and walks you through re-verifying your own text, finding by finding.",
+  "ctas": [
+    {
+      "label": "Re-check my text",
+      "href": "/detector/",
+      "primary": true
+    },
+    {
+      "label": "Clean flagged text",
+      "href": "/remover/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "signal-families",
+      "title": "Three signal families, three different kinds of evidence",
+      "body": "Everything the detector reports belongs to one of three families, and each family proves something different. Knowing which family a finding belongs to is what lets you predict how it behaves across a model update.",
+      "items": [
+        {
+          "title": "Invisible characters",
+          "body": "Zero-width marks, direction controls and byte-order marks inserted into the text. This is proof of inserted marks: a finding names an exact Unicode code point at an exact position, so you can open the text and verify the character yourself. It is the strongest evidence the report can carry."
+        },
+        {
+          "title": "Leftover markup",
+          "body": "Fragments of assistant-style formatting that survive copying from a chat window. This is proof of assistant artifacts — formatting habits that a human writer working in a normal editor would not leave behind."
+        },
+        {
+          "title": "Stylistic signals",
+          "body": "Em-dash habits, uniform sentence rhythm, AI-flavored word frequency. These are a pattern, not proof of a specific insertion: they also occur in human writing, which is why the detector reports them as signals and lets the per-finding confidence verdict carry the uncertainty."
+        }
+      ]
+    },
+    {
+      "id": "byte-level-stability",
+      "title": "Byte-level marks barely change",
+      "body": "When a model is updated, the characters already sitting in your text do not move. A zero-width space (U+200B), a zero-width non-joiner (U+200C), a zero-width joiner (U+200D) or a byte-order mark (U+FEFF) is an inserted character: it exists in your document independently of whatever model produced the text, and no update reaches into your file and removes it. Markup that survived copy-paste behaves the same way — it is bytes in your text, not behaviour in a model.",
+      "items": [
+        {
+          "title": "Why they are stable",
+          "body": "Stylistic habits live in the model and change when the model changes. Inserted characters live in the text and change only when someone edits the text. That is the whole distinction, and it is why byte-level findings mean the same thing before and after an update: if the detector reported three U+200B marks before the update, the same text still carries those three marks after it."
+        },
+        {
+          "title": "What this means for your old report",
+          "body": "A byte-level finding from before an update remains valid evidence afterwards. The practical consequence: if your pre-update report flagged hidden characters and you never cleaned them, re-checking will find them again. And if your pre-update report was clean at the byte level, an update alone will not make marks appear."
+        }
+      ]
+    },
+    {
+      "id": "style-drift",
+      "title": "Style signals drift with the model",
+      "body": "The stylistic family is the opposite story. Em-dash density, sentence rhythm and favored words reflect the current model's writing habits, and an update can change those habits. The same passage that read as high em-dash density under one model may read as ordinary under the next, and the reverse is just as possible. Neither shift is an error in the report — the counts are honest measurements of a text whose reference frame moved.",
+      "items": [
+        {
+          "title": "Compare counts, don't worship thresholds",
+          "body": "The practical skill after an update is comparison, not threshold-reading. Run the same sample before and after, write down the counts the report gives for each stylistic signal, and look at the direction and size of the movement. A single number against a fixed line tells you less than the same number's trend across two checks."
+        },
+        {
+          "title": "Weight the families differently",
+          "body": "Because stylistic signals are a pattern rather than proof, treat their drift as context, not as a verdict. A style count rising after an update does not mean new marks were inserted; nothing was inserted. It means the model's habits shifted around your text. The byte-level findings remain your anchor."
+        }
+      ]
+    },
+    {
+      "id": "re-verify-steps",
+      "title": "How to re-verify after an update, step by step",
+      "body": "Re-verification is a small, repeatable routine. It takes one saved sample and a few runs of the free browser check on the detector page.",
+      "items": [
+        {
+          "title": "Step 1 — Keep a sample from before the update",
+          "body": "Save a copy of any text you checked before the update, together with its report. This sample is your control: it is the only way to tell a real change in the signals from a change in the text. A few paragraphs with a handful of findings make a better sample than a whole document, because you can read every line of the report."
+        },
+        {
+          "title": "Step 2 — Paste the same sample into the detector",
+          "body": "Open /detector/ and paste the sample unchanged — no reformatting, no re-saving through another tool, or you risk introducing or stripping characters and muddying the comparison. The check runs on your own device, with nothing uploaded."
+        },
+        {
+          "title": "Step 3 — Read each finding line by line",
+          "body": "Every line of the report gives you a code point, a count, a position and a confidence verdict. Compare each line against your saved report: same code points, same counts, same positions means the byte layer is untouched. Then read the stylistic lines and note which counts moved and by how much."
+        },
+        {
+          "title": "Step 4 — Clean and re-run until the report is clear",
+          "body": "For byte-level findings you want gone, clean the text on /remover/ and re-run the check on the cleaned output; the remover re-runs this same detector on what it produces, so the loop closes on the report, not on a promise. Expect style counts to change as the wording changes — that is the rewrite working — and judge the result by the byte-level lines coming back empty."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one sample, two checks",
+      "body": "Say you checked this sentence before an update — 'The results were consistent; indeed, they confirmed the hypothesis.' — and the report came back with three lines: U+200B (zero-width space), count 2, positions 14 and 41, high confidence; U+FEFF (byte-order mark), count 1, position 1, high confidence; and a stylistic line for em-dash usage at medium confidence. You saved the sentence and the report.",
+      "items": [
+        {
+          "title": "After the update: what matches",
+          "body": "You paste the identical sentence into the detector again. The U+200B line comes back with the same code point, the same count of 2 and the same positions 14 and 41. The U+FEFF line matches too. Nothing in the update changed your text, and the report confirms it line by line — this is exactly what 'stable' looks like in practice: identical findings, verifiable at each position in the text itself."
+        },
+        {
+          "title": "After the update: what moved",
+          "body": "The stylistic line for em-dash usage now reads differently — perhaps lower, perhaps higher. Nothing was inserted or deleted; the model's habits shifted and the count drifted with them. You note the movement and move on. The correct reading of this example is the one this whole page argues: byte lines matched, style lines drifted, and only the line-by-line comparison told you which was which."
+        }
+      ]
+    },
+    {
+      "id": "why-code-points",
+      "title": "Why code-point inspection beats a single score",
+      "body": "After an update, a single confidence score tells you almost nothing: did the score drop because hidden characters were cleaned, because style counts drifted, or because the scoring itself moved? A list of model versions does not answer it either. What answers it is item-by-item inspection — reading each finding's code point, count, position and confidence against your saved report, so you can see for yourself which signals changed and which did not. That is what this guide teaches, and it is what the report is built for: every line is one you can verify in your own text.",
+      "items": [
+        {
+          "title": "The skill transfers",
+          "body": "Once you have read one report line by line and compared it against a saved one, you can repeat the routine after every future update in minutes: same sample, same paste, same comparison. You stop depending on anyone's blended number and start reading the evidence directly."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Re-check your text now",
+      "body": "The detector is ready whenever you are: paste your text and read the report line by line. If the byte-level findings come back flagged, clean them and re-verify in the same loop.",
+      "items": [
+        {
+          "title": "Next step",
+          "body": "Run your sample through the [watermark detector](/detector/) now, and if it flags hidden characters, [clean and re-check](/remover/) until the report is clear."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "My report was clean before the update. Do I still need to re-check?",
+      "answer": "If the text is unchanged and your byte-level lines were clean, an update alone will not put marks into it — but the stylistic counts can read differently against the new model's habits. Re-run the same sample once, compare the style lines against your saved report, and you will know exactly what moved."
+    },
+    {
+      "question": "Can an update change which hidden characters are used?",
+      "answer": "A scheme can change its habits, and the report is built so that shows up in the findings rather than hiding behind a score: every character is listed with its exact code point and position, whatever that code point is. If a line names a code point you do not recognize, look it up in any Unicode table and you will know precisely what is sitting in your text."
+    }
+  ]
+}
