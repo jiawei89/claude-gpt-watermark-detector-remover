@@ -1606,7 +1606,13 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-GS66M2C9JV"
+    "ga4": "G-GS66M2C9JV",
+    "clarity": "zz1agdn8vf",
+    "gtm": "GTM-MHBVJFDH",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "gptwatermarkremover.site"
+    }
   },
   "googleSiteVerification": "9Q1ELzhPHMzhbDbFJiHqigjooATg8QhZFQ-yc3I5BMs"
 }
