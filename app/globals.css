@@ -600,6 +600,33 @@ a.wm-primary { display: inline-block; text-decoration: none; }
   font-family: var(--font-display);
   background: var(--surface-alt);
 }
+/* Narrow screens: give the record tables a scroll width instead of squeezing
+   a column below its header ("Code points" needs its two words on one line). */
+@media (max-width: 700px) {
+  .wm-table { min-inline-size: 640px; }
+}
+.wm-sample { margin: 18px 0; }
+.wm-sample figcaption { margin: 0 0 6px; font-size: 0.85rem; color: var(--text-muted); }
+.wm-sample-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-control);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.wm-inv-mark {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
 
 /* ============ Phone ============ */
 @media (max-width: 900px) {

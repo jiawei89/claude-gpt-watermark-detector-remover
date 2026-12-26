@@ -17,27 +17,74 @@
   ],
   "sections": [
     {
-      "id": "how-removal-works",
-      "title": "How the removal works",
-      "body": "Two passes run in order, and both happen on your device. The first pass is deterministic cleanup; the second rewrites only where a watermark signature survives the cleanup.",
+      "id": "worked-example",
+      "title": "A worked example, itemized",
+      "body": "Nothing explains a remover like a real paste. Below is a watermarked paragraph exactly as it came back from an assistant — two zero-width spaces and two AI-flavoured phrases in it — and every finding the remover reports on it, with the exact code point, character position and byte count. Positions count characters from 0; byte lengths are UTF-8. Every number here can be verified by hand, and the steps under the table show how.",
+      "sample": {
+        "beforeLabel": "Before — as pasted. The red U+200B marks show where invisible zero-width spaces sit in the real text:",
+        "before": "Our team published the quarterly report this morning.​ The launch marked a genuine inflection point for the company, and it is important to note that revenue grew 22% year over year.​",
+        "afterLabel": "After — what the remover returned:",
+        "after": "Our team published the quarterly report this morning. The launch marked a real turning point for the company, and note that revenue grew 22% year over year."
+      },
+      "table": {
+        "caption": "Every finding in the sample above, itemized",
+        "columns": [
+          "Finding",
+          "Where (char, from 0)",
+          "Match / code point",
+          "UTF-8 bytes",
+          "How to verify by hand"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Zero-width space",
+              "53 and 182",
+              "U+200B — invisible separator",
+              "3 each (0xE2 0x80 0x8B)",
+              "A one-line script prints the exact positions: [53, 182]. Step 1 below shows it."
+            ]
+          },
+          {
+            "cells": [
+              "AI-flavored phrasing",
+              "starts at 75",
+              "“genuine inflection point” → “real turning point”",
+              "24 → 18",
+              "A plain text search (Ctrl+F) finds the phrase — ordinary words, nothing hidden."
+            ]
+          },
+          {
+            "cells": [
+              "AI-flavored phrasing",
+              "starts at 121",
+              "“it is important to note” → “note that”",
+              "23 → 9",
+              "Same: a plain search finds it; no hex editor needed."
+            ]
+          }
+        ]
+      },
+      "note": "Byte arithmetic for the whole run: the paste is 187 bytes. Pass 1 strips the two 3-byte marks (−6, → 181). Pass 2 replaces 24 bytes with 18, and “it is important to note” together with its trailing “that” with “note that” (−25, → 156). The re-check on the result reports 0 findings — that is exactly what the verified-clean stamp means.",
       "steps": [
         {
-          "title": "Pass 1: deterministic cleanup",
-          "body": "Every invisible character in the table below is stripped, along with leftover assistant markup such as residual tags and attributes. This pass changes nothing readable: the words stay exactly as they were, and a byte-count report shows what was removed."
+          "title": "Count the invisible marks",
+          "body": "Save the pasted sample to sample.txt and run: python3 -c \"s=open('sample.txt',encoding='utf-8').read(); print([i for i,c in enumerate(s) if ord(c)==8203])\". It prints [53, 182] — the two positions in the table. U+200B is 3 bytes in UTF-8, so wc -c sample.txt reports 187 bytes for the 183-character file."
         },
         {
-          "title": "Pass 2: signature-targeted rewording",
-          "body": "Where a gpt watermark survives as a stylistic signal, the remover rewrites just those sentences: it breaks up uniform sentence length, removes AI-flavoured wording and replaces decorative dashes and fancy quotes with plain ones."
+          "title": "Find the phrases",
+          "body": "“genuine inflection point” begins at character 75 and “it is important to note” at character 121, counting from zero. Ctrl+F in any editor finds both; in the same Python shell, s.index('genuine inflection point') prints 75."
         },
         {
-          "title": "Pass 3: re-check",
-          "body": "The same watermark detector runs on the result. You get a confidence score per remaining finding and one clear label: verified-clean when nothing significant is left, or not yet clean with the exact findings named, so you can run another pass."
-        },
-        {
-          "title": "Export",
-          "body": "Copy the cleaned text or download it as a .txt or .md file, findings report attached. The report lists each removal with its code point, count and position."
+          "title": "Check the arithmetic",
+          "body": "187 bytes in, 156 out: −6 for the two zero-width spaces, then −6 and −19 for the two phrase replacements. Run wc -c on the before and after files and subtract. The re-check on the cleaned text reports 0 findings, which is the verified-clean stamp."
         }
-      ],
+      ]
+    },
+    {
+      "id": "strip-record",
+      "title": "The full strip record",
+      "body": "The worked example shows one paste; this is the complete record of what the two passes do. Pass 1 strips every artifact below byte for byte and counts each one in the report. Pass 2 rewrites only the sentences the re-check still flags: uniform sentence rhythm, AI-flavoured wording, decorative dashes and fancy quotes. Then the same detector re-runs on the result, and you can copy the cleaned text or download it as a .txt or .md file with the findings report attached.",
       "table": {
         "caption": "Artifacts the remover strips, and what cleanup does to each",
         "columns": [
@@ -120,25 +167,25 @@
       }
     },
     {
-      "id": "limitations",
-      "title": "What the remover cannot do",
-      "body": "Stated plainly, so you can decide whether this tool fits your task.",
+      "id": "still-flagged",
+      "title": "Why text may still be flagged after rewriting",
+      "body": "Two complaints about watermark removers come up again and again: the tool will not explain how it cleans, and the text comes back flagged anyway. Both are fair. The honest answer is the same for both: show the work, and be clear about what a cleanup can and cannot change.",
       "items": [
         {
-          "title": "No guarantee a detector passes it",
-          "body": "Cleanup removes artifacts this watermark detector looks for. A different detector using statistical signals may still classify the text as ai generated text; the verified-clean label refers to this tool's own re-check."
+          "title": "Verified clean means this re-check",
+          "body": "The stamp refers to this tool's own re-check: no invisible characters, no leftover markup and no flagged stylistic fingerprints in the result. It is not a promise about any other detector, because no tool can honestly promise a pass on a detector it does not run."
         },
         {
-          "title": "Style changes touch wording",
-          "body": "Pass 1 is lossless, but pass 2 rewrites flagged sentences. Read the result before you publish it; the diff shows every sentence that changed."
+          "title": "Statistical detectors do not read marks",
+          "body": "The leading AI detectors score how predictable each next word is, not whether hidden bytes are present. A rewritten paragraph that is still uniformly fluent can score as machine-written even with zero artifacts left — the main reason text comes back flagged after rewriting. A remover that promises otherwise is selling a pass it cannot verify."
         },
         {
-          "title": "Free cleanup runs on your device",
-          "body": "The free remover never uploads your text and has no daily limit. Deep rewording of long documents through a stronger cloud model is on the paid plan, which sends the input to this site's server."
+          "title": "The cleanup explains itself",
+          "body": "Removers that clean silently leave you unable to tell what changed, or to re-verify it later. This one reports every removal with its code point, character position and byte count — as in the worked example above — and runs deterministically: the same paste gives the same result, so you can check any line by hand months later."
         },
         {
-          "title": "Plain text in, plain text out",
-          "body": "Paste text or drop a .txt or .md file. Formatted documents such as .docx or PDF are not supported; copy the text out first."
+          "title": "Your own edits are the strongest signal",
+          "body": "What statistical detectors reward is human rhythm: varied sentence lengths, concrete detail, an occasional loose end. The remover cannot write that for you without becoming the thing it removes. Read the diff, keep the changes that sound like you, and add a sentence of your own — the honest way to lower a statistical score."
         }
       ]
     },

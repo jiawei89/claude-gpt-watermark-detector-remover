@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import Workbench from "./Workbench";
@@ -15,6 +16,62 @@ type RemoverTable = {
   caption?: string;
   lastCheckedAt?: string;
 };
+
+type RemoverSample = {
+  beforeLabel?: string;
+  before?: string;
+  afterLabel?: string;
+  after?: string;
+};
+
+const ZWSP = "\u200b";
+
+// The site's signature: the invisible characters rendered visibly, in the
+// accent colour, exactly where they sit in the real text.
+function SampleText({ text }: { text: string }) {
+  const parts = text.split(ZWSP);
+  return (
+    <>
+      {parts.map((part, i) => (
+        <Fragment key={i}>
+          {i > 0 ? (
+            <mark className="wm-inv-mark" title="U+200B — zero-width space, invisible in the real text">
+              U+200B
+            </mark>
+          ) : null}
+          {part}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+function StripTable({ table }: { table?: RemoverTable }) {
+  if (!table?.rows?.length) return null;
+  return (
+    <div className="wm-table-wrap ss-scroll">
+      <table className="wm-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {(table.columns ?? []).map((c) => (
+              <th key={c} scope="col">{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r, i) => (
+            <tr key={i}>
+              {(r.cells ?? []).map((cell, j) => (
+                <td key={j}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function RemoverPage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
@@ -57,12 +114,24 @@ function RemoverSection({
   s: UiStrings;
   faq: Array<{ question: string; answer: string }>;
 }) {
-  if (sec.id === "how-removal-works") {
-    const table = (sec as unknown as { table?: RemoverTable }).table;
+  if (sec.id === "worked-example") {
+    const extra = sec as unknown as { table?: RemoverTable; sample?: RemoverSample; note?: string };
     return (
       <section className="wm-sec">
         <h2>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
+        <figure className="wm-sample">
+          <figcaption>{extra.sample?.beforeLabel}</figcaption>
+          <pre className="wm-sample-pre">
+            <SampleText text={extra.sample?.before ?? ""} />
+          </pre>
+        </figure>
+        <StripTable table={extra.table} />
+        <figure className="wm-sample">
+          <figcaption>{extra.sample?.afterLabel}</figcaption>
+          <pre className="wm-sample-pre">{extra.sample?.after}</pre>
+        </figure>
+        {extra.note ? <Rich text={extra.note} className="wm-sec-body" /> : null}
         <ol className="wm-steps">
           {(sec.steps ?? []).map((st) => (
             <li key={st.title}>
@@ -71,40 +140,25 @@ function RemoverSection({
             </li>
           ))}
         </ol>
-        {table && table.rows ? (
-          <>
-            <div className="wm-table-wrap ss-scroll">
-              <table className="wm-table">
-                {table.caption ? <caption>{table.caption}</caption> : null}
-                <thead>
-                  <tr>
-                    {(table.columns ?? []).map((c) => (
-                      <th key={c} scope="col">{c}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {table.rows.map((r, i) => (
-                    <tr key={i}>
-                      {(r.cells ?? []).map((cell, j) => (
-                        <td key={j}>{cell}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {table.lastCheckedAt ? (
-              <p className="wm-table-note">
-                Artifact record checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
-              </p>
-            ) : null}
-          </>
+      </section>
+    );
+  }
+  if (sec.id === "strip-record") {
+    const extra = sec as unknown as { table?: RemoverTable };
+    return (
+      <section className="wm-sec">
+        <h2>{sec.title}</h2>
+        <Rich text={sec.body} className="wm-sec-body" />
+        <StripTable table={extra.table} />
+        {extra.table?.lastCheckedAt ? (
+          <p className="wm-table-note">
+            Artifact record checked <time dateTime={extra.table.lastCheckedAt}>{extra.table.lastCheckedAt}</time>.
+          </p>
         ) : null}
       </section>
     );
   }
-  if (sec.id === "limitations") {
+  if (sec.id === "still-flagged") {
     return (
       <section className="wm-sec">
         <h2>{sec.title}</h2>

@@ -633,11 +633,11 @@
           {
             "type": "steps",
             "variant": "the clean pipeline in plain numbered steps",
-            "source": "how-removal-works"
+            "source": "worked-example"
           },
           {
             "type": "prose",
-            "source": "limitations",
+            "source": "still-flagged",
             "emphasis": "quiet"
           },
           {

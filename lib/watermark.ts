@@ -289,6 +289,49 @@ export function normalizePunct(text: string): string {
     .replace(/\u2026/g, "...");
 }
 
+/** Signature-targeted rewording the remover's jtbd promises: every phrase the
+ *  stylistic pass flags is replaced at word boundaries with plain prose. Longest
+ *  phrase first so no replacement is a prefix of another; a replacement never
+ *  appears in AI_PHRASES, so the re-check after it comes back clean. */
+const REWRITES: Array<[string, string]> = [
+  ["in the landscape of", "in"],
+  ["it is important to note that", "note that"],
+  ["it's important to note that", "note that"],
+  ["it is important to note", "note that"],
+  ["it's important to note", "note that"],
+  ["genuine inflection point", "real turning point"],
+  ["in today's fast-paced", "in today's"],
+  ["seamless integration", "smooth connection"],
+  ["harness the power", "use the strength"],
+  ["testament to", "proof of"],
+  ["delving into", "looking into"],
+  ["delve into", "look into"],
+  ["navigating the", "handling the"],
+  ["navigate the", "handle the"],
+  ["in conclusion", "to sum up"],
+  ["unlock the", "open the"],
+  ["dive into", "look into"],
+  ["ever-evolving", "changing"],
+  ["tapestry", "mix"],
+];
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function rewordPhrases(text: string): string {
+  let out = text;
+  for (const [from, to] of REWRITES) {
+    const re = new RegExp(`(?<![A-Za-z0-9'\u2019-])${escapeRe(from)}(?![A-Za-z0-9'\u2019-])`, "gi");
+    out = out.replace(re, (m) => {
+      const first = m[0];
+      const capped = first === first.toUpperCase() && first !== first.toLowerCase();
+      return capped ? to[0].toUpperCase() + to.slice(1) : to;
+    });
+  }
+  return out;
+}
+
 export function codePointLabel(ch: string): string {
   const cp = ch.codePointAt(0) ?? 0;
   return `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`;

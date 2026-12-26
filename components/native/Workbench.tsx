@@ -8,7 +8,7 @@
 // never leaves the browser except the explicitly paid rewrite.
 
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
-import { cleanText, codePointLabel, detectArtifacts, normalizePunct, type Detection, type Finding } from "@/lib/watermark";
+import { cleanText, codePointLabel, detectArtifacts, normalizePunct, rewordPhrases, type Detection, type Finding } from "@/lib/watermark";
 import { SAMPLE_TEXT } from "@/lib/sample-text";
 import type { UiStrings } from "@/lib/ui-strings";
 import { fmt } from "@/lib/fmt";
@@ -267,7 +267,7 @@ export default function Workbench({
       setCProgress,
       setCStage,
       () => {
-        const out = withPunct ? normalizePunct(cleanText(input)) : cleanText(input);
+        const out = withPunct ? rewordPhrases(normalizePunct(cleanText(input))) : cleanText(input);
         const after = detectArtifacts(out);
         setCleaned(out);
         setRemovedCount(Math.max(0, before.mechanical - after.mechanical));
@@ -459,7 +459,7 @@ export default function Workbench({
   );
 
   const cleanedPanel = (kind: "clean" | "rewrite", out: string, after: Detection | null, removed: number) => {
-    const isClean = !!after && after.mechanical === 0;
+    const isClean = !!after && after.findings.length === 0;
     const mechLeft = after ? after.mechanical : 0;
     const note = isClean
       ? s.recheckCleanLine
