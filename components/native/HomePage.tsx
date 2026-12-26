@@ -20,6 +20,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   // section, after the FAQ, so a visitor convinced by the page starts there.
   const closing = content.sections.find((sec) => sec.id === "start-clean");
   const sections = content.sections.filter((sec) => sec.id !== "start-clean");
+  const updated = siteConfig.routes.find((route) => route.path === "/")?.lastModified;
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -38,6 +39,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </a>
               ))}
             </div>
+            {updated ? (
+              <p className="wm-updated">
+                {s.legalUpdated}: <time dateTime={updated}>{updated}</time>
+              </p>
+            ) : null}
           </div>
         </div>
         {sections.map((sec) => (
@@ -64,7 +70,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 function HomeSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode {
   if (sec.id === "what-gets-detected") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id="what-gets-detected">
         <div className="wm-sec-split">
           <div>
             <h2>{sec.title}</h2>
@@ -85,7 +91,7 @@ function HomeSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode 
   }
   if (sec.id === "how-it-works") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id="how-it-works">
         <h2>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         <ol className="wm-steps">
@@ -101,7 +107,7 @@ function HomeSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode 
   }
   if (sec.id === "limitations") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id="limitations">
         <div className="wm-aside">
           <h2>{sec.title}</h2>
           <Rich text={sec.body} className="wm-sec-body" />
@@ -119,7 +125,7 @@ function HomeSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode 
   }
   if (sec.id === "start-clean") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id="start-clean">
         <div className="wm-closing">
           <h2>{sec.title}</h2>
           <Rich text={sec.body} className="wm-sec-body" />
@@ -139,7 +145,7 @@ function HomeSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode 
     );
   }
   return (
-    <section className="wm-sec">
+    <section className="wm-sec" id={sec.id}>
       <h2>{sec.title}</h2>
       <Rich text={sec.body} className="wm-sec-body" />
     </section>

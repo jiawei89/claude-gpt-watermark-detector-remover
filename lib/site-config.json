@@ -47,7 +47,7 @@
     {
       "path": "/detector/",
       "contentKey": "detector",
-      "title": "GPT & Claude Watermark Detector – Check Text Free",
+      "title": "Chat GPT Watermark Detector – Check GPT & Claude Text Free",
       "description": "Free GPT and Claude watermark checker. Paste text and get a per-finding report: every hidden character's code point, count, position and a confidence verdict.",
       "index": true,
       "canonical": "/detector/",
@@ -75,7 +75,7 @@
     {
       "path": "/remover/",
       "contentKey": "remover",
-      "title": "Remove GPT & Claude Watermarks from Text Online – Free",
+      "title": "Remove GPT Watermark from Text Online – Free (GPT & Claude)",
       "description": "Paste AI-generated text and remove GPT & Claude watermarks in your browser: invisible characters stripped, leftover markup cleaned, and every result re-checked and labelled. Free, no sign-up.",
       "index": true,
       "canonical": "/remover/",

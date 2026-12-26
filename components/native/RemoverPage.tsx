@@ -117,7 +117,7 @@ function RemoverSection({
   if (sec.id === "worked-example") {
     const extra = sec as unknown as { table?: RemoverTable; sample?: RemoverSample; note?: string };
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id="how-removal-works">
         <h2>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         <figure className="wm-sample">
@@ -160,7 +160,7 @@ function RemoverSection({
   }
   if (sec.id === "still-flagged") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id="limitations">
         <h2>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         <div className="wm-item-grid">
@@ -176,7 +176,7 @@ function RemoverSection({
   }
   if (sec.id === "faq") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id="faq">
         <h2>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         <div className="wm-faq-list">
@@ -192,7 +192,7 @@ function RemoverSection({
   }
   if (sec.id === "closing") {
     return (
-      <section className="wm-sec">
+      <section className="wm-sec" id="closing">
         <div className="wm-closing">
           <h2>{sec.title}</h2>
           <Rich text={sec.body} className="wm-sec-body" />

@@ -12,6 +12,7 @@ import { cleanText, codePointLabel, detectArtifacts, normalizePunct, rewordPhras
 import { SAMPLE_TEXT } from "@/lib/sample-text";
 import type { UiStrings } from "@/lib/ui-strings";
 import { fmt } from "@/lib/fmt";
+import { track } from "@/lib/shipsite-events";
 
 type Mode = "home" | "detect" | "remove";
 type ScopeState = "idle" | "working" | "success" | "error";
@@ -360,6 +361,7 @@ export default function Workbench({
   const downloadText = (kind: "clean" | "rewrite") => {
     const value = kind === "rewrite" ? rewritten : cleaned;
     if (!value) return;
+    void track("export", { format: kind === "rewrite" ? "md" : "txt", tool: mode === "remove" ? "remover" : "detector" });
     const blob = new Blob([value], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -368,7 +370,9 @@ export default function Workbench({
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    // Revoke late: revoking in the same tick as the click can abort the
+    // download in some browsers.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const progressBlock = (value: number, label: string) => (
@@ -383,6 +387,7 @@ export default function Workbench({
   const countRow = (
     <div className="wm-count">
       <span>{text.length.toLocaleString("en-US")} {s.chars}</span>
+      <span aria-hidden="true"> · </span>
       <span>{words.toLocaleString("en-US")} {s.words}</span>
     </div>
   );

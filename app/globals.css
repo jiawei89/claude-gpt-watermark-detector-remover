@@ -748,6 +748,7 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-hero-intro p { margin: 0 auto; font-size: 1.04rem; line-height: 1.6; color: var(--text-soft); }
 .wm-intro-ctas { display: flex; gap: 14px; justify-content: center; align-items: center; margin-top: 16px; flex-wrap: wrap; }
 .wm-intro-ctas a.wm-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 18px; }
+.wm-updated { margin: 14px auto 0; font-size: 0.85rem; color: var(--text-soft); }
 .wm-cta-plain { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .wm-cta-plain:hover { color: var(--accent-hover); }
 /* The page's title block shares the sections' left edge (heading + padding),
