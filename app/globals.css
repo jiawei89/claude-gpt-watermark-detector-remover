@@ -637,7 +637,7 @@ a.wm-primary { display: inline-block; text-decoration: none; }
   --max-w: 1200px;
   --pad: 24px;
 }
-.wm-shell { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad); }
+.wm-shell { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad); min-inline-size: 0; inline-size: 100%; }
 .wm-header-end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 /* AccountArea: a desktop slot in the header row, a list slot inside the phone menu. */
 .wm-account-desk { display: inline-flex; }

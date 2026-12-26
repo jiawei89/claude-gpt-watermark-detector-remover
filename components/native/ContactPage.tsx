@@ -18,7 +18,9 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           <h1>{content.h1}</h1>
           <Rich text={content.heroText} className="wm-lede" />
         </div>
-        <ContactForm strings={s} />
+        <div className="wm-shell">
+          <ContactForm strings={s} />
+        </div>
         {content.sections.map((sec) => (
           <section key={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
             <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
