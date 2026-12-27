@@ -2,7 +2,7 @@
   "title": "Claude / GPT Watermark Detector & Remover – Free & Online",
   "description": "Free Claude / GPT watermark detector & remover. Paste text, see every hidden marker with its code point, clean it on your device, and re-check until it is clean.",
   "h1": "Claude / GPT Watermark Detector & Remover",
-  "heroText": "Paste your text, run a free check, clean what it finds, and re-check until the report comes back clean. The free check and cleanup run entirely on your own device: no sign-up, no daily count, and your text never leaves your browser. A deeper cloud rewrite is available on the paid plans.",
+  "heroText": "Paste your text, run a free check, clean what it finds, and re-check until the report comes back clean. The free check and cleanup run entirely on your own device: no sign-up, no daily count, and your text never leaves your browser. A .txt or .md file works too: drop it in and the check reads it in your browser.",
   "ctas": [
     {
       "label": "Check my text now",
