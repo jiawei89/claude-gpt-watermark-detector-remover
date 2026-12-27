@@ -17,80 +17,114 @@
   ],
   "sections": [
     {
+      "body": "What this tool does, in one place.",
       "id": "what-gets-detected",
-      "title": "What the check finds",
-      "body": "Four kinds of text watermark signal, each reported on its own line.",
       "items": [
         {
-          "title": "Invisible characters",
-          "body": "Zero-width and direction marks such as U+200B, U+200C, U+200D and U+FEFF, with each one's code point, count and position in your text."
+          "body": "Zero-width and direction marks such as U+200B, U+200C, U+200D and U+FEFF, with each one's code point, count and position in your text.",
+          "title": "Invisible characters"
         },
         {
-          "title": "Leftover markup",
-          "body": "Assistant-style artifacts that survive a copy and paste, reported the same way."
+          "body": "Assistant-style artifacts that survive a copy and paste, reported the same way.",
+          "title": "Leftover markup"
         },
         {
-          "title": "Stylistic signals",
-          "body": "Patterns that give AI generated text away, such as em-dash density and repeated AI-flavored phrasing."
+          "body": "Patterns that give AI generated text away, such as em-dash density and repeated AI-flavored phrasing.",
+          "title": "Stylistic signals"
         },
         {
-          "title": "A confidence verdict",
-          "body": "Each finding carries a detection confidence level, so you can tell a single stray character from a systematic watermark pattern."
+          "body": "Each finding carries a detection confidence level, so you can tell a single stray character from a systematic watermark pattern.",
+          "title": "A confidence verdict"
         }
-      ]
+      ],
+      "title": "What the check finds"
     },
     {
-      "id": "how-it-works",
-      "title": "How it works",
       "body": "Four steps, one loop, and an honest verdict at the end. The need is real: a [public forum thread](https://www.reddit.com/r/ChatGPT/comments/1fnn0r1/openai_are_you_gonna_release_a_text_watermarking/) asking OpenAI for exactly this tool drew 527 upvotes and 557 comments of people who wanted it, and a [separate thread](https://www.reddit.com/r/OpenAI/comments/1iymo4u/how_to_get_rid_of_the_new_chatgpt_watermarks/) on removing the watermarks drew 85 comments.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "Paste or drop a file",
-          "body": "Paste text or upload a .txt or .md file. Nothing is uploaded for the free check; the file is read in your browser."
+          "body": "Paste text or upload a .txt or .md file. Nothing is uploaded for the free check; the file is read in your browser.",
+          "title": "Paste or drop a file"
         },
         {
-          "title": "Detect",
-          "body": "The tool scores every finding with its code point, count, position and a confidence verdict, so you can verify each line yourself."
+          "body": "The tool scores every finding with its code point, count, position and a confidence verdict, so you can verify each line yourself.",
+          "title": "Detect"
         },
         {
-          "title": "Clean",
-          "body": "A deterministic cleanup strips the flagged artifacts, and deeper signature-targeted text rewriting rephrases what a character strip cannot fix."
+          "body": "A deterministic cleanup strips the flagged artifacts, and deeper signature-targeted text rewriting rephrases what a character strip cannot fix.",
+          "title": "Clean"
         },
         {
-          "title": "Re-check",
-          "body": "The same detector runs on the cleaned result. If anything survives, the report says so plainly instead of claiming success."
+          "body": "The same detector runs on the cleaned result. If anything survives, the report says so plainly instead of claiming success.",
+          "title": "Re-check"
         }
-      ]
+      ],
+      "title": "How it works"
     },
     {
+      "body": "Two tools, two jobs, one loop. The detector answers \"how does Claude watermark detector work\" in practice: it scans pasted text for hidden zero-width characters, leftover assistant markup and stylistic signals, and reports each finding on its own line. The remover answers \"what does a GPT watermark remover do\": it strips the flagged artifacts one code point at a time, then re-checks with the same detector until the report comes back clean. Both free paths run in your browser; a deeper cloud rewrite sits on the [paid plans](/pricing/).",
+      "id": "about-this-tool",
+      "items": [
+        {
+          "body": "The [detector](/detector/) reads your text and lists every watermark trace: what it is, its code point, where it sits and how confident the finding is.",
+          "title": "What the detector does"
+        },
+        {
+          "body": "The [remover](/remover/) cleans what the detector flags, logs every code point it changed, and re-checks the result so you are not taking its word for it.",
+          "title": "What the remover does"
+        }
+      ],
+      "title": "About this tool: what detection and removal each do"
+    },
+    {
+      "body": "You should not have to trust a score.",
+      "id": "why-verifiable",
+      "items": [
+        {
+          "body": "The report never says just \"watermark found\". Each line names the exact Unicode code point, the character's position in your text and the count, so you can open any editor and check that the character is really there.",
+          "title": "Code point and position"
+        },
+        {
+          "body": "Every finding carries its own confidence level, so a single stray character never reads the same as a systematic watermark pattern.",
+          "title": "Per-finding confidence"
+        },
+        {
+          "body": "After cleanup, the same detector runs again. If anything survives, the result is labelled not yet clean instead of quietly passed.",
+          "title": "A re-check, not a claim"
+        }
+      ],
+      "title": "Why every finding is checkable (code point, position, per-finding confidence)"
+    },
+    {
+      "body": "Where this tool stops, stated plainly.",
       "id": "limitations",
-      "title": "Honest limits",
-      "body": "What this tool can and cannot tell you.",
       "items": [
         {
-          "title": "It checks text, not authorship",
-          "body": "A clean report means the flagged artifacts are gone. It is not a general AI detector and cannot prove who or what wrote the text."
+          "body": "A clean report means the flagged artifacts are gone. It is not a general AI detector and cannot prove who or what wrote the text.",
+          "title": "It checks the traces, not the author"
         },
         {
-          "title": "It does not promise a clean result",
-          "body": "If the re-check still finds signals, the tool labels the result not yet clean rather than overstating it."
+          "body": "If the re-check still finds signals, the tool labels the result not yet clean rather than overstating it.",
+          "title": "It does not promise a clean result"
         },
         {
-          "title": "Free covers detection and cleanup",
-          "body": "Deep cloud rewriting is a paid feature; the free check and cleanup stay on your device. On-device AI text analysis is established practice, as the [open-source WebLLM project](https://github.com/mlc-ai/web-llm) shows, and this check follows the same principle: the work happens where your text already is."
+          "body": "Deep cloud rewriting is a paid feature; the free check and cleanup stay on your device. On-device AI text analysis is established practice, as the [open-source WebLLM project](https://github.com/mlc-ai/web-llm) shows, and this check follows the same principle: the work happens where your text already is.",
+          "title": "Free covers detection and cleanup"
         }
-      ]
+      ],
+      "title": "Honest limits"
     },
     {
-      "id": "start-clean",
-      "title": "Start with a check",
       "body": "Run your text through the checker above; the full removal loop lives on the remover page.",
+      "id": "start-clean",
       "items": [
         {
-          "title": "Remove a watermark now",
-          "body": "Head to the [GPT & Claude watermark remover](/remover/) for the full clean-and-recheck loop, or the [detector only](/detector/) if you just want the report."
+          "body": "Head to the [GPT & Claude watermark remover](/remover/) for the full clean-and-recheck loop, or the [detector only](/detector/) if you just want the report.",
+          "title": "Remove a watermark now"
         }
-      ]
+      ],
+      "title": "Start with a check"
     }
   ],
   "faq": [
