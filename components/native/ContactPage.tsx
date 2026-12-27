@@ -22,7 +22,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           <ContactForm strings={s} />
         </div>
         {content.sections.map((sec) => (
-          <section key={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+          <section key={sec.id} id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
             <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
             <Rich text={sec.body} className="wm-sec-body" />
             {sec.items && sec.items.length > 0 ? (
