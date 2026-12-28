@@ -441,7 +441,7 @@ export default function Workbench({
   );
 
   const laneBody = (
-    <div className="wm-findings-wrap" data-tool-output>
+    <div className="wm-findings-wrap" data-tool-output ref={revealResult}>
       {dState === "working" ? progressBlock(progress, stageLabel) : null}
       {dState !== "working" && detection ? (
         <>
@@ -467,7 +467,7 @@ export default function Workbench({
         ? s.mechanicalRemainLine
         : s.styleRemainNote;
     return (
-      <div className="wm-cleaned" data-tool-output>
+      <div className="wm-cleaned" data-tool-output ref={revealResult}>
         <div className="wm-cleaned-head">
           <h3>{kind === "rewrite" ? s.rewriteTitle : s.cleanedTitle}</h3>
           <span className={isClean ? "wm-stamp" : "wm-stamp wm-stamp-not"}>{isClean ? s.verdictClean : s.verdictNotClean}</span>
@@ -652,6 +652,18 @@ export default function Workbench({
       </div>
     </section>
   );
+}
+
+// Bring a newly rendered result into view: the standard says the result lands
+// where the visitor already looks, so when it renders below the fold (or was
+// scrolled past) the tool itself scrolls it in — once, on mount.
+function revealResult(el: HTMLDivElement | null) {
+  if (!el || typeof window === "undefined") return;
+  const r = el.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > window.innerHeight) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  }
 }
 
 function lineColAtLabel(source: string, offset: number): string {
