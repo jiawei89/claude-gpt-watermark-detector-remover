@@ -1,0 +1,57 @@
+{
+  "title": "About Claude GPT Watermark Detector Remover",
+  "description": "A free browser tool that finds and cleans ChatGPT and Claude watermark traces in text: what it does, how a result is made, what it does not do, who runs it.",
+  "h1": "About Claude GPT Watermark Detector Remover",
+  "heroText": "This site exists for one moment: the draft you wrote with ChatGPT or Claude is about to go to a teacher, a client or an editor, and you want the machine's traces gone first.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "Paste text and the tool reads it in your browser — nothing is uploaded for detection or cleanup. It scores invisible characters, leftover assistant markup and stylistic signals, cleans them, then re-runs the same check and labels the result verified-clean or not yet clean. The one step that leaves your device is the paid cloud deep rewrite, which sends your input to our server and returns a re-checked result."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "The tool's limits are stated here, not buried:",
+      "items": [
+        {
+          "title": "Text only",
+          "body": "No photo or image watermarks, no video, no audio. Text watermark detection and cleanup are the whole product."
+        },
+        {
+          "title": "Your text, not anyone else's",
+          "body": "It checks what you give it. It does not judge who wrote a text or whether a third party used AI."
+        },
+        {
+          "title": "No outside guarantees",
+          "body": "The verified-clean label covers this tool's own checks. No claim is made about any other checker's verdict."
+        },
+        {
+          "title": "Independent",
+          "body": "This site is independent and not affiliated with, endorsed by or connected to Anthropic or OpenAI. Their names only describe the models visitors write with."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner. It invents no usage counts, publishes no testimonials and sells no promise it cannot keep. Changes to watermarking are tracked in the [update log](/watermark-algorithm-updates/), and problems go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Claude GPT Watermark Detector Remover",
+    "author": {
+      "@type": "Organization",
+      "name": "Claude GPT Watermark Detector Remover",
+      "url": "https://gptwatermarkremover.site/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Claude GPT Watermark Detector Remover",
+      "url": "https://gptwatermarkremover.site/"
+    }
+  }
+}

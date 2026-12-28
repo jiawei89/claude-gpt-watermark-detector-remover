@@ -1,44 +1,47 @@
 {
-  "title": "Terms of Service – Claude GPT Watermark Detector Remover",
-  "description": "The terms of use for Claude GPT Watermark Detector Remover: what the service provides, what you may process with it, billing and cancellation.",
+  "title": "Terms of Service",
+  "description": "The terms for using Claude GPT Watermark Detector Remover: free device-side use, paid plans, and what the service does and does not promise.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern your use of Claude GPT Watermark Detector Remover. By using the site or buying a plan, you accept them.",
+  "heroText": "These terms govern your use of this site. By using the detector or the remover you accept them.",
   "ctas": [],
   "sections": [
     {
       "id": "the-service",
-      "title": "The service",
-      "body": "The site provides an on-device watermark detector and remover for text, free of charge, and a paid cloud rewriting service that deeply rewrites flagged text. The free tool is provided as it is; the paid plans deliver the features and allowances listed on the pricing page."
+      "title": "What the service does",
+      "body": "This site detects and removes watermark artifacts in text you provide, free on your own device. Paid plans add cloud rewrites with monthly allowances. The service works on the text you give it and reports findings with confidence levels; it does not certify authorship or guarantee any third-party checker's verdict."
     },
     {
       "id": "acceptable-use",
-      "title": "What you may process",
-      "body": "You may process text you have the right to edit. You may not use the service to help pass off AI-generated text as human-authored where that would violate a rule you are bound by, such as an academic-integrity policy or a publication's disclosure requirements. The tool reports its findings honestly, including when a text is not yet clean."
+      "title": "Acceptable use",
+      "body": "Use the service on text you have the right to modify. Do not use it to misrepresent authorship in academic work, journalism or any context where that is prohibited, and do not abuse the paid allowance or attempt to disrupt the service."
     },
     {
-      "id": "no-guarantee",
-      "title": "No guarantee of detector results",
-      "body": "The verified-clean label means this site's own detector found nothing significant left. Third-party AI detectors use different methods and may disagree. The service does not promise a specific outcome in any third-party system."
-    },
-    {
-      "id": "billing",
-      "title": "Billing, cancellation and refunds",
-      "body": "Pro charges monthly or yearly as chosen at checkout; pack credits are one-time purchases and never expire. You can cancel anytime and keep access to the end of the paid period. Refunds follow the 14-day money-back guarantee stated on the pricing page."
+      "id": "plans-and-billing",
+      "title": "Plans, billing and refunds",
+      "body": "Paid plan prices and allowances are as shown on the pricing page at the time of purchase. Subscriptions renew until cancelled; unused pack credits never expire. Cancellation and refund terms are on the refund page."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "The service is provided as it is, without warranties beyond what these terms and applicable law require. To the extent the law allows, the site's liability for any claim is limited to the amount you paid it in the twelve months before the claim."
-    },
-    {
-      "id": "contact-terms",
-      "title": "Questions about these terms",
-      "body": "Write through the message form on the contact page. Questions about a charge are answered within the refund window described above."
+      "body": "The service is provided as is, without warranties. We are not liable for decisions made based on detection results. Questions go through the contact page; the privacy policy covers your data."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service – Claude GPT Watermark Detector Remover"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Terms of Service",
+        "url": "https://gptwatermarkremover.site/terms/",
+        "author": {
+          "@type": "Organization",
+          "name": "Claude GPT Watermark Detector Remover"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Claude GPT Watermark Detector Remover"
+        }
+      }
+    ]
   }
 }

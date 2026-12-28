@@ -1,58 +1,42 @@
 {
-  "title": "Privacy Policy – Claude GPT Watermark Detector Remover",
-  "description": "How Claude GPT Watermark Detector Remover handles your text: free detection and cleanup run in your browser and never upload; cloud rewording sends input to this site's server.",
+  "title": "Privacy Policy",
+  "description": "How Claude GPT Watermark Detector Remover handles your text: free detection and removal run on your device, and what a paid cloud rewrite sends.",
   "h1": "Privacy Policy",
-  "heroText": "This policy states what happens to the text you paste here, for the two ways the product works. It was written to be read, not to be skimmed past.",
+  "heroText": "This policy explains what happens to text you run through this site. The short version: free detection and removal never leave your device, and a paid cloud rewrite is the only step that sends your input to our server.",
   "ctas": [],
   "sections": [
     {
-      "id": "accounts-payments",
-      "title": "Accounts and payments",
-      "body": "Buying Pro or a credit pack creates an account tied to your checkout email so your allowance and credits can be tracked. Payment details are handled by our payment processor and never reach this site's own storage."
+      "id": "what-stays-local",
+      "title": "What stays on your device",
+      "body": "Pasted text and uploaded .txt or .md files are scanned and cleaned locally in your browser during free use. Nothing is uploaded, no account is needed, and no scan history is kept."
     },
     {
-      "id": "analytics",
-      "title": "Analytics",
-      "body": "The site counts page views and tool usage in aggregate to know what works. These counts are not linked to the text you process."
+      "id": "cloud-rewrites",
+      "title": "Paid cloud rewrites",
+      "body": "A paid cloud rewrite sends your input text to this site's server so a stronger cloud model can rewrite it. That input is processed to produce your result and is not used to build profiles or sold. Delete requests are honored through the contact page."
     },
     {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If the policy changes in a way that matters, the change is dated at the top of this page. Continued use after a change means you accept the updated policy."
-    },
-    {
-      "id": "free-use",
-      "title": "Free use: on your device",
-      "body": "Detection and cleanup run entirely in your browser. The text you paste or the .txt or .md file you drop is processed on your own device and is never uploaded to this site or anyone else. When you close the page, it is gone."
-    },
-    {
-      "id": "paid-cloud",
-      "title": "Paid cloud rewriting",
-      "body": "Deep rewording on a paid plan or credit pack sends your input to this site's server so a stronger cloud model can process it. Inputs are used to produce your result, to meter your allowance, and are deletable on request through the contact page. They are not sold or shared for advertising."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud go through the operator's own storage, under the rules below. Processing that runs on your device uploads no file.",
-      "items": [
-        {
-          "title": "Where cloud files go",
-          "body": "A file processed in the cloud is uploaded to the operator's own storage and nowhere else."
-        },
-        {
-          "title": "The retention switch",
-          "body": "The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes."
-        },
-        {
-          "title": "What gets recorded",
-          "body": "The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-        }
-      ]
+      "id": "contact-and-questions",
+      "title": "Questions or deletion requests",
+      "body": "Write to us through the form on the contact page and include what you want done. See also the terms of service and the cookie policy."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy – Claude GPT Watermark Detector Remover"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy Policy",
+        "url": "https://gptwatermarkremover.site/privacy/",
+        "author": {
+          "@type": "Organization",
+          "name": "Claude GPT Watermark Detector Remover"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Claude GPT Watermark Detector Remover"
+        }
+      }
+    ]
   }
 }

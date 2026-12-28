@@ -1,7 +1,7 @@
 {
   "name": "Claude GPT Watermark Detector Remover",
   "short_name": "Claude GPT Watermark Det",
-  "description": "Check pasted text for AI watermark artifacts, clean them in your browser and re-verify. Free detection with no usage cap; paid deep rewrite with an honest re-check.",
+  "description": "Detect and remove ChatGPT & Claude watermark traces in your browser, free. Invisible characters, leftover markup and style flags, plus a verified-clean recheck.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#e9eef2",

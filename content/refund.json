@@ -1,83 +1,37 @@
 {
-  "title": "Refund Policy – Claude GPT Watermark Detector Remover",
-  "description": "Our refund promise: 14 days, no questions asked, on your first subscription charge. How to cancel and how to get a refund.",
-  "h1": "Refund Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Contact support",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund & Cancellation",
+  "description": "How to cancel a plan on Claude GPT Watermark Detector Remover, what happens to your allowance, and how to request a refund.",
+  "h1": "Refund & Cancellation",
+  "heroText": "You can cancel a subscription at any time and request a refund if a purchase went wrong. This page says how, in plain terms.",
+  "ctas": [],
   "sections": [
     {
-      "id": "refund-promise",
-      "title": "Our refund promise",
-      "body": "Every plan carries a 14-day money-back guarantee on your first charge. If the tool does not do what you expected — say the chatgpt watermark cleanup missed artifacts you wanted removed, or a paid rewrite still does not read as clean text — write to us within 14 days of paying and we refund that payment in full."
-    },
-    {
-      "id": "plans",
-      "title": "Plans and what is refundable",
-      "body": "The refund rules differ by plan type, because a subscription renews and a one-time pack does not.",
-      "table": {
-        "caption": "Refund rules by plan",
-        "columns": [
-          "Plan",
-          "Price",
-          "Refund rule"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Pro monthly",
-              "$5 a month",
-              "First charge refundable within 14 days; later months refundable within 14 days if unused"
-            ],
-            "status": "working",
-            "recordKey": "refund-pro-monthly"
-          },
-          {
-            "cells": [
-              "Pro yearly",
-              "$50 a year",
-              "First charge refundable within 14 days; renewals refundable within 14 days if unused"
-            ],
-            "status": "working",
-            "recordKey": "refund-pro-yearly"
-          },
-          {
-            "cells": [
-              "Credit pack",
-              "$2.99 once",
-              "Refundable within 14 days if no generation from the pack has been used"
-            ],
-            "status": "working",
-            "recordKey": "refund-credit-pack"
-          }
-        ]
-      }
-    },
-    {
       "id": "cancelling",
-      "title": "Cancelling",
-      "body": "You can cancel a subscription any time. Cancelling stops the next renewal immediately, and the plan keeps working to the end of the period you already paid for. Used cloud generations are not refundable after the 14-day window, because the work has been done."
+      "title": "Cancelling a subscription",
+      "body": "Cancel any time and your subscription stops at the end of the period you have already paid for. You keep your monthly rewrite allowance until that date; after it, the plan simply does not renew. One-time credit packs never expire, so unused credits survive a cancelled subscription."
     },
     {
-      "id": "how-to-request",
-      "title": "How to request a refund",
-      "body": "Send us a message through the form on the contact page. Include the email address you paid with and the date of the charge, so we can find your payment. We reply within two business days and refund through the original payment method."
-    }
-  ],
-  "faq": [
-    {
-      "question": "What happens to my credits when I cancel?",
-      "answer": "Cancelling stops future charges. You keep using the plan until the paid period ends, and unused pack credits never expire, so nothing you paid for is lost."
+      "id": "requesting-a-refund",
+      "title": "Requesting a refund",
+      "body": "If a charge was wrong, a rewrite result was unusable, or you bought by mistake, write through the form on the contact page with the email you paid from, the date of the charge and what happened. We review every request and refund charges made in error. Billing terms are in the terms of service, and plan prices are on the pricing page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Refund & Cancellation",
+        "url": "https://gptwatermarkremover.site/refund/",
+        "author": {
+          "@type": "Organization",
+          "name": "Claude GPT Watermark Detector Remover"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Claude GPT Watermark Detector Remover"
+        }
+      }
+    ]
   }
 }

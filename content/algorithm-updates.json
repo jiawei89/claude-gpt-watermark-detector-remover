@@ -1,0 +1,144 @@
+{
+  "title": "Watermark Algorithm Updates – Claude Watermark Checker Status",
+  "description": "What is actually known about Claude and GPT watermark artifacts and checker tools: what has been released, what has not, and how this site detects artifacts anyway.",
+  "h1": "Watermark Algorithm Updates",
+  "heroText": "This page tracks the facts about AI text watermarks: which checker tools actually exist, which artifact families are known, and how Claude GPT Watermark Detector Remover detects artifacts without an official checker. Updated as the status changes.",
+  "ctas": [
+    {
+      "label": "Scan my text now",
+      "href": "/detector/",
+      "primary": true
+    },
+    {
+      "label": "Read how detection works",
+      "href": "/detector/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "checker-status",
+      "title": "Checker status: what has been released",
+      "body": "The short answer: no official Claude watermark checker is publicly available. People on r/claude asked who can access the Claude watermark checker, and the answer in the thread was that it has not been released [r/claude discussion](https://www.reddit.com/r/claude/comments/1xkmuxm/so_who_can_access_the_claude_watermark_checker/). The table below records the status of each piece, and this page is where changes land first.",
+      "table": {
+        "caption": "Status of watermark checkers and artifact knowledge",
+        "columns": [
+          "Item",
+          "Status",
+          "As of"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Official Claude watermark checker",
+              "Not released to the public",
+              "2026-12-25"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "claude-checker-status",
+            "evidenceRefs": [
+              "ev_014"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://www.reddit.com/r/claude/comments/1xkmuxm/so_who_can_access_the_claude_watermark_checker/"
+          },
+          {
+            "cells": [
+              "Community reports of GPT and Claude watermark artifacts",
+              "Discussed in public forums, no official format published",
+              "2026-12-25"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "community-artifacts",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://www.reddit.com/r/BypassAiDetect/comments/1x3wkg4/does_anyone_know_how_to_remove_the_watermarks/"
+          },
+          {
+            "cells": [
+              "This site's artifact detection",
+              "Live: scans invisible characters, markup and stylistic signals on-device",
+              "2026-12-28"
+            ],
+            "status": "working",
+            "recordKey": "site-detection-live",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "artifact-families",
+      "title": "The artifact families, and why detection works anyway",
+      "body": "An official checker is not required to find watermarks. The artifacts themselves are visible in the text once you know where to look.",
+      "items": [
+        {
+          "title": "Zero-width characters",
+          "body": "Invisible Unicode code points such as zero-width spaces and joiners can be counted and located in any text, with no cooperation from the writer."
+        },
+        {
+          "title": "Word ordering signatures",
+          "body": "Statistical patterns in word choice and order can be measured from the text alone. This is the same idea behind ai writing detection generally: the signal is in the text."
+        },
+        {
+          "title": "Leftover markup",
+          "body": "Role tags and markup attributes a chat session leaves behind are plain text, so a local scan finds them exactly."
+        }
+      ]
+    },
+    {
+      "id": "how-we-update",
+      "title": "How this page is updated",
+      "body": "Status rows carry the date they were last checked and the source they came from. A row with no public source is marked as such instead of guessed. When an official checker or artifact format is published, this page changes first and the detector and remover follow if their logic needs to.",
+      "items": [
+        {
+          "title": "Sourced rows only",
+          "body": "Every status row names its source and its check date, so you can read the original yourself."
+        },
+        {
+          "title": "Honest gaps",
+          "body": "Where nothing public is known, the row says unconfirmed. We do not fill gaps with speculation."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Has Anthropic released a Claude watermark checker?",
+      "answer": "Not publicly. As of late December 2026, people asking on r/claude were told it has not been released. This page tracks the status and updates when that changes."
+    },
+    {
+      "question": "Can you detect a watermark without the official tool?",
+      "answer": "Yes, partly. Invisible characters and leftover markup are measured directly from the text, so no official format is needed to find them. Stylistic signals are scored with a confidence level. What no one can do today is match a specific artifact to an official Claude or GPT watermark format."
+    },
+    {
+      "question": "Do GPT and Claude texts carry the same artifacts?",
+      "answer": "Community discussions describe similar artifact families across AI texts, but no official artifact format has been published for either. This site detects the artifact families themselves rather than a brand-specific format."
+    },
+    {
+      "question": "How will I know when the status changes?",
+      "answer": "This page is the single place where checker status lands. Check it, or run a fresh scan on the detector, which always uses the current artifact knowledge."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Watermark Algorithm Updates – Claude Watermark Checker Status",
+        "url": "https://gptwatermarkremover.site/watermark-algorithm-updates/",
+        "author": {
+          "@type": "Organization",
+          "name": "Claude GPT Watermark Detector Remover"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Claude GPT Watermark Detector Remover"
+        }
+      }
+    ]
+  }
+}

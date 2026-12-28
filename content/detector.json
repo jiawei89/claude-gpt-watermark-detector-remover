@@ -1,91 +1,136 @@
 {
-  "title": "GPT & Claude Watermark Detector – Check Text Free",
-  "description": "Free GPT and Claude watermark checker. Paste text and get a per-finding report: every hidden character's code point, count, position and a confidence verdict.",
-  "h1": "GPT & Claude Watermark Detector",
-  "heroText": "A free watermark detector for ChatGPT and Claude output. Paste text and read a line-by-line report: each finding with its code point, count, position and a detection confidence verdict. The check runs on your own device, with no sign-up and nothing uploaded.",
+  "title": "ChatGPT & Claude Watermark Detector – Check Text Free",
+  "description": "Check pasted text or a .txt/.md file for watermark artifacts on your own device. Free, no sign-up, findings with code point, count, position and confidence.",
+  "h1": "ChatGPT & Claude Watermark Detector",
+  "heroText": "Paste your text below and the detector scans it on your own device, free and without a sign-up. It looks for the invisible artifacts AI text carries — zero-width characters, leftover assistant markup and stylistic signals — and shows every finding with its code point, how many times it appears, where it sits and a confidence verdict. Nothing you paste is uploaded.",
   "ctas": [
     {
-      "label": "Check my text",
+      "label": "Scan my text",
       "href": "/detector/",
       "primary": true
     },
     {
-      "label": "Clean it automatically",
+      "label": "Clean the text instead",
       "href": "/remover/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "detection-signals",
-      "title": "What the detector reads",
-      "body": "One report, three signal families: invisible unicode (hidden) characters, leftover assistant markup, and stylistic signals. This Claude watermark checker scores each family separately, then combines them into per-finding verdicts. The hidden-character layer matters because people have been [asking for exactly this check](https://www.reddit.com/r/OpenAI/comments/1iymo4u/how_to_get_rid_of_the_new_chatgpt_watermarks/) since the watermarks appeared in ChatGPT output, and the same community discussion names the invisible characters as the part you cannot find by eye.",
+      "id": "what-it-finds",
+      "title": "What the detector finds",
+      "body": "AI text often carries artifacts you cannot see in a normal editor. The detector scores three families of them and reports each one separately.",
       "items": [
         {
-          "title": "Hidden characters",
-          "body": "The mechanical layer of most text watermark schemes: zero-width marks (U+200B, U+200C, U+200D), direction overrides, and byte-order marks (U+FEFF). Each occurrence is listed with its exact code point and character position, so every line of the report is one you can verify in the text itself."
+          "title": "Invisible characters",
+          "body": "Zero-width characters and other invisible Unicode marks, such as zero-width spaces and joiners. Each finding names its exact code point and count."
         },
         {
           "title": "Leftover assistant markup",
-          "body": "Fragments of assistant formatting that survive copying from a chat window, reported the same way."
+          "body": "Fragments a chat session can leave behind, such as stray role tags or markup attributes that survive a copy-paste."
         },
         {
-          "title": "Style fingerprints",
-          "body": "The statistical layer of a watermark algorithm is harder to hide: em-dash habits, uniform sentence rhythm (low burstiness), and AI-flavored word frequency. These are stylistic signals, not proof; the detector reports them as signals and lets the confidence verdict carry the uncertainty."
+          "title": "Stylistic signals",
+          "body": "Patterns in word choice and structure that point to AI writing. These are signals with a confidence level, never a verdict on their own."
+        }
+      ],
+      "table": {
+        "caption": "What each finding type shows you",
+        "columns": [
+          "Finding type",
+          "What you see",
+          "Confidence"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Zero-width characters",
+              "Code point, count, position",
+              "High when present"
+            ],
+            "status": "working",
+            "recordKey": "detector-invisible",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Assistant markup",
+              "Fragment type and position",
+              "High when present"
+            ],
+            "status": "working",
+            "recordKey": "detector-markup",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Stylistic signals",
+              "Pattern name and location",
+              "Scored, shown per finding"
+            ],
+            "status": "working",
+            "recordKey": "detector-stylistic",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "how-to-check",
+      "title": "How to check your text",
+      "body": "Two inputs, one result. Both run on your device.",
+      "steps": [
+        {
+          "title": "Paste or upload",
+          "body": "Paste the text into the box, or upload a .txt or .md file. The file is read locally in your browser and never leaves your device."
         },
         {
-          "title": "Confidence per finding",
-          "body": "Every finding gets a detection confidence level instead of one page-wide score, because one stray zero-width space is a different finding from forty of them. Read the verdict per line, fix what is flagged, and re-run. On-device analysis keeps the report auditable, the same approach the [WebLLM open-source project](https://github.com/mlc-ai/web-llm) established for running language models in a browser."
+          "title": "Read the findings",
+          "body": "Each finding lists its code point, count, position and a confidence verdict, so you know exactly what was flagged and where."
+        },
+        {
+          "title": "Clean it",
+          "body": "If findings appear, run the text through the remover and re-check until the result comes back verified-clean."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "What a detector cannot do",
-      "body": "Scope keeps the report trustworthy.",
+      "id": "limits",
+      "title": "What a scan can and cannot tell you",
+      "body": "The detector finds watermark artifacts and stylistic signals in the text you give it. It does not confirm who wrote a text or which model produced it. Claude's own watermark checker has not been released to the public, which is why a device-side scan of the artifacts themselves is the practical check available today [r/claude discussion](https://www.reddit.com/r/claude/comments/1xkmuxm/so_who_can_access_the_claude_watermark_checker/).",
       "items": [
         {
-          "title": "It detects artifacts, not authorship",
-          "body": "A report full of findings means the text carries watermark artifacts; an empty report means none were found. Neither is a verdict on who or what wrote the text."
+          "title": "It finds artifacts",
+          "body": "Invisible characters and leftover markup are measured facts in the text, with a code point and a count."
         },
         {
-          "title": "Signals move with the models",
-          "body": "Watermark patterns change as models are updated. Signals that no longer appear simply report nothing; the report never invents a finding to look thorough."
-        },
-        {
-          "title": "Detection alone changes nothing",
-          "body": "This page reports. To strip and rewrite the flagged text and re-verify the result, use the remover, which re-runs this same detector on its output."
-        }
-      ]
-    },
-    {
-      "id": "start",
-      "title": "Check your text",
-      "body": "The detector above is ready. If the report comes back dirty, clean it on the remover page and re-check there. After a model update, re-verify your saved sample against the new report: the [watermark algorithm updates guide](/watermark-algorithm-updates/) walks through what changes and how to re-check, step by step.",
-      "items": [
-        {
-          "title": "Next step",
-          "body": "Found signals? [Remove the watermark from your text](/remover/) in the same loop. If the paid plans raise a question, see [plans and pricing](/pricing/), or write through the [contact form](/contact/)."
+          "title": "It does not identify authors",
+          "body": "AI writing detection from style alone is probabilistic. Treat the confidence score as a signal, not proof."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Is the check really free and private?",
-      "answer": "Yes on both counts. The check runs in your browser on your own device, so there is no account, no daily count and nothing uploaded: your text never leaves the page. Only the paid cloud rewrite sends text to the site's server, and that step is always your choice, never required for the report you are reading here."
+      "question": "Is the watermark detector really free?",
+      "answer": "Yes. Detection runs entirely on your own device, so a scan costs nothing, needs no account and has no stated cap on daily scans. Only cloud rewrites, which use a stronger model on a server, are sold on the paid plans."
+    },
+    {
+      "question": "Does my text get uploaded?",
+      "answer": "No. Pasted text and uploaded .txt or .md files are scanned locally in your browser. A file never leaves your device during detection."
     },
     {
       "question": "What does a confidence verdict mean?",
-      "answer": "Each finding is scored on how certain the evidence for it is. A hidden character with an exact code point and position is high confidence: it is either in your text or it is not. Stylistic signals such as rhythm and word choice are lower confidence by nature, because they also occur in human writing. The verdict is per finding, never one blended score."
+      "answer": "Invisible characters and markup are measured directly, so findings there are concrete facts. Stylistic signals are scored, and the confidence says how strongly a finding points to AI writing. No score proves a text was written by AI."
     },
     {
-      "question": "Can a humanized text pass this check?",
-      "answer": "If the humanizing only rephrased the words, the stylistic signals may drop but hidden characters survive untouched, and this chatgpt watermark detector will still list them with their code points. The reverse holds too: deleting visible text does not remove invisible ones. That is why the report separates mechanical findings from stylistic ones instead of averaging them."
+      "question": "Can it detect the official Claude watermark?",
+      "answer": "Anthropic has not released a public Claude watermark checker, so there is no official artifact format to match. This detector scans the artifact families AI text is known to carry, including the Claude watermark traces discussed publicly, and reports what it actually measures."
     },
     {
-      "question": "The report is clean. Is the text safe to submit?",
-      "answer": "A clean report means the detector found none of the artifacts it checks for. It cannot rule out a watermark scheme it does not know, and it says nothing about authorship or plagiarism rules where you are submitting. Treat the report as one verification step before you submit, not as permission; the honest limits are the same ones stated on the home page's limits section."
+      "question": "What should I do after a scan finds artifacts?",
+      "answer": "Run the text through the free remover on the next page. It cleans the flagged artifacts, re-runs the same detector and labels the result verified-clean or not yet clean."
     }
   ],
   "schema": {
@@ -93,53 +138,15 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "GPT & Claude Watermark Detector",
+        "name": "Claude GPT Watermark Detector Remover – Watermark Detector",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any (web browser)",
-        "description": "Free watermark detector for ChatGPT and Claude text: per-finding code point, count, position and a detection confidence verdict, run on the visitor's own device.",
+        "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD",
-          "url": "https://site.example/pricing/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the check really free and private?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The check runs in your browser with no account, no daily count and nothing uploaded. Only the paid cloud rewrite sends text to the site's server."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does a confidence verdict mean?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Each finding is scored on how certain the evidence is: exact code points are high confidence, stylistic signals lower. The verdict is per finding, never one blended score."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can a humanized text pass this check?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Rephrasing can drop stylistic signals but leaves hidden characters untouched, and the detector still lists them with their code points."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "The report is clean. Is the text safe to submit?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A clean report means none of the artifacts the detector checks for were found. It rules out neither unknown schemes nor authorship questions; treat it as one verification step."
-            }
-          }
-        ]
+          "priceCurrency": "USD"
+        },
+        "url": "https://gptwatermarkremover.site/detector/"
       }
     ]
   }

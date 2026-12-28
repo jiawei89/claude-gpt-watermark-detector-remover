@@ -1,175 +1,193 @@
 {
-  "title": "ChatGPT Watermark Remover Pricing & Plans – Claude GPT Watermark Detector Remover",
-  "description": "Use the detector and remover free in your browser, no sign-up needed. Pro adds deep cloud rewording at 380 generations a month for $5/month, or $50/year. One-time credit packs from $2.99.",
-  "h1": "Plans & Pricing",
-  "heroText": "Free detection and cleanup run on your own device with no sign-in and no count. You pay only when you want a long document deeply reworded by a stronger cloud model. Pick a monthly plan, a yearly plan, or a one-time credit pack; cancel anytime.",
+  "title": "AI Text Watermark Remover Pricing – Free Detection, Paid Rewrites",
+  "description": "Detection and cleanup stay free in your browser. Plans add cloud deep rewrites: Pro $7/mo, Studio $19/mo, or one-off packs. Cancel anytime.",
+  "h1": "Pricing: free detection and cleanup, paid cloud rewrites",
+  "heroText": "Plans here are for writers and students who draft with ChatGPT or Claude and hand the text in somewhere. Detection and cleanup stay free in your browser; the paid plans are only the cloud deep rewrite step.",
   "ctas": [
     {
-      "label": "Start free in the browser",
-      "href": "/remover/",
+      "label": "Use the free tool",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 20 Rewrites",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-20",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 60 Rewrites",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-60",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Every plan includes the free browser tool. Paid choices add deep cloud rewriting: a stronger cloud model rewrites flagged text with more nuance than the on-device pass, for long documents and stubborn drafts.",
+      "title": "The plans",
+      "body": "Every plan below adds to the same free tool — pick a subscription for regular use, or a one-off pack for a single document. Checkout runs on Stripe (card, Apple Pay, Google Pay, Link), every plan cancels anytime, and refunds follow our [refund policy](/refund/).",
       "items": [
         {
-          "title": "Free – $0",
-          "body": "The full watermark detector and remover in your browser. On-device cleanup, findings report, re-check label and export. No sign-up, no daily limit, nothing uploaded."
+          "title": "Free",
+          "body": "$0. Detection, cleanup, file cleaning, copy and download — the full base job on your device, with no sign-in and no counter."
         },
         {
-          "title": "Pro – $5 / month",
-          "body": "380 cloud generations a month. Deep rewording of long documents through a stronger cloud model, with before-and-after comparison scoring. Cancel anytime."
+          "title": "Pro",
+          "body": "Intro: $3 for your first month, then $7/mo — first month for new customers ($7 is the regular price). 150 cloud deep rewrites a month, each up to 1,000 words, re-checked and labelled. Cancel anytime."
         },
         {
-          "title": "Pro yearly – $4.17 / month",
-          "body": "The Pro plan billed $50 yearly instead of $60. Save 17%. Cancel anytime; the plan runs to the end of the paid year."
+          "title": "Pro, billed yearly",
+          "body": "About $4.92/mo, billed $59 yearly — save 30%. The same 150 rewrites a month, paid once a year."
         },
         {
-          "title": "Credit pack – $2.99 once",
-          "body": "95 cloud generations once, credited to your account. Pack credits never expire. No subscription, no renewal."
+          "title": "Studio",
+          "body": "$19/mo. 800 cloud deep rewrites a month, your rewrites are processed first when the service is busy, and a stronger three-pass rework for heavily flagged documents. Cancel anytime."
+        },
+        {
+          "title": "Studio, billed yearly",
+          "body": "About $14.92/mo, billed $179 yearly — save 21%. Everything in Studio, billed once a year."
+        },
+        {
+          "title": "20 Rewrites",
+          "body": "$5 once. 20 cloud deep rewrites that never expire, each up to 1,000 words and re-checked."
+        },
+        {
+          "title": "60 Rewrites",
+          "body": "$12 once. 60 cloud deep rewrites that never expire — the lowest price per rewrite."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What differs between the plans",
-      "body": "One sentence per row; everything the plans share is listed above.",
+      "title": "What separates the plans",
+      "body": "The rows below are the differences; the cards above carry the prices and counts.",
       "table": {
-        "caption": "Free, Pro and credit pack side by side",
+        "caption": "Plan differences",
         "columns": [
-          "What you get",
           "Free",
-          "Pro monthly",
-          "Pro yearly",
-          "Credit pack"
+          "Pro",
+          "Studio",
+          "Rewrite packs"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$5 / month",
-              "$50 / year ($4.17 / month)",
-              "$2.99 once"
+              "Where it runs",
+              "your device",
+              "cloud + re-check",
+              "cloud + re-check"
             ],
-            "status": "working",
-            "recordKey": "price",
-            "observedAt": "2026-12-25"
+            "status": "working"
           },
           {
             "cells": [
-              "On-device detection and cleanup",
-              "Included",
-              "Included",
-              "Included",
-              "Included"
-            ],
-            "status": "working",
-            "recordKey": "device",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Cloud generations",
-              "None (sold separately)",
-              "380 / month",
-              "380 / month",
-              "95, never expire"
-            ],
-            "status": "working",
-            "recordKey": "gens",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Deep cloud rewording",
-              "Not included",
-              "Included",
-              "Included",
-              "Included"
-            ],
-            "status": "working",
-            "recordKey": "cloud",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Credits expiry",
+              "Deep rewrites",
               "—",
-              "Reset each month",
-              "Reset each month",
-              "Never expire"
+              "150 a month",
+              "800 a month"
             ],
-            "status": "working",
-            "recordKey": "expiry",
-            "observedAt": "2026-12-25"
+            "status": "working"
           },
           {
             "cells": [
-              "Best for",
-              "Everyday cleanup",
-              "Ongoing projects",
-              "Long projects, 2 months free",
-              "One-off jobs"
+              "Processed first when busy",
+              "—",
+              "no",
+              "yes"
             ],
-            "status": "working",
-            "recordKey": "fit",
-            "observedAt": "2026-12-25"
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Rewrite passes",
+              "—",
+              "one pass",
+              "three passes on flagged documents"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Credits expire",
+              "—",
+              "end of monthly cycle",
+              "end of monthly cycle"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "not needed",
+              "with checkout",
+              "with checkout"
+            ],
+            "status": "working"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-28"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Billing, cancelling and refunds, answered once here."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is there a free trial of cloud rewriting?",
-      "answer": "No. Free use is the complete on-device tool, and cloud generations are sold, not sampled. The cheapest way to try cloud rewriting is the $2.99 credit pack, which you can buy once with no subscription."
+      "body": "Billing, cancelling and refunds, answered as the terms state them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Claude GPT Watermark Detector Remover",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any (web browser)",
-        "offers": [
+        "@type": "BreadcrumbList",
+        "itemListElement": [
           {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://gptwatermarkremover.site/"
           },
           {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "5",
-            "priceCurrency": "USD",
-            "description": "380 cloud generations a month"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "50",
-            "priceCurrency": "USD",
-            "description": "380 cloud generations a month, billed yearly"
-          },
-          {
-            "@type": "Offer",
-            "name": "Credit pack",
-            "price": "2.99",
-            "priceCurrency": "USD",
-            "description": "95 cloud generations, never expire"
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://gptwatermarkremover.site/pricing/"
           }
         ]
       },
@@ -178,10 +196,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I get a refund?",
+            "name": "When am I charged?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro carries a 14-day money-back guarantee: write to us through the contact page within 14 days of a charge and we refund it in full. Credit packs are refundable within 14 days if fewer than 10 credits are used."
+              "text": "Subscriptions bill at checkout and on each renewal date after that; yearly plans bill once a year; one-off packs are a single payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel anytime. Your plan and its rewrite allowance stay active to the end of the period you already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do rewrite credits in a pack expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pack credits never expire and are used one per rewrite. Subscription rewrites reset at the start of each billing cycle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the policy on our refund page; write through the contact page if a charge looks wrong."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account for the free tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Detection, cleanup and file cleaning run without sign-in on your own device. Checkout is the only step that creates an account."
             }
           }
         ]

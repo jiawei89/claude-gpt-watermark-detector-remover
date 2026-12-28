@@ -1,229 +1,85 @@
 {
-  "title": "Remove GPT & Claude Watermarks from Text Online – Free",
-  "description": "Paste AI-generated text and remove GPT & Claude watermarks in your browser: invisible characters stripped, leftover markup cleaned, and every result re-checked and labelled. Free, no sign-up.",
-  "h1": "Remove GPT & Claude Watermarks from Text",
-  "heroText": "Clean AI-generated text without uploading it. The remover strips invisible characters, leftover assistant markup and obvious AI phrasing on your device, then re-runs the same watermark detector and tells you whether the result is verified-clean or needs another pass. Free to use, no sign-up, and your text never leaves this page.",
+  "title": "GPT Watermark Remover – Clean ChatGPT & Claude Text Free",
+  "description": "Remove watermark artifacts from pasted text or a .txt/.md file on your own device, then re-check until the result is labeled verified-clean. Free, no sign-up.",
+  "h1": "GPT Watermark Remover",
+  "heroText": "Paste your text below and the remover strips the watermark artifacts it finds, on your own device, free and without a sign-up. It runs a deterministic cleanup for invisible characters and leftover markup, applies signature-targeted rewording, then re-runs the same detector and labels the result verified-clean or not yet clean. Your text is never uploaded.",
   "ctas": [
     {
-      "label": "Clean my text now",
-      "href": "#tool",
+      "label": "Clean my text",
+      "href": "/remover/",
       "primary": true
     },
     {
-      "label": "Detect watermarks only",
+      "label": "Scan first",
       "href": "/detector/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "worked-example",
-      "title": "A worked example, itemized",
-      "body": "Nothing explains a remover like a real paste. Below is a watermarked paragraph exactly as it came back from an assistant — two zero-width spaces and two AI-flavoured phrases in it — and every finding the remover reports on it, with the exact code point, character position and byte count. Positions count characters from 0; byte lengths are UTF-8. Every number here can be verified by hand, and the steps under the table show how.",
-      "sample": {
-        "beforeLabel": "Before — as pasted. The red U+200B marks show where invisible zero-width spaces sit in the real text:",
-        "before": "Our team published the quarterly report this morning.​ The launch marked a genuine inflection point for the company, and it is important to note that revenue grew 22% year over year.​",
-        "afterLabel": "After — what the remover returned:",
-        "after": "Our team published the quarterly report this morning. The launch marked a real turning point for the company, and note that revenue grew 22% year over year."
-      },
-      "table": {
-        "caption": "Every finding in the sample above, itemized",
-        "columns": [
-          "Finding",
-          "Where (char, from 0)",
-          "Match / code point",
-          "UTF-8 bytes",
-          "How to verify by hand"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Zero-width space",
-              "53 and 182",
-              "U+200B — invisible separator",
-              "3 each (0xE2 0x80 0x8B)",
-              "A one-line script prints the exact positions: [53, 182]. Step 1 below shows it."
-            ]
-          },
-          {
-            "cells": [
-              "AI-flavored phrasing",
-              "starts at 75",
-              "“genuine inflection point” → “real turning point”",
-              "24 → 18",
-              "A plain text search (Ctrl+F) finds the phrase — ordinary words, nothing hidden."
-            ]
-          },
-          {
-            "cells": [
-              "AI-flavored phrasing",
-              "starts at 121",
-              "“it is important to note” → “note that”",
-              "23 → 9",
-              "Same: a plain search finds it; no hex editor needed."
-            ]
-          }
-        ]
-      },
-      "note": "Byte arithmetic for the whole run: the paste is 187 bytes. Pass 1 strips the two 3-byte marks (−6, → 181). Pass 2 replaces 24 bytes with 18, and “it is important to note” together with its trailing “that” with “note that” (−25, → 156). The re-check on the result reports 0 findings — that is exactly what the verified-clean stamp means.",
+      "id": "how-removal-works",
+      "title": "How watermark removal works here",
+      "body": "Two passes, then a re-check. Every step runs locally in your browser.",
       "steps": [
         {
-          "title": "Count the invisible marks",
-          "body": "Save the pasted sample to sample.txt and run: python3 -c \"s=open('sample.txt',encoding='utf-8').read(); print([i for i,c in enumerate(s) if ord(c)==8203])\". It prints [53, 182] — the two positions in the table. U+200B is 3 bytes in UTF-8, so wc -c sample.txt reports 187 bytes for the 183-character file."
+          "title": "Deterministic cleanup",
+          "body": "The remover deletes zero-width characters and other invisible Unicode marks and strips leftover markup attributes. These steps are exact, so the result is the same every time."
         },
         {
-          "title": "Find the phrases",
-          "body": "“genuine inflection point” begins at character 75 and “it is important to note” at character 121, counting from zero. Ctrl+F in any editor finds both; in the same Python shell, s.index('genuine inflection point') prints 75."
+          "title": "Signature-targeted rewording",
+          "body": "Word patterns and word ordering signatures that stylistic detection relies on are reworked locally, so the text keeps its meaning while the signature weakens."
         },
         {
-          "title": "Check the arithmetic",
-          "body": "187 bytes in, 156 out: −6 for the two zero-width spaces, then −6 and −19 for the two phrase replacements. Run wc -c on the before and after files and subtract. The re-check on the cleaned text reports 0 findings, which is the verified-clean stamp."
+          "title": "Re-check and label",
+          "body": "The same detector runs again on the cleaned text. You get a clear label: verified-clean when no findings remain, or not yet clean with the findings that are left."
         }
       ]
     },
     {
-      "id": "strip-record",
-      "title": "The full strip record",
-      "body": "The worked example shows one paste; this is the complete record of what the two passes do. Pass 1 strips every artifact below byte for byte and counts each one in the report. Pass 2 rewrites only the sentences the re-check still flags: uniform sentence rhythm, AI-flavoured wording, decorative dashes and fancy quotes. Then the same detector re-runs on the result, and you can copy the cleaned text or download it as a .txt or .md file with the findings report attached.",
-      "table": {
-        "caption": "Artifacts the remover strips, and what cleanup does to each",
-        "columns": [
-          "Artifact",
-          "Code points",
-          "What removal does"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Zero-width space",
-              "U+200B",
-              "Stripped in pass 1, counted in the report"
-            ],
-            "status": "working",
-            "recordKey": "zwsp",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Zero-width non-joiner",
-              "U+200C",
-              "Stripped in pass 1, counted in the report"
-            ],
-            "status": "working",
-            "recordKey": "zwnj",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Zero-width joiner",
-              "U+200D",
-              "Stripped in pass 1, counted in the report"
-            ],
-            "status": "working",
-            "recordKey": "zwj",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Byte order mark",
-              "U+FEFF",
-              "Stripped in pass 1 wherever it hides mid-text"
-            ],
-            "status": "working",
-            "recordKey": "feff",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Leftover assistant markup",
-              "tags and attributes",
-              "Removed in pass 1; text content untouched"
-            ],
-            "status": "working",
-            "recordKey": "markup",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Em-dashes and fancy quotes",
-              "— “ ”",
-              "Rewritten to plain hyphens and quotes in pass 2"
-            ],
-            "status": "working",
-            "recordKey": "punct",
-            "observedAt": "2026-12-25"
-          },
-          {
-            "cells": [
-              "Uniform sentence rhythm",
-              "stylistic",
-              "Reworded in pass 2 to vary length and voice"
-            ],
-            "status": "working",
-            "recordKey": "burst",
-            "observedAt": "2026-12-25"
-          }
-        ]
-      }
+      "id": "clean-text-export",
+      "title": "Clean text export",
+      "body": "The cleaned text is returned with its findings report and the re-check label. Copy it out or download it as a .txt or .md file, ready to paste wherever the text is going. Uploads work the same way in reverse: drop a file, get the cleaned file back, with the whole job done on your device."
     },
     {
-      "id": "still-flagged",
-      "title": "Why text may still be flagged after rewriting",
-      "body": "Two complaints about watermark removers come up again and again: the tool will not explain how it cleans, and the text comes back flagged anyway. Both are fair. The honest answer is the same for both: show the work, and be clear about what a cleanup can and cannot change.",
+      "id": "when-you-need-more",
+      "title": "When a device pass is not enough",
+      "body": "Heavy stylistic signatures sometimes survive a local pass. For that case the paid plans sell a cloud rewrite: a stronger cloud model rewrites the text and the on-device detector re-checks the result. Cloud rewrites are sold, never given free, and each cloud rewrite sends that input text to the site's server — the free device pass never does. See the plans on the pricing page.",
       "items": [
         {
-          "title": "Verified clean means this re-check",
-          "body": "The stamp refers to this tool's own re-check: no invisible characters, no leftover markup and no flagged stylistic fingerprints in the result. It is not a promise about any other detector, because no tool can honestly promise a pass on a detector it does not run."
+          "title": "Free device pass",
+          "body": "Needs no account and nothing is uploaded. Handles invisible characters, markup and most signatures."
         },
         {
-          "title": "Statistical detectors do not read marks",
-          "body": "The leading AI detectors score how predictable each next word is, not whether hidden bytes are present. A rewritten paragraph that is still uniformly fluent can score as machine-written even with zero artifacts left — the main reason text comes back flagged after rewriting. A remover that promises otherwise is selling a pass it cannot verify."
-        },
-        {
-          "title": "The cleanup explains itself",
-          "body": "Removers that clean silently leave you unable to tell what changed, or to re-verify it later. This one reports every removal with its code point, character position and byte count — as in the worked example above — and runs deterministically: the same paste gives the same result, so you can check any line by hand months later."
-        },
-        {
-          "title": "Your own edits are the strongest signal",
-          "body": "What statistical detectors reward is human rhythm: varied sentence lengths, concrete detail, an occasional loose end. The remover cannot write that for you without becoming the thing it removes. Read the diff, keep the changes that sound like you, and add a sentence of your own — the honest way to lower a statistical score."
+          "title": "Paid cloud rewrite",
+          "body": "A stronger cloud model rewrites stubborn text, then the on-device detector verifies the result. Sold on the Pro and Studio plans."
         }
       ]
-    },
-    {
-      "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "Questions this page is asked that the sections above do not already answer."
-    },
-    {
-      "id": "closing",
-      "title": "Start with a clean copy",
-      "body": "The remover above is set up for exactly this job: paste, clean, check the label. Clean your text now. After a model update, re-verify your cleaned text the same way: the [watermark algorithm updates guide](/watermark-algorithm-updates/) walks through what changes and how to re-check, step by step."
     }
   ],
   "faq": [
     {
-      "question": "How do I remove a gpt watermark from my text?",
-      "answer": "Paste the text into the remover above and run it. Pass 1 strips every invisible character and leftover markup, which is where most watermarks live. Pass 2 rewrites the sentences that still carry stylistic signals, and the built-in re-check gives you a confidence score and a verified-clean or not-yet-clean label before you export."
+      "question": "Is the remover free to use?",
+      "answer": "Yes. Device-side watermark removal is free, needs no account and has no stated cap on daily use, because it runs in your browser. The only paid step is the optional cloud rewrite for stubborn text, sold on the paid plans."
     },
     {
-      "question": "Does cleaning change the meaning of my text?",
-      "answer": "The first pass removes only characters you cannot see, so nothing readable moves. The second pass rewrites flagged sentences to break uniform rhythm and remove AI-flavoured wording, and it shows you each changed sentence. Read the diff once before publishing; the meaning stays, the wording does not."
+      "question": "What does verified-clean mean?",
+      "answer": "After cleaning, the remover re-runs the same detector on the result. Verified-clean means the re-check found no watermark artifacts. Not yet clean means findings remain, and the report shows which ones."
     },
     {
-      "question": "Is my text uploaded anywhere?",
-      "answer": "No, not on the free path. Detection and cleanup run entirely in your browser, so the text stays on your device. Only the paid plan's deep rewording sends your input to this site's server, and you are told before it starts."
+      "question": "Is my file uploaded?",
+      "answer": "No. A pasted text or an uploaded .txt or .md file is cleaned locally in your browser. Only a paid cloud rewrite sends your input to the site's server."
     },
     {
-      "question": "What is a confidence score on a finding?",
-      "answer": "Each finding carries a verdict of how sure the watermark detector is that the artifact is a real watermark rather than normal punctuation or an intentional character. High-confidence findings are removed outright; low-confidence ones are listed so you decide."
+      "question": "Will the cleaned text still read naturally?",
+      "answer": "The cleanup removes invisible characters and markup without touching your words. Signature-targeted rewording changes some phrasing, so read the result before you use it. A cloud rewrite, when you buy one, produces the most natural result because a stronger model rewrites the whole text."
     },
     {
-      "question": "Why does cleaned text still get flagged by other AI detectors?",
-      "answer": "Different detectors look for different signals. This tool removes the invisible characters, markup and stylistic fingerprints it checks for, and its verified-clean label says exactly that. Detectors built on statistical measures of ai generated text can still disagree, so no tool can promise a pass on every detector."
+      "question": "Does this work as an AI humanizer?",
+      "answer": "Partly. Removing artifacts and weakening word ordering signatures changes what AI writing detection looks for, which overlaps with what AI humanizer tools do. No tool can guarantee a text passes every checker, and this one never claims that."
     },
     {
-      "question": "Can I clean a whole document file?",
-      "answer": "Yes for plain-text formats: drop a .txt or .md file and you get the cleaned text back with a findings report and the re-check label. Word, PDF and other formatted files are not supported; copy their text out and paste it here."
+      "question": "Can I remove watermarks from many documents?",
+      "answer": "Yes. Clean each document as a pasted text or an uploaded .txt or .md file, one at a time, with no stated cap on the free device pass."
     }
   ],
   "schema": {
@@ -231,44 +87,15 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Claude GPT Watermark Detector Remover",
+        "name": "Claude GPT Watermark Detector Remover – Watermark Remover",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any (web browser)",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "description": "Free on-device detection and cleanup"
-          },
-          {
-            "@type": "Offer",
-            "price": "5",
-            "priceCurrency": "USD",
-            "description": "Pro plan, 380 cloud generations a month"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I remove a gpt watermark from my text?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Paste the text into the remover and run it. Cleanup strips every invisible character and leftover markup, decorative punctuation is normalized to plain ASCII, and the built-in re-check gives a confidence verdict and a verified-clean or not-yet-clean label before you export."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my text uploaded anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, not on the free path. Detection and cleanup run entirely in your browser. Only the paid plan's deep rewording sends your input to this site's server."
-            }
-          }
-        ]
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://gptwatermarkremover.site/remover/"
       }
     ]
   }
