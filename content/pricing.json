@@ -8,54 +8,6 @@
       "label": "Use the free tool",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 20 Rewrites",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-20",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 60 Rewrites",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-60",
-      "provider": "stripe"
     }
   ],
   "sections": [
@@ -112,6 +64,7 @@
               "Where it runs",
               "your device",
               "cloud + re-check",
+              "cloud + re-check",
               "cloud + re-check"
             ],
             "status": "working"
@@ -121,7 +74,8 @@
               "Deep rewrites",
               "—",
               "150 a month",
-              "800 a month"
+              "800 a month",
+              "20 or 60, one-off"
             ],
             "status": "working"
           },
@@ -130,7 +84,8 @@
               "Processed first when busy",
               "—",
               "no",
-              "yes"
+              "yes",
+              "no"
             ],
             "status": "working"
           },
@@ -139,7 +94,8 @@
               "Rewrite passes",
               "—",
               "one pass",
-              "three passes on flagged documents"
+              "three passes on flagged documents",
+              "one pass"
             ],
             "status": "working"
           },
@@ -148,7 +104,8 @@
               "Credits expire",
               "—",
               "end of monthly cycle",
-              "end of monthly cycle"
+              "end of monthly cycle",
+              "never expire"
             ],
             "status": "working"
           },
@@ -156,6 +113,7 @@
             "cells": [
               "Sign-in",
               "not needed",
+              "with checkout",
               "with checkout",
               "with checkout"
             ],
