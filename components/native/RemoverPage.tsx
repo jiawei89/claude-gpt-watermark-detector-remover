@@ -1,81 +1,20 @@
-import { Fragment } from "react";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site-config";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import Workbench from "./Workbench";
 import { Rich, Inline } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import type { PageSection } from "@/lib/content";
+import type { Route, PageSection } from "@/lib/content";
 
-// Remover page: the pass-1/pass-2 cleaner with its own record table, then the
-// limits, the FAQ and the closing action back into the tool above.
+// Remover page: the cleaning tool first, then how removal works beside the
+// export facts, the free/paid boundary, the FAQ and the action back into the
+// tool. Sections render in content order.
 
-type RemoverTable = {
-  columns?: string[];
-  rows?: Array<{ cells?: string[] }>;
-  caption?: string;
-  lastCheckedAt?: string;
-};
+const ctaTarget = (href: string, routePath: string) => (href === routePath ? "#tool" : href);
 
-type RemoverSample = {
-  beforeLabel?: string;
-  before?: string;
-  afterLabel?: string;
-  after?: string;
-};
-
-const ZWSP = "\u200b";
-
-// The site's signature: the invisible characters rendered visibly, in the
-// accent colour, exactly where they sit in the real text.
-function SampleText({ text }: { text: string }) {
-  const parts = text.split(ZWSP);
-  return (
-    <>
-      {parts.map((part, i) => (
-        <Fragment key={i}>
-          {i > 0 ? (
-            <mark className="wm-inv-mark" title="U+200B — zero-width space, invisible in the real text">
-              U+200B
-            </mark>
-          ) : null}
-          {part}
-        </Fragment>
-      ))}
-    </>
-  );
-}
-
-function StripTable({ table }: { table?: RemoverTable }) {
-  if (!table?.rows?.length) return null;
-  return (
-    <div className="wm-table-wrap ss-scroll">
-      <table className="wm-table">
-        {table.caption ? <caption>{table.caption}</caption> : null}
-        <thead>
-          <tr>
-            {(table.columns ?? []).map((c) => (
-              <th key={c} scope="col">{c}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((r, i) => (
-            <tr key={i}>
-              {(r.cells ?? []).map((cell, j) => (
-                <td key={j}>{cell}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-export default function RemoverPage({ content, config }: NativeRouteProps) {
+export default function RemoverPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
-  const faq = content.faq ?? [];
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -89,80 +28,92 @@ export default function RemoverPage({ content, config }: NativeRouteProps) {
             <Rich text={content.heroText} />
             <div className="wm-intro-ctas">
               {content.ctas.map((c) => (
-                <a key={c.href} className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"} href={c.href}>
+                <a
+                  key={`${c.label}-${c.href}`}
+                  className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+                  href={ctaTarget(c.href, route as unknown as string)}
+                >
                   {c.label}
                 </a>
               ))}
             </div>
           </div>
         </div>
-        {content.sections.map((sec) => (
-          <RemoverSection key={sec.id} sec={sec} s={s} faq={faq} />
-        ))}
+        {content.sections.map((sec, i) => {
+          const next = content.sections[i + 1];
+          if (sec.id === "how-removal-works" && next?.id === "clean-text-export") {
+            return <WorksSplit key={sec.id} works={sec} exp={next} />;
+          }
+          if (sec.id === "clean-text-export") return null;
+          return <RemoverSection key={sec.id} sec={sec} />;
+        })}
+        <section className="wm-sec" aria-labelledby="remover-faq-title">
+          <h2 id="remover-faq-title">{s.faqTitle}</h2>
+          <div className="wm-faq-list">
+            {(content.faq ?? []).map((f) => (
+              <details key={f.question} className="wm-faq-item">
+                <summary>{f.question}</summary>
+                <p className="wm-faq-a">
+                  <Inline text={f.answer} />
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <div className="wm-closing-actions wm-end-actions">
+          {content.ctas.map((c) => (
+            <a
+              key={`${c.label}-${c.href}`}
+              className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+              href={ctaTarget(c.href, route as unknown as string)}
+            >
+              {c.label}
+            </a>
+          ))}
+        </div>
       </main>
       <SiteFooter config={siteConfig} />
     </>
   );
 }
 
-function RemoverSection({
-  sec,
-  s,
-  faq,
+function WorksSplit({
+  works,
+  exp,
 }: {
-  sec: PageSection;
-  s: UiStrings;
-  faq: Array<{ question: string; answer: string }>;
-}) {
-  if (sec.id === "worked-example") {
-    const extra = sec as unknown as { table?: RemoverTable; sample?: RemoverSample; note?: string };
-    return (
-      <section className="wm-sec">
-        <h2>{sec.title}</h2>
-        <Rich text={sec.body} className="wm-sec-body" />
-        <figure className="wm-sample">
-          <figcaption>{extra.sample?.beforeLabel}</figcaption>
-          <pre className="wm-sample-pre">
-            <SampleText text={extra.sample?.before ?? ""} />
-          </pre>
-        </figure>
-        <StripTable table={extra.table} />
-        <figure className="wm-sample">
-          <figcaption>{extra.sample?.afterLabel}</figcaption>
-          <pre className="wm-sample-pre">{extra.sample?.after}</pre>
-        </figure>
-        {extra.note ? <Rich text={extra.note} className="wm-sec-body" /> : null}
-        <ol className="wm-steps">
-          {(sec.steps ?? []).map((st) => (
-            <li key={st.title}>
-              <h3>{st.title}</h3>
-              <Rich text={st.body} />
-            </li>
-          ))}
-        </ol>
-      </section>
-    );
-  }
-  if (sec.id === "strip-record") {
-    const extra = sec as unknown as { table?: RemoverTable };
-    return (
-      <section className="wm-sec">
-        <h2>{sec.title}</h2>
-        <Rich text={sec.body} className="wm-sec-body" />
-        <StripTable table={extra.table} />
-        {extra.table?.lastCheckedAt ? (
-          <p className="wm-table-note">
-            Artifact record checked <time dateTime={extra.table.lastCheckedAt}>{extra.table.lastCheckedAt}</time>.
-          </p>
-        ) : null}
-      </section>
-    );
-  }
-  if (sec.id === "still-flagged") {
-    return (
-      <section className="wm-sec">
-        <h2>{sec.title}</h2>
-        <Rich text={sec.body} className="wm-sec-body" />
+  works: PageSection;
+  exp: PageSection;
+}): ReactNode {
+  return (
+    <section className="wm-sec" aria-labelledby={`sec-${works.id}`}>
+      <div className="wm-sec-split wm-split-73">
+        <div>
+          <h2 id={`sec-${works.id}`}>{works.title}</h2>
+          <Rich text={works.body} className="wm-sec-body" />
+          <ol className="wm-steps">
+            {(works.steps ?? []).map((st) => (
+              <li key={st.title}>
+                <h3>{st.title}</h3>
+                <Rich text={st.body} />
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h2 id={`sec-${exp.id}`}>{exp.title}</h2>
+          <Rich text={exp.body} className="wm-sec-body" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RemoverSection({ sec }: { sec: PageSection }): ReactNode {
+  return (
+    <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+      <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
+      <Rich text={sec.body} className="wm-sec-body" />
+      {(sec.items ?? []).length > 0 ? (
         <div className="wm-item-grid">
           {(sec.items ?? []).map((it) => (
             <div key={it.title} className="wm-item">
@@ -171,50 +122,7 @@ function RemoverSection({
             </div>
           ))}
         </div>
-      </section>
-    );
-  }
-  if (sec.id === "faq") {
-    return (
-      <section className="wm-sec">
-        <h2>{sec.title}</h2>
-        <Rich text={sec.body} className="wm-sec-body" />
-        <div className="wm-faq-list">
-          {faq.map((f) => (
-            <details key={f.question} className="wm-faq-item">
-              <summary>{f.question}</summary>
-              <p className="wm-faq-a"><Inline text={f.answer} /></p>
-            </details>
-          ))}
-        </div>
-      </section>
-    );
-  }
-  if (sec.id === "closing") {
-    return (
-      <section className="wm-sec">
-        <div className="wm-closing">
-          <h2>{sec.title}</h2>
-          <Rich text={sec.body} className="wm-sec-body" />
-          <ul className="wm-aside-list">
-            {(sec.items ?? []).map((it) => (
-              <li key={it.title}>
-                <h3>{it.title}</h3>
-                <Rich text={it.body} />
-              </li>
-            ))}
-          </ul>
-          <div className="wm-closing-actions">
-            <a className="wm-btn wm-primary" href="#tool">{s.removeCta}</a>
-          </div>
-        </div>
-      </section>
-    );
-  }
-  return (
-    <section className="wm-sec">
-      <h2>{sec.title}</h2>
-      <Rich text={sec.body} className="wm-sec-body" />
+      ) : null}
     </section>
   );
 }

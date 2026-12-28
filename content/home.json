@@ -136,5 +136,27 @@
         ]
       }
     ]
-  }
+  },
+  "faq": [
+    {
+      "question": "Does ChatGPT or Claude actually watermark its text?",
+      "answer": "Claude's statistical watermark checker exists but has not been released publicly; discussion in r/claude says access is limited to governments, researchers and some large organisations ([thread](https://www.reddit.com/r/claude/comments/1xkmuxm/so_who_can_access_the_claude_watermark_checker/)). Posters in r/BypassAiDetect report ChatGPT does not watermark text in the USA ([thread](https://www.reddit.com/r/BypassAiDetect/comments/1x3wkg4/does_anyone_know_how_to_remove_the_watermarks/)). The traces this tool finds are the ones models actually leave in pasted text."
+    },
+    {
+      "question": "Is my text uploaded anywhere?",
+      "answer": "Not for detection and cleanup: both run entirely in your browser. The only step that sends your input to our server is a paid cloud deep rewrite. Free means free and local — no sign-in, no counter."
+    },
+    {
+      "question": "What are invisible characters?",
+      "answer": "Code points that carry no visible shape — zero-width spaces, zero-width joiners and similar. They ride along in copy-pasted text and survive into the finished document. This tool lists every one with its code point, count and position, then strips them out."
+    },
+    {
+      "question": "Will a cleaned text pass every checker?",
+      "answer": "No tool can promise that. The verified-clean label means the same detector that found the traces re-ran and found none; it is not a statement about any third-party checker. When the re-check still finds statistical traces, the label says not yet clean."
+    },
+    {
+      "question": "What does the paid rewrite change?",
+      "answer": "Browser rules handle invisible characters and markup, but some stylistic traces need the wording itself rewritten. A paid plan sends the text through a stronger cloud model for a deep rewrite, then re-checks the result with the same on-device detector. Prices are on the [pricing page](/pricing/); who we are is on [About](/about/)."
+    }
+  ]
 }

@@ -1,37 +1,25 @@
 {
-  "title": "Cookie Policy",
-  "description": "Which cookies and local storage Claude GPT Watermark Detector Remover uses, and how to control them in your browser.",
+  "title": "Cookie Policy — Claude GPT Watermark Detector Remover",
+  "description": "Cookie Policy for Claude GPT Watermark Detector Remover: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This site keeps cookies and browser storage to the minimum the tool needs. Here is exactly what is stored and why.",
+  "heroText": "This page states the cookie policy for Claude GPT Watermark Detector Remover. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What this site stores",
-      "body": "Free detection and removal run on your device and need no storage to work. Session storage may hold your current working text so a page reload does not lose it; it clears when you close the tab. Sign-in on a paid plan uses standard authentication cookies so your session persists."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "your-controls",
-      "title": "Your controls",
-      "body": "You can clear cookies and site data in your browser settings at any time; the tool will simply start fresh. Questions about stored data go through the form on the contact page. The privacy policy explains the data side in full."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Cookie Policy",
-        "url": "https://gptwatermarkremover.site/cookies/",
-        "author": {
-          "@type": "Organization",
-          "name": "Claude GPT Watermark Detector Remover"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Claude GPT Watermark Detector Remover"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-28"
   }
 }

@@ -620,10 +620,10 @@ async function handleContact(request, env) {
   } catch {
     return apiError(request, 400, "invalid_input", undefined, env);
   }
+  const name = String(body?.name ?? "").trim();
   const email = String(body?.email ?? "").trim();
-  const topic = String(body?.topic ?? "").trim();
   const message = String(body?.message ?? "").trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !topic || message.length < 10 || message.length > 20000) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10 || message.length > 20000) {
     return apiError(request, 400, "invalid_input", undefined, env);
   }
   // 5 per hour per visitor: first by IP in this isolate, then by address in D1.
@@ -639,11 +639,17 @@ async function handleContact(request, env) {
   if ((mailed?.n ?? 0) >= 5) return apiError(request, 429, "rate_limited", undefined, env);
   bucket.push(now);
   contactRate.set(bucketKey, bucket);
+  // The contract's row: an id with the msg_ prefix (timestamp + the sender's
+  // sequence inside this rate window), the name, the message and a meta
+  // sidecar for the owner's inbox.
+  const id = `msg_${now}-${(mailed?.n ?? 0) + 1}`;
   await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (email, topic, message, created_at) VALUES (?, ?, ?, ?)")
-    .bind(email, topic.slice(0, 200), message, now)
+    .prepare(
+      "INSERT INTO shipsite_contact_messages (id, email, name, message, meta_json, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+    )
+    .bind(id, email, name.slice(0, 200), message, JSON.stringify({ source: "contact-form" }), now)
     .run();
-  return json({ sent: true }, 200, env);
+  return json({ sent: true, id }, 200, env);
 }
 
 // ------------------------------------------------------------------ events

@@ -1,37 +1,25 @@
 {
-  "title": "Refund & Cancellation",
-  "description": "How to cancel a plan on Claude GPT Watermark Detector Remover, what happens to your allowance, and how to request a refund.",
-  "h1": "Refund & Cancellation",
-  "heroText": "You can cancel a subscription at any time and request a refund if a purchase went wrong. This page says how, in plain terms.",
+  "title": "Refund Policy — Claude GPT Watermark Detector Remover",
+  "description": "Refund Policy for Claude GPT Watermark Detector Remover: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Claude GPT Watermark Detector Remover. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "Cancel any time and your subscription stops at the end of the period you have already paid for. You keep your monthly rewrite allowance until that date; after it, the plan simply does not renew. One-time credit packs never expire, so unused credits survive a cancelled subscription."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "requesting-a-refund",
-      "title": "Requesting a refund",
-      "body": "If a charge was wrong, a rewrite result was unusable, or you bought by mistake, write through the form on the contact page with the email you paid from, the date of the charge and what happened. We review every request and refund charges made in error. Billing terms are in the terms of service, and plan prices are on the pricing page."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Refund & Cancellation",
-        "url": "https://gptwatermarkremover.site/refund/",
-        "author": {
-          "@type": "Organization",
-          "name": "Claude GPT Watermark Detector Remover"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Claude GPT Watermark Detector Remover"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-28"
   }
 }

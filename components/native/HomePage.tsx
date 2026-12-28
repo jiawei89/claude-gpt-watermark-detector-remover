@@ -7,19 +7,18 @@ import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { detectArtifacts } from "@/lib/watermark";
 import { SAMPLE_TEXT } from "@/lib/sample-text";
 import type { NativeRouteProps } from "./registry";
-import type { PageSection } from "@/lib/content";
+import type { Route, PageSection } from "@/lib/content";
 
 // Home: the comp's first screen — one compact headline over the workbench
 // card — then the intro line with its two CTAs, the approved sections in
-// content order, and the FAQ. The marks figure is drawn from the real
-// detection of the sample the tool loads.
+// content order (tool, how it works, FAQ, closing) and the closing action
+// back into the tool. The marks figure is drawn from the real detection of
+// the sample the tool loads.
 
-export default function HomePage({ content, config }: NativeRouteProps) {
+const ctaTarget = (href: string, routePath: string) => (href === routePath ? "#tool" : href);
+
+export default function HomePage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
-  // The closing section (its action links back to #tool) is the page's last
-  // section, after the FAQ, so a visitor convinced by the page starts there.
-  const closing = content.sections.find((sec) => sec.id === "start-clean");
-  const sections = content.sections.filter((sec) => sec.id !== "start-clean");
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -33,41 +32,52 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <Rich text={content.heroText} />
             <div className="wm-intro-ctas">
               {content.ctas.map((c) => (
-                <a key={c.href} className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"} href={c.href}>
+                <a
+                  key={`${c.label}-${c.href}`}
+                  className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+                  href={ctaTarget(c.href, route as unknown as string)}
+                >
                   {c.label}
                 </a>
               ))}
             </div>
           </div>
         </div>
-        {sections.map((sec) => (
-          <HomeSection key={sec.id} sec={sec} s={s} />
+        {content.sections.map((sec) => (
+          <HomeSection
+            key={sec.id}
+            sec={sec}
+            s={s}
+            route={route}
+            faq={content.faq ?? []}
+            ctas={content.ctas}
+          />
         ))}
-        <section className="wm-sec" aria-labelledby="home-faq-title">
-          <h2 id="home-faq-title">{s.faqTitle}</h2>
-          <div className="wm-faq-list">
-            {(content.faq ?? []).map((f) => (
-              <details key={f.question} className="wm-faq-item">
-                <summary>{f.question}</summary>
-                <p className="wm-faq-a"><Inline text={f.answer} /></p>
-              </details>
-            ))}
-          </div>
-        </section>
-        {closing ? <HomeSection key={closing.id} sec={closing} s={s} /> : null}
       </main>
       <SiteFooter config={siteConfig} />
     </>
   );
 }
 
-function HomeSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode {
-  if (sec.id === "what-gets-detected") {
+function HomeSection({
+  sec,
+  s,
+  route,
+  faq,
+  ctas,
+}: {
+  sec: PageSection;
+  s: UiStrings;
+  route: Route;
+  faq: Array<{ question: string; answer: string }>;
+  ctas: Array<{ label: string; href: string; primary?: boolean }>;
+}): ReactNode {
+  if (sec.id === "tool") {
     return (
-      <section className="wm-sec">
+      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <div className="wm-sec-split">
           <div>
-            <h2>{sec.title}</h2>
+            <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
             <Rich text={sec.body} className="wm-sec-body" />
             <div className="wm-item-grid">
               {(sec.items ?? []).map((it) => (
@@ -85,8 +95,8 @@ function HomeSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode 
   }
   if (sec.id === "how-it-works") {
     return (
-      <section className="wm-sec">
-        <h2>{sec.title}</h2>
+      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+        <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         <ol className="wm-steps">
           {(sec.steps ?? []).map((st) => (
@@ -99,49 +109,50 @@ function HomeSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode 
       </section>
     );
   }
-  if (sec.id === "limitations") {
+  if (sec.id === "faq") {
     return (
-      <section className="wm-sec">
-        <div className="wm-aside">
-          <h2>{sec.title}</h2>
-          <Rich text={sec.body} className="wm-sec-body" />
-          <ul className="wm-aside-list">
-            {(sec.items ?? []).map((it) => (
-              <li key={it.title}>
-                <h3>{it.title}</h3>
-                <Rich text={it.body} />
-              </li>
-            ))}
-          </ul>
+      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+        <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
+        <Rich text={sec.body} className="wm-sec-body" />
+        <div className="wm-faq-list">
+          {faq.map((f) => (
+            <details key={f.question} className="wm-faq-item">
+              <summary>{f.question}</summary>
+              <p className="wm-faq-a">
+                <Inline text={f.answer} />
+              </p>
+            </details>
+          ))}
         </div>
       </section>
     );
   }
-  if (sec.id === "start-clean") {
+  if (sec.id === "closing") {
     return (
-      <section className="wm-sec">
+      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <div className="wm-closing">
-          <h2>{sec.title}</h2>
+          <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
           <Rich text={sec.body} className="wm-sec-body" />
-          <ul className="wm-aside-list">
-            {(sec.items ?? []).map((it) => (
-              <li key={it.title}>
-                <h3>{it.title}</h3>
-                <Rich text={it.body} />
-              </li>
-            ))}
-          </ul>
           <div className="wm-closing-actions">
-            <a className="wm-btn wm-primary" href="#tool">{s.toolOnThisPage}</a>
+            {ctas.map((c) => (
+              <a
+                key={`${c.label}-${c.href}`}
+                className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+                href={ctaTarget(c.href, route as unknown as string)}
+              >
+                {c.label}
+              </a>
+            ))}
           </div>
         </div>
       </section>
     );
   }
   return (
-    <section className="wm-sec">
-      <h2>{sec.title}</h2>
+    <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+      <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
       <Rich text={sec.body} className="wm-sec-body" />
+      {sec.table ? <p className="wm-sec-body">…</p> : null}
     </section>
   );
 }

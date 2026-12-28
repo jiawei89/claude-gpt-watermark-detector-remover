@@ -99,12 +99,7 @@ export type UiStrings = {
   progressLabel: string;
   paidLine: string;
   headerCta: string;
-  formTopicLabel: string;
-  formTopicDetect: string;
-  formTopicBug: string;
-  formTopicPrivacy: string;
-  formTopicOther: string;
-  formTopicPlaceholder: string;
+  formNameLabel: string;
   formEmailLabel: string;
   formMessageLabel: string;
   formSubmit: string;
@@ -118,6 +113,14 @@ export type UiStrings = {
   removeNotReady: string;
   fileHelpPlain: string;
   faqTitle: string;
+  revealCaption: string;
+  billingToggleLabel: string;
+  billingMonthly: string;
+  billingYearly: string;
+  ladderFree: string;
+  ladderSubs: string;
+  ladderPacks: string;
+  recordChecked: string;
   jtbdDetect: string;
   jtbdClean: string;
   jtbdRemove: string;
@@ -226,11 +229,19 @@ const en: UiStrings = {
   removeCta: "Remove artifacts now",
   progressLabel: "Checking progress",
   paidLine: "Detection and cleanup run entirely on your device. Deep rewrite runs in the cloud and is part of the paid plans.",
-  headerCta: "Check my text now",
+  headerCta: "Clean your text",
   footerTag: "Find the invisible marks AI text carries. Clean them. Prove it.",
   removeNotReady: "Paste text to remove",
   fileHelpPlain: ".txt or .md — read in your browser, never uploaded",
   faqTitle: "Frequently asked questions",
+  revealCaption: "Invisible characters drawn as marks where they sit in a line of text.",
+  billingToggleLabel: "Billing period",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  ladderFree: "Free",
+  ladderSubs: "Subscriptions",
+  ladderPacks: "Rewrite packs",
+  recordChecked: "Checked",
   jtbdDetect: "Check pasted text for hidden watermark artifacts and leftover markup",
   jtbdClean: "Strip flagged artifacts on this device and re-check the result",
   jtbdRemove: "Strip watermark artifacts from the text and re-check what is left",
@@ -241,13 +252,8 @@ const en: UiStrings = {
   artifactsWord: "artifacts",
   marksCaption: "The tool's sample line: every place a hidden character sits is drawn as a magenta sliver between the words — exactly where the detector reports one.",
   // Contact form
-  formTopicLabel: "What is it about?",
-  formTopicDetect: "A detection or cleaning question",
-  formTopicBug: "Something that looks wrong",
-  formTopicPrivacy: "A privacy request",
-  formTopicOther: "Something else",
-  formTopicPlaceholder: "Pick a topic",
-  formInvalid: "Check the form: a topic, a valid email and at least a sentence of message.",
+  formNameLabel: "Your name",
+  formInvalid: "Check the form: a valid email and at least a sentence of message.",
   formRateLimited: "Too many messages from here just now — try again in a little while.",
   // Pricing / legal
   pricingBuyNote: "Nothing to buy today: buying opens with the paid launch, and until then every tool on this site runs free.",

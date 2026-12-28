@@ -24,7 +24,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         <Link className="wm-brand" href="/" aria-label={`${config.brandName} — home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={config.brandLogo ?? "/brand/logo.svg"} width={30} height={30} alt="" className="brand-logo wm-brand-mark" />
-          <span className="wm-brand-name">{config.brandName}</span>
+          <span className="wm-brand-name">{config.brandShort ?? config.brandName}</span>
         </Link>
         <nav className="wm-nav" aria-label="Main">
           {config.nav.map((item) => (
@@ -38,7 +38,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ))}
         </nav>
         <div className="wm-header-end">
-          <Link className="wm-btn wm-primary wm-header-cta" href="/#tool">{s.headerCta}</Link>
+          <Link className="wm-btn wm-primary wm-header-cta" href="/remover/">{s.headerCta}</Link>
           <details className="wm-menu-wrap">
             <summary className="wm-menu-btn">
               <svg viewBox="0 0 20 20" width={18} height={18} aria-hidden="true" focusable="false">

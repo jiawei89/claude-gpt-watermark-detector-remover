@@ -1,20 +1,20 @@
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site-config";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import Workbench from "./Workbench";
 import { Rich, Inline } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import type { PageSection } from "@/lib/content";
+import type { Route, PageSection, PageTable } from "@/lib/content";
 
-// Detector page: one scope, one column. The check runs on this device, so the
-// page keeps everything above the fold and answers "what does it find" below.
+// Detector page: the scan tool first, then what it finds beside the
+// three-step check, the limits, the FAQ and the action back into the tool.
+// Sections render in content order; the finds/check pair shares one row.
 
-export default function DetectorPage({ content, config }: NativeRouteProps) {
+const ctaTarget = (href: string, routePath: string) => (href === routePath ? "#tool" : href);
+
+export default function DetectorPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
-  // The closing section (its action links back to #tool) is the page's last
-  // section, after the FAQ, so a visitor convinced by the page starts there.
-  const closing = content.sections.find((sec) => sec.id === "start");
-  const sections = content.sections.filter((sec) => sec.id !== "start");
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -28,96 +28,162 @@ export default function DetectorPage({ content, config }: NativeRouteProps) {
             <Rich text={content.heroText} />
             <div className="wm-intro-ctas">
               {content.ctas.map((c) => (
-                <a key={c.href} className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"} href={c.href}>
+                <a
+                  key={`${c.label}-${c.href}`}
+                  className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+                  href={ctaTarget(c.href, route as unknown as string)}
+                >
                   {c.label}
                 </a>
               ))}
             </div>
           </div>
         </div>
-        {sections.map((sec) => (
-          <DetectorSection key={sec.id} sec={sec} s={s} />
-        ))}
+        {content.sections.map((sec, i) => {
+          const next = content.sections[i + 1];
+          if (sec.id === "what-it-finds" && next?.id === "how-to-check") {
+            return <FindsSplit key={sec.id} finds={sec} how={next} s={s} />;
+          }
+          if (sec.id === "how-to-check") return null;
+          return <DetectorSection key={sec.id} sec={sec} s={s} />;
+        })}
         <section className="wm-sec" aria-labelledby="detector-faq-title">
           <h2 id="detector-faq-title">{s.faqTitle}</h2>
           <div className="wm-faq-list">
             {(content.faq ?? []).map((f) => (
               <details key={f.question} className="wm-faq-item">
                 <summary>{f.question}</summary>
-                <p className="wm-faq-a"><Inline text={f.answer} /></p>
+                <p className="wm-faq-a">
+                  <Inline text={f.answer} />
+                </p>
               </details>
             ))}
           </div>
         </section>
-        {closing ? <DetectorSection key={closing.id} sec={closing} s={s} /> : null}
+        <div className="wm-closing-actions wm-end-actions">
+          {content.ctas.map((c) => (
+            <a
+              key={`${c.label}-${c.href}`}
+              className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+              href={ctaTarget(c.href, route as unknown as string)}
+            >
+              {c.label}
+            </a>
+          ))}
+        </div>
       </main>
       <SiteFooter config={siteConfig} />
     </>
   );
 }
 
-function DetectorSection({ sec, s }: { sec: PageSection; s: UiStrings }) {
-  if (sec.id === "detection-signals") {
-    return (
-      <section className="wm-sec" id={sec.id}>
-        <div className="wm-sec-split">
-          <div>
-            <h2>{sec.title}</h2>
-            <Rich text={sec.body} className="wm-sec-body" />
-          </div>
+function FindsSplit({
+  finds,
+  how,
+  s,
+}: {
+  finds: PageSection;
+  how: PageSection;
+  s: UiStrings;
+}): ReactNode {
+  return (
+    <section className="wm-sec" aria-labelledby={`sec-${finds.id}`}>
+      <div className="wm-sec-split wm-split-73">
+        <div>
+          <h2 id={`sec-${finds.id}`}>{finds.title}</h2>
+          <Rich text={finds.body} className="wm-sec-body" />
           <ul className="wm-aside-list">
-            {(sec.items ?? []).map((it) => (
+            {(finds.items ?? []).map((it) => (
               <li key={it.title}>
                 <h3>{it.title}</h3>
                 <Rich text={it.body} />
               </li>
             ))}
           </ul>
+          {finds.table ? <DataTable table={finds.table} s={s} /> : null}
         </div>
-      </section>
-    );
-  }
-  if (sec.id === "limitations") {
-    return (
-      <section className="wm-sec" id={sec.id}>
-        <h2>{sec.title}</h2>
-        <Rich text={sec.body} className="wm-sec-body" />
-        <ul className="wm-aside-list">
-          {(sec.items ?? []).map((it) => (
-            <li key={it.title}>
-              <h3>{it.title}</h3>
-              <Rich text={it.body} />
+        <div>
+          <h2 id={`sec-${how.id}`}>{how.title}</h2>
+          {how.body ? <Rich text={how.body} className="wm-sec-body" /> : null}
+          <ol className="wm-steps">
+            {(how.steps ?? []).map((st) => (
+              <li key={st.title}>
+                <h3>{st.title}</h3>
+                <Rich text={st.body} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DetectorSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode {
+  return (
+    <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+      <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
+      <Rich text={sec.body} className="wm-sec-body" />
+      {sec.table ? <DataTable table={sec.table} s={s} /> : null}
+      {(sec.steps ?? []).length > 0 ? (
+        <ol className="wm-steps">
+          {(sec.steps ?? []).map((st) => (
+            <li key={st.title}>
+              <h3>{st.title}</h3>
+              <Rich text={st.body} />
             </li>
           ))}
-        </ul>
-      </section>
-    );
-  }
-  if (sec.id === "start") {
-    return (
-      <section className="wm-sec" id={sec.id}>
-        <div className="wm-closing">
-          <h2>{sec.title}</h2>
-          <Rich text={sec.body} className="wm-sec-body" />
-          <ul className="wm-aside-list">
-            {(sec.items ?? []).map((it) => (
-              <li key={it.title}>
-                <h3>{it.title}</h3>
-                <Rich text={it.body} />
-              </li>
-            ))}
-          </ul>
-          <div className="wm-closing-actions">
-            <a className="wm-btn wm-primary" href="#tool">{s.toolOnThisPage}</a>
-          </div>
+        </ol>
+      ) : null}
+      {(sec.items ?? []).length > 0 ? (
+        <div className="wm-item-grid">
+          {(sec.items ?? []).map((it) => (
+            <div key={it.title} className="wm-item">
+              <h3>{it.title}</h3>
+              <Rich text={it.body} />
+            </div>
+          ))}
         </div>
-      </section>
-    );
-  }
-  return (
-    <section className="wm-sec" id={sec.id}>
-      <h2>{sec.title}</h2>
-      <Rich text={sec.body} className="wm-sec-body" />
+      ) : null}
     </section>
+  );
+}
+
+function DataTable({ table, s }: { table: PageTable; s: UiStrings }): ReactNode {
+  return (
+    <>
+      <div className="wm-table-wrap ss-scroll">
+        <table className="wm-table">
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {table.columns.map((col) => (
+                <th key={col} scope="col">{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, index) => (
+              <tr key={index}>
+                {row.cells.map((cell, i) => (
+                  <td key={i}>
+                    {i === 0 && row.sourceUrl ? (
+                      <a href={row.sourceUrl} rel="noopener noreferrer">{cell}</a>
+                    ) : (
+                      cell
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <p className="wm-table-note">
+          {s.recordChecked} <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
+        </p>
+      ) : null}
+    </>
   );
 }

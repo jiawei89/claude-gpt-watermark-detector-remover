@@ -2,6 +2,7 @@
   "title": "Claude / GPT Watermark Detector & Remover – Free & Online",
   "description": "Detect and remove ChatGPT & Claude watermark traces in your browser, free. Invisible characters, leftover markup and style flags, plus a verified-clean recheck.",
   "brandName": "Claude GPT Watermark Detector Remover",
+  "brandShort": "GPT Watermark Remover",
   "domain": "gptwatermarkremover.site",
   "language": "en",
   "locales": [],
@@ -327,6 +328,18 @@
   }
 ],
   "nav": [
+  {
+    "label": "Detector",
+    "href": "/detector/"
+  },
+  {
+    "label": "Remover",
+    "href": "/remover/"
+  },
+  {
+    "label": "Updates",
+    "href": "/watermark-algorithm-updates/"
+  },
   {
     "label": "Pricing",
     "href": "/pricing/"

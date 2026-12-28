@@ -1,17 +1,23 @@
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site-config";
-import { Rich } from "./richtext";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { Rich, Inline } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { fmt } from "@/lib/fmt";
 import type { NativeRouteProps } from "./registry";
-import type { PageSection, PageTable } from "@/lib/content";
+import type { Route, PageSection, PageTable } from "@/lib/content";
+import PricingLadder from "./PricingLadder";
 
-// Pricing: tiers side by side, one comparison table, billing questions at
-// the end. This launch sells nothing — no plan carries a buy control; the
-// paid plans keep the magenta evidence bar as their mark and the page's
-// only actions are the approved links into the free tool.
+// Pricing: the credit ladder, one comparison table, billing questions at the
+// end. This launch sells nothing — no plan carries a buy control, and the
+// checkout CTAs in the content stay unrendered while public sales are
+// paused; the paid plans keep the magenta evidence bar as their mark.
+
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
+  const freeCtas = content.ctas.filter(
+    (c) => (c as { action?: string }).action !== "checkout",
+  );
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -23,11 +29,15 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         {content.sections.map((sec) => (
           <PricingSection key={sec.id} sec={sec} s={s} faq={content.faq ?? []} />
         ))}
-        {content.ctas.length > 0 ? (
+        {freeCtas.length > 0 ? (
           <section className="wm-sec">
-            <div className="wm-closing-actions">
-              {content.ctas.map((c) => (
-                <a key={c.href} className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"} href={c.href}>
+            <div className="wm-closing-actions wm-end-actions">
+              {freeCtas.map((c) => (
+                <a
+                  key={`${c.label}-${c.href}`}
+                  className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+                  href={c.href === (route as unknown as string) ? "#main" : c.href}
+                >
                   {c.label}
                 </a>
               ))}
@@ -48,19 +58,13 @@ function PricingSection({
   sec: PageSection;
   s: UiStrings;
   faq: { question: string; answer: string }[];
-}) {
+}): ReactNode {
   if (sec.id === "plans") {
     return (
       <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
-        <div className="wm-plan-grid">
-          {(sec.items ?? []).map((item) => (
-            <article key={item.title} className={/free/i.test(item.title) ? "wm-plan-card" : "wm-plan-card paid"}>
-              <h3>{item.title}</h3>
-              <Rich text={item.body} className="wm-plan-body" />
-            </article>
-          ))}
-        </div>
+        <Rich text={sec.body} className="wm-sec-body" />
+        <PricingLadder items={sec.items ?? []} strings={s} />
         <p className="wm-fineprint">{s.pricingBuyNote}</p>
       </section>
     );
@@ -70,7 +74,7 @@ function PricingSection({
       <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
-        {sec.table ? <DataTable table={sec.table} /> : null}
+        {sec.table ? <DataTable table={sec.table} s={s} /> : null}
       </section>
     );
   }
@@ -83,7 +87,9 @@ function PricingSection({
           {faq.map((f) => (
             <details key={f.question} className="wm-faq-item">
               <summary>{f.question}</summary>
-              <p className="wm-faq-a">{f.answer}</p>
+              <p className="wm-faq-a">
+                <Inline text={f.answer} />
+              </p>
             </details>
           ))}
         </div>
@@ -94,10 +100,10 @@ function PricingSection({
     <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
       <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
       <Rich text={sec.body} className="wm-sec-body" />
-      {sec.table ? <DataTable table={sec.table} /> : null}
-      {sec.items && sec.items.length > 0 ? (
+      {sec.table ? <DataTable table={sec.table} s={s} /> : null}
+      {(sec.items ?? []).length > 0 ? (
         <ul className="wm-aside-list">
-          {sec.items.map((it) => (
+          {(sec.items ?? []).map((it) => (
             <li key={it.title}>
               <h3>{it.title}</h3>
               <Rich text={it.body} />
@@ -109,7 +115,7 @@ function PricingSection({
   );
 }
 
-function DataTable({ table }: { table: PageTable }) {
+function DataTable({ table, s }: { table: PageTable; s: UiStrings }): ReactNode {
   return (
     <>
       <div className="ss-scroll">
@@ -135,14 +141,11 @@ function DataTable({ table }: { table: PageTable }) {
       </div>
       {table.lastCheckedAt ? (
         <p className="wm-table-date">
-          <time dateTime={table.lastCheckedAt}>{fmt(uiStringsForEn().tableCheckedDate, { date: table.lastCheckedAt })}</time>
+          <time dateTime={table.lastCheckedAt}>
+            {fmt(s.tableCheckedDate, { date: table.lastCheckedAt })}
+          </time>
         </p>
       ) : null}
     </>
   );
-}
-
-function uiStringsForEn() {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  return uiStringsFor("en");
 }

@@ -509,7 +509,8 @@ export default function Workbench({
           <div className="wm-actions">
             <button
               type="button"
-              className="wm-btn wm-primary"
+              className={`wm-btn wm-primary${sourceReady ? "" : " wm-notready"}`}
+              aria-disabled={!sourceReady}
               data-jtbd-action="remove"
               onClick={() => runClean(true)}
             >
@@ -553,7 +554,8 @@ export default function Workbench({
           <div className="wm-actions">
             <button
               type="button"
-              className="wm-btn wm-primary"
+              className={`wm-btn wm-primary${sourceReady ? "" : " wm-notready"}`}
+              aria-disabled={!sourceReady}
               data-jtbd-action="detect"
               onClick={runDetect}
             >
@@ -590,7 +592,8 @@ export default function Workbench({
             <div className="wm-actions">
               <button
                 type="button"
-                className="wm-btn wm-primary"
+                className={`wm-btn wm-primary${sourceReady ? "" : " wm-notready"}`}
+                aria-disabled={!sourceReady}
                 data-jtbd-action="detect"
                 onClick={runDetect}
               >
@@ -612,7 +615,8 @@ export default function Workbench({
               <div className="wm-actions">
                 <button
                   type="button"
-                  className="wm-btn wm-secondary"
+                  className={`wm-btn wm-secondary${sourceReady ? "" : " wm-notready"}`}
+                  aria-disabled={!sourceReady}
                   data-jtbd-action="clean"
                   onClick={() => runClean(false)}
                 >

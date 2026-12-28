@@ -237,5 +237,27 @@
         ]
       }
     ]
-  }
+  },
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "Subscriptions bill at checkout and on each renewal date after that; yearly plans bill once a year; one-off packs are a single payment. The $3 first month applies only to a new customer's first Pro subscription."
+    },
+    {
+      "question": "What happens if I cancel?",
+      "answer": "Cancel anytime. Your plan and its rewrite allowance stay active to the end of the period you already paid for; unused subscription rewrites do not carry over into the next cycle."
+    },
+    {
+      "question": "Do rewrite credits in a pack expire?",
+      "answer": "No. Pack credits never expire and are used one per rewrite. Subscription rewrites reset at the start of each billing cycle instead."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Refunds follow the policy on our [refund page](/refund/). If a charge looks wrong, write through the [contact page](/contact/) and describe the plan and the date."
+    },
+    {
+      "question": "Do I need an account for the free tool?",
+      "answer": "No. Detection, cleanup and file cleaning run without sign-in on your own device. Checkout is the only step that creates an account."
+    }
+  ]
 }
