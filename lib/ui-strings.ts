@@ -228,7 +228,7 @@ const en: UiStrings = {
   stylisticWord: "stylistic",
   removeCta: "Remove artifacts now",
   progressLabel: "Checking progress",
-  paidLine: "Detection and cleanup run entirely on your device. Deep rewrite runs in the cloud and is part of the paid plans.",
+  paidLine: "Deep rewrite runs in the cloud and is part of the paid plans.",
   headerCta: "Clean your text",
   footerTag: "Find the invisible marks AI text carries. Clean them. Prove it.",
   removeNotReady: "Paste text to remove",

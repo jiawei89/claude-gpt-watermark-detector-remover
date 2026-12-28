@@ -74,7 +74,7 @@ function HomeSection({
 }): ReactNode {
   if (sec.id === "tool") {
     return (
-      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+      <section id="tool-guide" className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <div className="wm-sec-split">
           <div>
             <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
@@ -134,15 +134,16 @@ function HomeSection({
           <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
           <Rich text={sec.body} className="wm-sec-body" />
           <div className="wm-closing-actions">
-            {ctas.map((c) => (
-              <a
-                key={`${c.label}-${c.href}`}
-                className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
-                href={ctaTarget(c.href, route as unknown as string)}
-              >
-                {c.label}
-              </a>
-            ))}
+            {/* The closing carries one action, back into this page's tool, so a
+                visitor convinced by the page starts from where they are. */}
+            {(() => {
+              const closingCta = ctas.find((c) => c.primary) ?? ctas[0];
+              return closingCta ? (
+                <a className="wm-btn wm-primary" href="#tool">
+                  {closingCta.label}
+                </a>
+              ) : null;
+            })()}
           </div>
         </div>
       </section>
