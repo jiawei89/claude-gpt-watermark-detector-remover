@@ -55,6 +55,7 @@ const INVISIBLE_CHARS: Record<string, InvisibleDef> = {
   "\uFEFF": { name: "Zero-width no-break space (BOM)", codePoint: "U+FEFF", detail: "Byte-order mark smuggled into the middle of text; invisible and misplaced here.", confidence: "high" },
   "\u180E": { name: "Mongolian vowel separator", codePoint: "U+180E", detail: "Reclassified as invisible in Unicode 6.3; a known watermark carrier.", confidence: "high" },
   "\u00AD": { name: "Soft hyphen", codePoint: "U+00AD", detail: "Invisible hyphenation hint that only shows at a line break; often machine-inserted.", confidence: "medium" },
+  "\u202F": { name: "Narrow no-break space", codePoint: "U+202F", detail: "Tight space some models insert around punctuation; a spacing signal rather than ordinary prose spacing.", confidence: "medium" },
   "\u200E": { name: "Left-to-right mark", codePoint: "U+200E", detail: "Direction mark with no width; can encode hidden bit patterns.", confidence: "high" },
   "\u200F": { name: "Right-to-left mark", codePoint: "U+200F", detail: "Direction mark with no width; can encode hidden bit patterns.", confidence: "high" },
   "\u202A": { name: "Left-to-right embedding", codePoint: "U+202A", detail: "Bidirectional formatting mark; changes text direction invisibly.", confidence: "high" },

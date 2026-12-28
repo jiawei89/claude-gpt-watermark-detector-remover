@@ -402,7 +402,7 @@ export default function Workbench({
         id={fileId}
         type="file"
         className="wm-file-input"
-        data-tool-input="file"
+        data-tool-input="source-file"
         accept={plain ? ".txt,.md,.markdown,text/plain,text/markdown" : ".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf"}
         onChange={onFilePicked}
       />
@@ -498,7 +498,7 @@ export default function Workbench({
             id={textId}
             ref={sourceRef}
             className="wm-source"
-            data-tool-input="source"
+            data-tool-input="source-text"
             value={text}
             onChange={onChange}
             placeholder={s.sourcePlaceholder}
@@ -543,7 +543,7 @@ export default function Workbench({
             id={textId}
             ref={sourceRef}
             className="wm-source"
-            data-tool-input="source"
+            data-tool-input="source-text"
             value={text}
             onChange={onChange}
             placeholder={s.sourcePlaceholder}
@@ -582,7 +582,7 @@ export default function Workbench({
               id={textId}
               ref={sourceRef}
               className="wm-source"
-              data-tool-input="source"
+              data-tool-input="source-text"
               value={text}
               onChange={onChange}
               placeholder={s.sourcePlaceholder}
