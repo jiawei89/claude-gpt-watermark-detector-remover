@@ -37,17 +37,21 @@ export default function WatermarkUpdatesPage({ content, config }: NativeRoutePro
             ))}
           </div>
         </section>
-        <div className="wm-closing-actions wm-end-actions">
-          {content.ctas.map((c) => (
-            <a
-              key={`${c.label}-${c.href}`}
-              className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
-              href={c.href}
-            >
-              {c.label}
-            </a>
-          ))}
-        </div>
+        <section className="wm-sec">
+          <div className="wm-closing wm-closing-solo">
+            <div className="wm-closing-actions">
+              {content.ctas.map((c) => (
+                <a
+                  key={`${c.label}-${c.href}`}
+                  className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+                  href={c.href}
+                >
+                  {c.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter config={siteConfig} />
     </>

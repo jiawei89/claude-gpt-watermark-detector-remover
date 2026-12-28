@@ -354,12 +354,9 @@ a:hover { color: var(--accent-ink); }
   color: var(--text-quiet);
 }
 .wm-lane-empty {
-  color: var(--text-quiet);
+  margin: 6px 0;
+  color: var(--text-muted);
   font-size: 0.95rem;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius-control);
-  padding: 14px;
-  background: var(--surface-alt);
 }
 .wm-finding {
   padding: 10px 0;
@@ -712,7 +709,6 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-lane { background: var(--surface-alt); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .wm-lane-head { margin: 0; font-size: 0.95rem; font-weight: 700; }
 .wm-lane-hint { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
-.wm-lane-empty { margin: 6px 0; font-size: 0.95rem; color: var(--text-muted); }
 .wm-quiet-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: auto; }
 .wm-sample-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
 .wm-lane .wm-sample-row { margin-top: auto; }
@@ -788,6 +784,10 @@ a.wm-primary { display: inline-block; text-decoration: none; }
    border = 21px). Only there: a plain section's buttons sit flush on the
    shared content edge, box aligned like every other block. */
 .wm-closing .wm-closing-actions > .wm-btn { margin-left: -21px; }
+/* An end card whose only content is the action row: no heading sits above
+   it, so the row keeps the card's own padding rhythm instead of the 16px
+   margin a heading pair would want. */
+.wm-closing-solo .wm-closing-actions { margin-top: 0; }
 .wm-faq-list { margin: 18px 0 0; display: grid; gap: 10px; max-width: 820px; }
 .wm-faq-item { background: var(--surface); border-radius: 12px; }
 .wm-faq-item summary { cursor: pointer; padding: 15px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
@@ -826,12 +826,13 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-footer-group a { color: var(--text-soft); text-decoration: none; padding: 4px 0; display: inline-block; }
 .wm-footer-group a:hover { color: var(--accent); text-decoration: underline; }
 .wm-footer-note { padding-bottom: 24px; font-size: 0.85rem; color: var(--text-muted); }
-/* The footer's shells sit on the same content line as main's sections: the
+/* The chrome's shells sit on the same content line as main's sections: the
    frame puts main's children inside the fluid gutter (--ss-gutter), the
    chrome shells only carry their own 24px padding — mirror the frame's line
-   here so footer text shares the sections' edge at every width (40px on a
-   phone, not 24px). */
-.wm-footer .wm-shell {
+   here so header-brand and footer text share the sections' edge at every
+   width (40px on a phone, not 24px). */
+.wm-footer .wm-shell,
+.wm-header .wm-shell {
   /* Sit on the same content line as main's sections: pad only, while the
      1200px container still centers itself; the frame's fluid gutter plus pad
      once the frame's content line is narrower than the container (40px on a
@@ -865,12 +866,6 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 @media (max-width: 920px) {
   .wm-split-73, .wm-split-82 { grid-template-columns: minmax(0, 1fr); }
 }
-.wm-end-actions { margin-top: 24px; }
-/* The tool pages' end actions are direct children of main: they sit on the
-   frame's content line with no section padding of their own — add the shared
-   page padding so their buttons share every section's edge (144 desktop,
-   40 phone). */
-main > .wm-closing-actions { padding-inline: var(--pad); }
 
 /* === pricing credit ladder (no buy controls while sales are paused) === */
 [hidden] { display: none !important; }

@@ -37,12 +37,14 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
             </section>
           ) : null}
           {content.ctas.length > 0 ? (
-            <div className="wm-closing-actions">
-              {content.ctas.map((c) => (
-                <a key={c.href} className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"} href={c.href}>
-                  {c.label}
-                </a>
-              ))}
+            <div className="wm-closing wm-closing-solo">
+              <div className="wm-closing-actions">
+                {content.ctas.map((c) => (
+                  <a key={c.href} className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"} href={c.href}>
+                    {c.label}
+                  </a>
+                ))}
+              </div>
             </div>
           ) : null}
         </article>

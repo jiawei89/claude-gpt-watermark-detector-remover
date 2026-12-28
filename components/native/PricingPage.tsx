@@ -31,16 +31,18 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         ))}
         {freeCtas.length > 0 ? (
           <section className="wm-sec">
-            <div className="wm-closing-actions wm-end-actions">
-              {freeCtas.map((c) => (
-                <a
-                  key={`${c.label}-${c.href}`}
-                  className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
-                  href={c.href === (route as unknown as string) ? "#main" : c.href}
-                >
-                  {c.label}
-                </a>
-              ))}
+            <div className="wm-closing wm-closing-solo">
+              <div className="wm-closing-actions">
+                {freeCtas.map((c) => (
+                  <a
+                    key={`${c.label}-${c.href}`}
+                    className={c.primary ? "wm-btn wm-primary" : "wm-cta-plain"}
+                    href={c.href === (route as unknown as string) ? "#main" : c.href}
+                  >
+                    {c.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </section>
         ) : null}
