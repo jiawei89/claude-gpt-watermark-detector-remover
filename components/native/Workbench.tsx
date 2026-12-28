@@ -492,7 +492,7 @@ export default function Workbench({
   if (mode === "remove") {
     return (
       <section id="tool" className="wm-toolcard wm-toolcard-single" aria-label={s.instrumentLabel} data-instrument="watermark-remover">
-        <div data-capability="remove-flagged-artifacts" data-operation="tool-spec" data-state={cState} data-jtbd={s.jtbdRemove}>
+        <div data-capability="wm-remove" data-operation="tool-spec" data-state={cState} data-jtbd={s.jtbdRemove}>
           <label className="wm-field-label" htmlFor={textId}>{s.sourceLabel}</label>
           <textarea
             id={textId}
@@ -510,7 +510,7 @@ export default function Workbench({
             <button
               type="button"
               className={`wm-btn wm-primary${sourceReady ? "" : " wm-notready"}`}
-              aria-disabled={!sourceReady}
+
               data-jtbd-action="remove"
               onClick={() => runClean(true)}
             >
@@ -537,7 +537,7 @@ export default function Workbench({
   if (mode === "detect") {
     return (
       <section id="tool" className="wm-toolcard wm-toolcard-single" aria-label={s.instrumentLabel} data-instrument="watermark-detector">
-        <div data-capability="detect-watermark-artifacts" data-operation="tool-spec" data-state={dState} data-jtbd={s.jtbdDetect}>
+        <div data-capability="wm-detect" data-operation="tool-spec" data-state={dState} data-jtbd={s.jtbdDetect}>
           <label className="wm-field-label" htmlFor={textId}>{s.sourceLabel}</label>
           <textarea
             id={textId}
@@ -555,7 +555,7 @@ export default function Workbench({
             <button
               type="button"
               className={`wm-btn wm-primary${sourceReady ? "" : " wm-notready"}`}
-              aria-disabled={!sourceReady}
+
               data-jtbd-action="detect"
               onClick={runDetect}
             >
@@ -574,7 +574,7 @@ export default function Workbench({
 
   return (
     <section id="tool" className="wm-toolcard" aria-label={s.instrumentLabel} data-instrument="watermark-workbench">
-      <div data-capability="detect-watermark-artifacts" data-operation="tool-spec" data-state={dState} data-jtbd={s.jtbdDetect}>
+      <div data-capability="wm-detect" data-operation="tool-spec" data-state={dState} data-jtbd={s.jtbdDetect}>
         <div className="wm-grid">
           <div className="wm-part">
             <label className="wm-field-label" htmlFor={textId}>{s.sourceLabel}</label>
@@ -593,7 +593,7 @@ export default function Workbench({
               <button
                 type="button"
                 className={`wm-btn wm-primary${sourceReady ? "" : " wm-notready"}`}
-                aria-disabled={!sourceReady}
+
                 data-jtbd-action="detect"
                 onClick={runDetect}
               >
@@ -611,12 +611,12 @@ export default function Workbench({
             <p className="wm-lane-head">{s.findingsTitle}</p>
             <p className="wm-lane-hint">{s.findingsHint}</p>
             {laneBody}
-            <div data-capability="clean-uploaded-file" data-operation="tool-spec" data-state={cState} data-jtbd={s.jtbdClean}>
+            <div data-capability="wm-file-clean" data-operation="tool-spec" data-state={cState} data-jtbd={s.jtbdClean}>
               <div className="wm-actions">
                 <button
                   type="button"
                   className={`wm-btn wm-secondary${sourceReady ? "" : " wm-notready"}`}
-                  aria-disabled={!sourceReady}
+
                   data-jtbd-action="clean"
                   onClick={() => runClean(false)}
                 >

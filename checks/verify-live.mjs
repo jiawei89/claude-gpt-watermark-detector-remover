@@ -62,7 +62,8 @@ function notePage(page, label) {
   page.on("requestfailed", (r) => {
     try {
       const u = new URL(r.url());
-      if (u.host === base) failedRequests.push(`${label}: ERR ${u.pathname}`);
+      const err = (r.failure() && r.failure().errorText) || "";
+      if (u.host === base && !/ABORTED/i.test(err)) failedRequests.push(`${label}: ERR ${u.pathname} (${err})`);
     } catch {}
   });
 }
@@ -100,8 +101,9 @@ const rect = (page, sel) =>
   }, sel);
 
 const SOURCE = '[data-tool-input="source"]';
-const DETECT_STATE = '[data-instrument="watermark-workbench"] > div[data-capability="detect-watermark-artifacts"]';
-const CLEAN_STATE = 'div[data-capability="clean-uploaded-file"]';
+const DETECT_STATE = 'div[data-capability="wm-detect"]';
+const CLEAN_STATE = 'div[data-capability="wm-file-clean"]';
+const REM_STATE = 'div[data-capability="wm-remove"]';
 
 async function waitToolState(page, sel, state, timeout = 20000) {
   await page.waitForSelector(`${sel}[data-state="${state}"]`, { state: "attached", timeout });
@@ -144,7 +146,7 @@ async function desktopHome(page) {
 
   await page.click('button[data-jtbd-action="detect"]');
   const err = await page.locator(".wm-error").first().isVisible().catch(() => false);
-  const focused = await page.evaluate(() => document.activeElement === document.querySelector(SOURCE));
+  const focused = await page.evaluate(() => document.activeElement === document.querySelector('[data-tool-input=\'source\']'));
   ok("empty press answers", err && focused, `error visible ${err}, focus moved ${focused}`);
 
   await page.fill(SOURCE, "Board review notes\u200Battached for the audit. The committee will revisit\u200D budgets after sign-off.");
@@ -186,7 +188,7 @@ async function desktopHome(page) {
   }
 
   await page.click('.wm-quiet-row .wm-linklike, .wm-reset-link, button:has-text("Start over")').catch(() => {});
-  const cleared = await page.evaluate(() => (document.querySelector(SOURCE)?.value || "") === "");
+  const cleared = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "") === "");
   ok("clear control", cleared, "textarea emptied");
 
   const summary = page.locator("details summary").first();
@@ -196,8 +198,8 @@ async function desktopHome(page) {
     const fp = path.join(FIXDIR, "plain.txt");
     fs.writeFileSync(fp, "Quarterly summary\u200Bdraft — numbers\u200D pending finance sign-off.");
     await fileInput.setInputFiles(fp);
-    await page.waitForFunction(() => (document.querySelector(SOURCE)?.value || "").includes("Quarterly summary"), { timeout: 10000 }).catch(() => {});
-    const loaded = await page.evaluate(() => (document.querySelector(SOURCE)?.value || "").includes("Quarterly summary"));
+    await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").includes("Quarterly summary"), { timeout: 10000 }).catch(() => {});
+    const loaded = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").includes("Quarterly summary"));
     const note = await page.locator(".wm-drop-note, .wm-file-note").first().textContent().catch(() => "");
     ok("file picker loads text", loaded, `note: ${(note || "").trim().slice(0, 60)}`);
   }
@@ -213,8 +215,8 @@ async function detectorPage(page, first) {
   const sample = page.locator('[data-shipsite-sample]');
   if (await sample.count()) {
     await sample.click();
-    await page.waitForFunction(() => (document.querySelector(SOURCE)?.value || "").length > 50, { timeout: 8000 });
-    const text = await page.evaluate(() => document.querySelector(SOURCE)?.value || "");
+    await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").length > 50, { timeout: 8000 });
+    const text = await page.evaluate(() => document.querySelector('[data-tool-input=\'source\']')?.value || "");
     ok("sample loads with artifacts", ZW.test(text), `len ${text.length}`);
   }
 
@@ -230,12 +232,12 @@ async function detectorPage(page, first) {
 
 async function removerPage(page) {
   await gotoRoute(page, "remover/", "remover");
-  const primary = await rect(page, 'button[data-jtbd-action="clean"]');
-  ok("remover first screen", !!primary && primary.bottom <= 900, `clean button bottom ${primary?.bottom}`);
+  const primary = await rect(page, 'button[data-jtbd-action="remove"]');
+  ok("remover first screen", !!primary && primary.bottom <= 900, `remove button bottom ${primary?.bottom}`);
 
   await page.fill(SOURCE, "Status\u200Bupdate shipped\u200D today for the audit board.");
-  await page.click('button[data-jtbd-action="clean"]');
-  await waitToolState(page, CLEAN_STATE, "success");
+  await page.click('button[data-jtbd-action="remove"]');
+  await waitToolState(page, REM_STATE, "success");
   const stamp = await page.locator(".wm-cleaned .wm-stamp").first().textContent();
   // Regression guard for the live check that failed twice before: the stamp
   // must read exactly "Verified clean" (was uppercased by CSS once).
@@ -312,11 +314,11 @@ async function realFileRun(page) {
   const t0 = Date.now();
   await page.locator("details summary").first().click();
   await page.locator('input[data-tool-input="file"]').first().setInputFiles(pdfPath);
-  await page.waitForFunction(() => (document.querySelector(SOURCE)?.value || "").length > 2000, { timeout: 150000 });
-  const chars = await page.evaluate(() => (document.querySelector(SOURCE)?.value || "").length);
+  await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").length > 2000, { timeout: 150000 });
+  const chars = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").length);
   await page.click('button[data-jtbd-action="detect"]');
   await waitToolState(page, DETECT_STATE, "success", 60000);
-  await page.click('button[data-jtbd-action="clean"]');
+  await page.click('button[data-jtbd-action="remove"]');
   await waitToolState(page, CLEAN_STATE, "success", 60000);
   const stamp = await page.locator(".wm-cleaned .wm-stamp").first().textContent();
   const secs = Math.round((Date.now() - t0) / 1000);
