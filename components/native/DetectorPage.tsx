@@ -93,7 +93,7 @@ function FindsSplit({
   return (
     <section className="wm-sec" aria-labelledby={`sec-${finds.id}`}>
       <div className="wm-sec-split wm-split-73">
-        <div>
+        <div id={finds.id}>
           <h2 id={`sec-${finds.id}`}>{finds.title}</h2>
           <Rich text={finds.body} className="wm-sec-body" />
           <ul className="wm-aside-list">
@@ -106,7 +106,7 @@ function FindsSplit({
           </ul>
           {finds.table ? <DataTable table={finds.table} s={s} /> : null}
         </div>
-        <div>
+        <div id={how.id}>
           <h2 id={`sec-${how.id}`}>{how.title}</h2>
           {how.body ? <Rich text={how.body} className="wm-sec-body" /> : null}
           <ol className="wm-steps">

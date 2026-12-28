@@ -91,7 +91,7 @@ function WorksSplit({
   return (
     <section className="wm-sec" aria-labelledby={`sec-${works.id}`}>
       <div className="wm-sec-split wm-split-73">
-        <div>
+        <div id={works.id}>
           <h2 id={`sec-${works.id}`}>{works.title}</h2>
           <Rich text={works.body} className="wm-sec-body" />
           <ol className="wm-steps">
@@ -103,7 +103,7 @@ function WorksSplit({
             ))}
           </ol>
         </div>
-        <div>
+        <div id={exp.id}>
           <h2 id={`sec-${exp.id}`}>{exp.title}</h2>
           <Rich text={exp.body} className="wm-sec-body" />
         </div>
