@@ -197,7 +197,7 @@
     {
       "id": "closing",
       "title": "Start with a clean copy",
-      "body": "The remover above is set up for exactly this job: paste, clean, check the label. Clean your text now. After a model update, re-verify your cleaned text the same way: the [watermark algorithm updates guide](/watermark-algorithm-updates/) walks through what changes and how to re-check, step by step."
+      "body": "The remover above is set up for exactly this job: paste, clean, check the label. Clean your text now. After a model update, re-verify your cleaned text the same way: the [watermark algorithm updates guide](/watermark-algorithm-updates/) walks through what changes and how to re-check, step by step. Curious who built it and why every pass ends in a re-check? [About the site](/about/) says who we are."
     }
   ],
   "faq": [

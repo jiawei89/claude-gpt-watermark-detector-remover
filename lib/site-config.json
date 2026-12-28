@@ -277,6 +277,17 @@
       "navLabel": "Watermark updates",
       "lastModified": "2026-12-26",
       "canonical": "/watermark-algorithm-updates/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About – Claude GPT Watermark Detector & Remover",
+      "description": "Who we are and why we built the free watermark detector and cleaner: verifiable findings, honest re-checks, and an optional paid rewrite lane. No AI affiliation.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-28",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -299,6 +310,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     },
     {
       "label": "Contact",
@@ -1567,6 +1582,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         },
         {
           "label": "Refund Policy",

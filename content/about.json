@@ -1,0 +1,68 @@
+{
+  "title": "About – Claude GPT Watermark Detector & Remover",
+  "description": "Who we are and why we built the free watermark detector and cleaner: verifiable findings, honest re-checks, and an optional paid rewrite lane. No AI affiliation.",
+  "h1": "About Claude GPT Watermark Detector & Remover",
+  "heroText": "Short answer: we are an independent, browser-based text tool for writers delivering Claude or ChatGPT-assisted work. You paste your text, the scan runs on your own device, every finding is verifiable down to its Unicode code point, and an optional paid rewrite lane cleans what a character strip cannot — with an automatic re-check that reports failure as plainly as success. We are not affiliated with, endorsed by, or an official tool of Anthropic or OpenAI.",
+  "ctas": [
+    {
+      "label": "Run a free scan",
+      "href": "/detector/",
+      "primary": true
+    },
+    {
+      "label": "See plans and pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-we-are",
+      "title": "Who we are",
+      "body": "Claude GPT Watermark Detector & Remover is an independent, browser-based text tool built for writers who deliver Claude- or ChatGPT-assisted text — students, content marketers, and anyone else handing in work that started in an AI chat window. One thing to state plainly, because the name invites the question: this site is not affiliated with, endorsed by, or an official tool of Anthropic or OpenAI. We have no partnership with either company and no access to their internal watermarking systems. What we have is our own detection method, described openly so you can judge it yourself."
+    },
+    {
+      "id": "why-we-built-it",
+      "title": "Why we built it",
+      "body": "Writers under submission or publish pressure had almost nowhere to turn. The options were scattered community scripts of unknown quality and web tools that asked you to upload your text and trust an unexplained score in return. Nobody could answer the one question that mattered the night before a deadline: does my text carry hidden watermark traces or not? We built this site to close that gap — to let a writer see the exact characters and signals a watermark leaves, verify each finding personally, and hand in work with a report instead of a hope."
+    },
+    {
+      "id": "how-the-detector-works",
+      "title": "How the free detector and invisible-character cleaner works",
+      "body": "You paste your text into the detector or drop a .txt or .md file, and the scan runs entirely in your browser — no sign-up, no upload, nothing leaves your device. The report does not hand you a single opaque score. Every finding names its exact Unicode code point, its count, its position in the text, and a confidence verdict, so you can open your own document and check each one character by character. When a finding is an invisible character you want gone, [the remover on /remover/](/remover/) strips it and re-runs this same detector on the output, so the loop closes on a fresh report rather than a claim."
+    },
+    {
+      "id": "rewrite-lane",
+      "title": "How the paid rewrite lane works",
+      "body": "Some findings cannot be fixed by deleting characters — stylistic signals like uniform sentence rhythm or AI-flavored word habits need the wording itself to change. That is what the rewrite lane is for: signature-targeted text rewriting that rephrases the specific findings a strip cannot touch. The rewriting runs on the site's own API key, so there is nothing for you to configure, and afterward the same detector automatically re-checks the rewritten text and reports what — if anything — it still finds. The details and tiers are on [the pricing page](/pricing/)."
+    },
+    {
+      "id": "honesty-rule",
+      "title": "The honesty rule that governs everything",
+      "body": "If a re-check still finds anything after a rewrite, the report says so plainly — it names what remains and never dresses a failure up as success. And the harder rule behind that one: this tool never promises 100% bypass of every detector. No honest tool can, because detection methods change and texts differ. What we promise instead is that what you read in a report is exactly what the scan found, every time."
+    },
+    {
+      "id": "scope-and-limits",
+      "title": "Scope and limits, stated openly",
+      "body": "This is a text-watermark tool, nothing more. It does not handle image watermarks, and it is not a service for submitting work you did not write — it exists to help writers verify and clean their own AI-assisted text. Detection covers what is scannable in the characters: hidden marks, leftover markup, and stylistic signals such as rhythm and word choice. It does not perform deeper statistical analysis, so a clean report means your text carries none of the features we scan for — it is not a certificate that no detector anywhere will flag it."
+    },
+    {
+      "id": "where-to-go-next",
+      "title": "Where to go next",
+      "body": "If you have text waiting, [the free detector](/detector/) takes seconds to try. If a finding needs more than a character strip, the remover and the paid rewrite lane handle it — see plans and pricing for the tiers. And if you want to ask us something directly, reach us via [the contact page](/contact/); messages there reach actual people."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the site store or upload the text I scan?",
+      "answer": "No. The free scan and cleaning run entirely in your browser, so your text never leaves your device. Only the paid rewrite lane sends text to a server, because that step needs a language model to rephrase it."
+    },
+    {
+      "question": "Are you built by Anthropic or OpenAI?",
+      "answer": "No. The site is independent and not affiliated with, endorsed by, or an official tool of either company. The name describes the text it is built for, not its maker."
+    },
+    {
+      "question": "Can you guarantee my text passes every AI detector?",
+      "answer": "No, and any tool that promises that is telling you something untrue. What we guarantee is the opposite and more useful: the report tells you exactly what our scan finds, including when a rewrite did not fully clear a finding."
+    }
+  ]
+}

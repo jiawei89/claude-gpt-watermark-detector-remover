@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import DetectorPage from "./DetectorPage";
 import PricingPage from "./PricingPage";
+import AboutPage from "./AboutPage";
 import WatermarkUpdatesPage from "./WatermarkUpdatesPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/remover/": RemoverPage,
   "/terms/": TermsPage,
+  "/about/": AboutPage,
   "/watermark-algorithm-updates/": WatermarkUpdatesPage,
 };
 
