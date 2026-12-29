@@ -6,7 +6,7 @@
   "heroJump": "Jump straight to the [watermark detector](/detector/) or the [watermark remover](/remover/).",
   "ctas": [
     {
-      "label": "Remove watermarks now",
+      "label": "Paste your text to clean it",
       "href": "/",
       "primary": true
     },
