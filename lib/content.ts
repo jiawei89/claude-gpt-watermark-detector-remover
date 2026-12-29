@@ -71,6 +71,8 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  /** Optional short line rendered under the hero actions (in-content links). */
+  heroJump?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
@@ -177,6 +179,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
+    heroJump: page.heroJump ? sanitizeProse(page.heroJump) : page.heroJump,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",

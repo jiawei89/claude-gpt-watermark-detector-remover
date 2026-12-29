@@ -41,6 +41,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </a>
               ))}
             </div>
+            {content.heroJump ? <p><Inline text={content.heroJump} /></p> : null}
           </div>
         </div>
         {content.sections.map((sec) => (

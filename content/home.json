@@ -3,6 +3,7 @@
   "description": "Detect and remove ChatGPT & Claude watermark traces free, in your browser. Invisible characters, leftover markup and style signals are found, cleaned and re-checked.",
   "h1": "Claude / GPT Watermark Detector & Remover",
   "heroText": "Paste a draft and this free tool scores it on your own device: invisible characters, leftover assistant markup and stylistic signals, each reported with its code point, count, position and a confidence verdict. Clean it, see the before and after side by side, and re-check until the result reads verified-clean. Detection and cleanup never leave your browser — and every trace this GPT watermark pass finds is yours to fix. For the full findings view, open the [detector page](/detector/).",
+  "heroJump": "Jump straight to the [watermark detector](/detector/) or the [watermark remover](/remover/).",
   "ctas": [
     {
       "label": "Remove watermarks now",
@@ -42,7 +43,7 @@
     {
       "id": "how-it-works",
       "title": "How text watermark detection and cleanup work",
-      "body": "The whole base job runs in your browser, in four steps.",
+      "body": "The whole base job runs in your browser, in four steps. Even a plain line like the sample's \u201Cour team published the quarterly report\u201D can carry hidden traces, and recent [watermark algorithm updates](/watermark-algorithm-updates/) change what the detector looks for.",
       "steps": [
         {
           "title": "Paste or open a file",
@@ -54,7 +55,7 @@
         },
         {
           "title": "Clean, compare and re-check",
-          "body": "Cleanup strips the invisible characters and stray markup, then targeted rewording handles the statistical traces. A side by side diff shows exactly what changed, the same detector re-runs on the cleaned text, and the result gets its verified-clean or not yet clean label."
+          "body": "Cleanup strips the invisible characters and stray markup, then targeted rewording handles the statistical traces. A side by side diff shows exactly what changed, the same detector re-runs on the cleaned text, and the result gets its verified-clean or not yet clean label. The standalone [watermark remover](/remover/) runs this same cleanup on its own page."
         },
         {
           "title": "Export when it is clean",
