@@ -2,7 +2,7 @@
   "title": "Watermark Algorithm Updates – Claude Watermark Checker Status",
   "description": "What is actually known about Claude and GPT watermark artifacts and checker tools: what has been released, what has not, and how this site detects artifacts anyway.",
   "h1": "Watermark Algorithm Updates",
-  "heroText": "This page tracks the facts about AI text watermarks: which checker tools actually exist, which artifact families are known, and how Claude GPT Watermark Detector Remover detects artifacts without an official checker. Updated as the status changes.",
+  "heroText": "Short answer first: no official Claude watermark checker is public. The status table on this page holds the sourced facts, and the tool below runs the same check on your own device — paste text and it scans invisible characters and leftover markup, with findings for each.",
   "ctas": [
     {
       "label": "Scan my text now",
@@ -17,9 +17,87 @@
   ],
   "sections": [
     {
+      "id": "checker-questions",
+      "title": "Questions about checker status",
+      "body": "The four answers below cover what a status table cannot: what a scan can settle on its own, where these facts come from, and what changes first. Each one stands alone, and the answer to the biggest question is kept in one place further down the page.",
+      "items": [
+        {
+          "title": "Why does this page exist before any checker has shipped?",
+          "body": "Because “no official tool yet” is itself a fact, and it changes. Every row in the status table carries the date it was last checked and, where one exists, a public source, so you can see how old each claim is. When an official checker or artifact format is published, this page is where the change lands first, and the detector and remover follow if their logic needs to."
+        },
+        {
+          "title": "Who can actually open a Claude watermark checker today?",
+          "body": "Nobody outside the teams building one, as far as public reporting goes. People asking on r/claude were told the checker has not been released, and no vendor has published a format to check against. The row stays marked **unconfirmed** rather than guessed, because a guessed status is worse than an honest gap."
+        },
+        {
+          "title": "What can a scan settle without the official format?",
+          "body": "Whether the artifacts themselves are present. Invisible Unicode characters have fixed code points, so they are counted and located exactly. Leftover markup is ordinary text in your paste, so it is found exactly too. Stylistic signals — phrasing and rhythm — are reported with low confidence, because they are patterns, not proof."
+        },
+        {
+          "title": "What can no tool honestly promise today?",
+          "body": "Matching a finding to an official Claude or GPT watermark format. No such format has been published for either, so a definitive “this text is watermarked by Anthropic” verdict claims more than the evidence supports. This site reports artifacts and confidence levels, and leaves the brand-specific claim out."
+        }
+      ]
+    },
+    {
+      "id": "scan-anatomy",
+      "title": "Role tags and markup: why a local scan finds them exactly",
+      "body": "Role tags and markup attributes are what people mean when they say a chat session “leaks its scaffolding”. A line such as `<div class=\"footer-note\">` survives a copy and paste because it is ordinary text, not a hidden channel — so a scan over the paste finds the tag pair and the class attribute at their exact character positions. Invisible characters work the same way: U+200B (zero-width space) and U+200D (zero-width joiner) have fixed code points, so counting them is arithmetic, not guesswork. Both findings come back with high confidence and a deterministic fix.\n\nHere is the worked example, from input to checked output. Load the sample under the tool — the same paragraph this page describes — and run a scan. The input carries three invisible characters, one footer line wrapped in a div, and AI-flavored phrasing. The scan returns a score of 86 out of 100: 6 mechanical hits and 5 stylistic signals, verdict **Watermark signals found**. The table maps each piece of the input to the finding the scan reports.",
+      "table": {
+        "caption": "Worked example: the site's sample, from input to checked output",
+        "columns": [
+          "In the sample you paste",
+          "What the scan reports"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A zero-width space (U+200B) inside “report and”, and a second one inside “clean every”",
+              "Zero-width space — 2 hits, character positions given, fix: strip"
+            ]
+          },
+          {
+            "cells": [
+              "A zero-width joiner (U+200D) just before a comma in “budgets,”",
+              "Zero-width joiner — 1 hit, fix: strip"
+            ]
+          },
+          {
+            "cells": [
+              "`<div class=\"footer-note\">` wrapped around a summary line",
+              "Leftover markup — the div pair and the class attribute, reported separately, fix: strip-tags"
+            ]
+          },
+          {
+            "cells": [
+              "The phrases “in today's fast-paced business environment” and “delve into the data”",
+              "AI-flavored phrasing — 2 phrase hits, fix: reword (low confidence)"
+            ]
+          },
+          {
+            "cells": [
+              "Three em-dashes across a paragraph this short",
+              "Em-dash density — reported as a rhythm signal, fix: reword (low confidence)"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "The two mistakes to avoid after a clean",
+          "body": "First, the cleanup strips the invisible characters but keeps the words: “report⇢and” becomes “reportand”, so read the cleaned text and put the missing spaces back. The joiner before a comma needs nothing — “budgets,” keeps its comma, because the comma was always there. Second, the stylistic findings are not errors to delete: they are rewording suggestions marked low confidence, and rewriting them in your own voice is the fix, not another scan. The markup wrapper is the one case the cleanup finishes on its own — the words inside the div are kept, the wrapper is not."
+        }
+      ]
+    },
+    {
       "id": "checker-status",
-      "title": "Checker status: what has been released",
-      "body": "The short answer: no official Claude watermark checker is publicly available. People on r/claude asked who can access the Claude watermark checker, and the answer in the thread was that it has not been released [r/claude discussion](https://www.reddit.com/r/claude/comments/1xkmuxm/so_who_can_access_the_claude_watermark_checker/). The table below records the status of each piece, and this page is where changes land first.",
+      "title": "The current answer on Anthropic's checker",
+      "body": "The current answer: no official Claude watermark checker has been released to the public. The most direct public evidence is an r/claude thread where “so who can access the Claude watermark checker” got the answer that it has not been released [r/claude discussion](https://www.reddit.com/r/claude/comments/1xkmuxm/so_who_can_access_the_claude_watermark_checker/). The table records each piece of that picture with its own check date and source, and this page is where any change to it lands first."
+    },
+    {
+      "id": "how-we-update",
+      "title": "Sourced rows and check dates",
+      "body": "Status rows carry the date they were last checked and the source they came from. A row with no public source is marked as such instead of guessed. When an official checker or artifact format is published, this page changes first and the detector and remover follow if their logic needs to.",
       "table": {
         "caption": "Status of watermark checkers and artifact knowledge",
         "columns": [
@@ -66,33 +144,8 @@
             "recordKey": "site-detection-live",
             "observedAt": "2026-12-28"
           }
-        ],
-        "lastCheckedAt": "2026-12-28"
-      }
-    },
-    {
-      "id": "artifact-families",
-      "title": "The artifact families, and why detection works anyway",
-      "body": "An official checker is not required to find watermarks. The artifacts themselves are visible in the text once you know where to look.",
-      "items": [
-        {
-          "title": "Zero-width characters",
-          "body": "Invisible Unicode code points such as zero-width spaces and joiners can be counted and located in any text, with no cooperation from the writer."
-        },
-        {
-          "title": "Word ordering signatures",
-          "body": "Statistical patterns in word choice and order can be measured from the text alone. This is the same idea behind ai writing detection generally: the signal is in the text."
-        },
-        {
-          "title": "Leftover markup",
-          "body": "Role tags and markup attributes a chat session leaves behind are plain text, so a local scan finds them exactly."
-        }
-      ]
-    },
-    {
-      "id": "how-we-update",
-      "title": "How this page is updated",
-      "body": "Status rows carry the date they were last checked and the source they came from. A row with no public source is marked as such instead of guessed. When an official checker or artifact format is published, this page changes first and the detector and remover follow if their logic needs to.",
+        ]
+      },
       "items": [
         {
           "title": "Sourced rows only",
@@ -104,41 +157,5 @@
         }
       ]
     }
-  ],
-  "faq": [
-    {
-      "question": "Has Anthropic released a Claude watermark checker?",
-      "answer": "Not publicly. As of late December 2026, people asking on r/claude were told it has not been released. This page tracks the status and updates when that changes."
-    },
-    {
-      "question": "Can you detect a watermark without the official tool?",
-      "answer": "Yes, partly. Invisible characters and leftover markup are measured directly from the text, so no official format is needed to find them. Stylistic signals are scored with a confidence level. What no one can do today is match a specific artifact to an official Claude or GPT watermark format."
-    },
-    {
-      "question": "Do GPT and Claude texts carry the same artifacts?",
-      "answer": "Community discussions describe similar artifact families across AI texts, but no official artifact format has been published for either. This site detects the artifact families themselves rather than a brand-specific format."
-    },
-    {
-      "question": "How will I know when the status changes?",
-      "answer": "This page is the single place where checker status lands. Check it, or run a fresh scan on the detector, which always uses the current artifact knowledge."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Watermark Algorithm Updates – Claude Watermark Checker Status",
-        "url": "https://gptwatermarkremover.site/watermark-algorithm-updates/",
-        "author": {
-          "@type": "Organization",
-          "name": "Claude GPT Watermark Detector Remover"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Claude GPT Watermark Detector Remover"
-        }
-      }
-    ]
-  }
+  ]
 }
