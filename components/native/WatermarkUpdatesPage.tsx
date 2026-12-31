@@ -22,11 +22,13 @@ export default function WatermarkUpdatesPage({ content, config }: NativeRoutePro
       <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="wm-tool-hero">
-          <div className="wm-page-head">
+          <div className="wm-hero-head">
             <h1>{content.h1}</h1>
-            <Rich text={content.heroText} className="wm-lede" />
           </div>
           <Workbench mode="detect" strings={s} />
+          <div className="wm-hero-intro">
+            <Rich text={content.heroText} />
+          </div>
         </div>
         {content.sections.map((sec) => (
           <GuideSection key={sec.id} sec={sec} s={s} />
