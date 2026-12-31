@@ -344,9 +344,10 @@ export default function Workbench({
       setCopied(kind);
       window.setTimeout(() => setCopied(null), 1600);
     };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(value).then(done, () => {});
-    } else {
+    // Clipboard writes are refused without user-gesture permission in some
+    // browsers (headless runs, WebKit); fall back to the classic copy path so
+    // the button still answers.
+    const legacyCopy = () => {
       const ta = document.createElement("textarea");
       ta.value = value;
       document.body.appendChild(ta);
@@ -354,6 +355,11 @@ export default function Workbench({
       document.execCommand("copy");
       ta.remove();
       done();
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(value).then(done, legacyCopy);
+    } else {
+      legacyCopy();
     }
   };
 
@@ -467,7 +473,7 @@ export default function Workbench({
         ? s.mechanicalRemainLine
         : s.styleRemainNote;
     return (
-      <div className="wm-cleaned" data-tool-output ref={revealResult}>
+      <div className="wm-cleaned" data-tool-output data-cleaned-text={out} ref={revealResult}>
         <div className="wm-cleaned-head">
           <h3>{kind === "rewrite" ? s.rewriteTitle : s.cleanedTitle}</h3>
           <span className={isClean ? "wm-stamp" : "wm-stamp wm-stamp-not"}>{isClean ? s.verdictClean : s.verdictNotClean}</span>

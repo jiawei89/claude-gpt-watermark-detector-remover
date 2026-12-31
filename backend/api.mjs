@@ -299,6 +299,12 @@ function settleTrialTask(env, request, session, ent, source, outcome, hit) {
 }
 
 async function handleRewrite(request, env, ctx) {
+  // The honest not-connected answer comes first: until the owner adds the key
+  // the cloud lane is off for everyone (free-first launch has no sign-in), so
+  // no visitor is asked to authenticate for a service that cannot run.
+  if (!env.LLM_API_KEY) {
+    return apiError(request, 503, "api_key_missing", "cloud rewrite is not connected yet; the free on-device lane still works", env);
+  }
   if (!env.DB) return apiError(request, 500, "internal_error", "database not bound", env);
   const session = await readSession(env, request);
   if (!session) return apiError(request, 401, "auth_required", undefined, env);
@@ -311,9 +317,6 @@ async function handleRewrite(request, env, ctx) {
   }
   const source = typeof body?.source === "string" ? body.source : "";
   if (!source.trim() || source.length > 50000) return apiError(request, 400, "invalid_input", undefined, env);
-  if (!env.LLM_API_KEY) {
-    return apiError(request, 503, "api_key_missing", "cloud rewrite is not connected yet; the free on-device lane still works", env);
-  }
   const ent = await entitlement(env, session.email);
   if (ent.remaining <= 0) {
     ctx?.waitUntil?.(settleTrialTask(env, request, session, ent, source, "error", true).catch(() => undefined));

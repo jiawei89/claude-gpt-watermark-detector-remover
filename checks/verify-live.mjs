@@ -100,7 +100,7 @@ const rect = (page, sel) =>
     return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height) };
   }, sel);
 
-const SOURCE = '[data-tool-input="source"]';
+const SOURCE = '[data-tool-input="source-text"]';
 const DETECT_STATE = 'div[data-capability="wm-detect"]';
 const CLEAN_STATE = 'div[data-capability="wm-file-clean"]';
 const REM_STATE = 'div[data-capability="wm-remove"]';
@@ -146,7 +146,7 @@ async function desktopHome(page) {
 
   await page.click('button[data-jtbd-action="detect"]');
   const err = await page.locator(".wm-error").first().isVisible().catch(() => false);
-  const focused = await page.evaluate(() => document.activeElement === document.querySelector('[data-tool-input=\'source\']'));
+  const focused = await page.evaluate(() => document.activeElement === document.querySelector('[data-tool-input=\'source-text\']'));
   ok("empty press answers", err && focused, `error visible ${err}, focus moved ${focused}`);
 
   await page.fill(SOURCE, "Board review notes\u200Battached for the audit. The committee will revisit\u200D budgets after sign-off.");
@@ -182,24 +182,24 @@ async function desktopHome(page) {
     await rewriteBtn.click();
     const st = await page.waitForFunction(() => {
       const el = document.querySelector('div[data-capability="deep-rewrite-recheck"]');
-      return el ? el.getAttribute("data-state") : "";
+      return el && ["success","error"].includes(el.getAttribute("data-state"));
     }, { timeout: 60000 }).then(() => page.evaluate(() => document.querySelector('div[data-capability="deep-rewrite-recheck"]')?.getAttribute("data-state"))).catch(() => "");
     ok("rewrite answers honestly", st === "success" || st === "error", `state ${st}`);
   }
 
   await page.click('.wm-quiet-row .wm-linklike, .wm-reset-link, button:has-text("Start over")').catch(() => {});
-  const cleared = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "") === "");
+  const cleared = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source-text\']')?.value || "") === "");
   ok("clear control", cleared, "textarea emptied");
 
-  const summary = page.locator("details summary").first();
+  const summary = page.locator("details.wm-more summary").first();
   if (await summary.count()) {
     await summary.click();
-    const fileInput = page.locator('input[data-tool-input="file"]').first();
+    const fileInput = page.locator('input[data-tool-input="source-file"]').first();
     const fp = path.join(FIXDIR, "plain.txt");
     fs.writeFileSync(fp, "Quarterly summary\u200Bdraft — numbers\u200D pending finance sign-off.");
     await fileInput.setInputFiles(fp);
-    await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").includes("Quarterly summary"), { timeout: 10000 }).catch(() => {});
-    const loaded = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").includes("Quarterly summary"));
+    await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source-text\']')?.value || "").includes("Quarterly summary"), { timeout: 10000 }).catch(() => {});
+    const loaded = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source-text\']')?.value || "").includes("Quarterly summary"));
     const note = await page.locator(".wm-drop-note, .wm-file-note").first().textContent().catch(() => "");
     ok("file picker loads text", loaded, `note: ${(note || "").trim().slice(0, 60)}`);
   }
@@ -215,8 +215,8 @@ async function detectorPage(page, first) {
   const sample = page.locator('[data-shipsite-sample]');
   if (await sample.count()) {
     await sample.click();
-    await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").length > 50, { timeout: 8000 });
-    const text = await page.evaluate(() => document.querySelector('[data-tool-input=\'source\']')?.value || "");
+    await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source-text\']')?.value || "").length > 50, { timeout: 8000 });
+    const text = await page.evaluate(() => document.querySelector('[data-tool-input=\'source-text\']')?.value || "");
     ok("sample loads with artifacts", ZW.test(text), `len ${text.length}`);
   }
 
@@ -232,11 +232,11 @@ async function detectorPage(page, first) {
 
 async function removerPage(page) {
   await gotoRoute(page, "remover/", "remover");
-  const primary = await rect(page, 'button[data-jtbd-action="remove"]');
+  const primary = await rect(page, 'button[data-jtbd-action="clean"]');
   ok("remover first screen", !!primary && primary.bottom <= 900, `remove button bottom ${primary?.bottom}`);
 
   await page.fill(SOURCE, "Status\u200Bupdate shipped\u200D today for the audit board.");
-  await page.click('button[data-jtbd-action="remove"]');
+  await page.click('button[data-jtbd-action="clean"]');
   await waitToolState(page, REM_STATE, "success");
   const stamp = await page.locator(".wm-cleaned .wm-stamp").first().textContent();
   // Regression guard for the live check that failed twice before: the stamp
@@ -312,13 +312,13 @@ async function realFileRun(page) {
   if (!fs.existsSync(pdfPath)) return;
   await gotoRoute(page, "", "real-input home");
   const t0 = Date.now();
-  await page.locator("details summary").first().click();
-  await page.locator('input[data-tool-input="file"]').first().setInputFiles(pdfPath);
-  await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").length > 2000, { timeout: 150000 });
-  const chars = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source\']')?.value || "").length);
+  await page.locator("details.wm-more summary").first().click();
+  await page.locator('input[data-tool-input="source-file"]').first().setInputFiles(pdfPath);
+  await page.waitForFunction(() => (document.querySelector('[data-tool-input=\'source-text\']')?.value || "").length > 2000, { timeout: 150000 });
+  const chars = await page.evaluate(() => (document.querySelector('[data-tool-input=\'source-text\']')?.value || "").length);
   await page.click('button[data-jtbd-action="detect"]');
   await waitToolState(page, DETECT_STATE, "success", 60000);
-  await page.click('button[data-jtbd-action="remove"]');
+  await page.click('button[data-jtbd-action="clean"]');
   await waitToolState(page, CLEAN_STATE, "success", 60000);
   const stamp = await page.locator(".wm-cleaned .wm-stamp").first().textContent();
   const secs = Math.round((Date.now() - t0) / 1000);

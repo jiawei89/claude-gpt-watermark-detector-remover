@@ -38,7 +38,7 @@
     {
       "id": "clean-text-export",
       "title": "Clean text export",
-      "body": "The cleaned text is returned with its findings report and the re-check label. Copy it out or download it as a .txt or .md file, ready to paste wherever the text is going. Uploads work the same way in reverse: drop a file, get the cleaned file back, with the whole job done on your device."
+      "body": "The cleaned text is returned with its findings report and the re-check label. Copy it out or download it as a .txt or .md file, ready to paste wherever the text is going. Uploads work the same way in reverse: drop a file, get the cleaned file back, with the whole job done on your device. Curious where Claude watermark checking stands today? See the latest [watermark checker status](/watermark-algorithm-updates) on our algorithm updates page."
     },
     {
       "id": "when-you-need-more",
