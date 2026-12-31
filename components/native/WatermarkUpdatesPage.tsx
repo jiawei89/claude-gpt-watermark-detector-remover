@@ -3,13 +3,17 @@ import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Rich, Inline } from "./richtext";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import Workbench from "./Workbench";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection, PageTable } from "@/lib/content";
 
-// Watermark Algorithm Updates guide: a content page in the detector family —
-// same header, footer and section components, no tool of its own. The status
-// table leads as data; the artifact families sit beside the abstract
-// reveal-strip figure; the page ends with the action into the detector.
+// Watermark Algorithm Updates: the checker-status page, now carrying the
+// detector itself. One short hint after the H1, then the tool (the same
+// on-device Workbench the detector page uses, mode "detect"), then the
+// sections in reading order: the Q&A, why a local scan finds role tags and
+// markup exactly (with the worked example), the current answer with the
+// status table, and the sourced-rows policy. Status facts are stated once,
+// in "The current answer on Anthropic's checker".
 
 export default function WatermarkUpdatesPage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
@@ -17,26 +21,16 @@ export default function WatermarkUpdatesPage({ content, config }: NativeRoutePro
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <div className="wm-page-head">
-          <h1>{content.h1}</h1>
-          <Rich text={content.heroText} className="wm-lede" />
+        <div className="wm-tool-hero">
+          <div className="wm-page-head">
+            <h1>{content.h1}</h1>
+            <Rich text={content.heroText} className="wm-lede" />
+          </div>
+          <Workbench mode="detect" strings={s} />
         </div>
         {content.sections.map((sec) => (
           <GuideSection key={sec.id} sec={sec} s={s} />
         ))}
-        <section className="wm-sec" aria-labelledby="updates-faq-title">
-          <h2 id="updates-faq-title">{s.faqTitle}</h2>
-          <div className="wm-faq-list">
-            {(content.faq ?? []).map((f) => (
-              <details key={f.question} className="wm-faq-item">
-                <summary>{f.question}</summary>
-                <p className="wm-faq-a">
-                  <Inline text={f.answer} />
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
         <section className="wm-sec">
           <div className="wm-closing wm-closing-solo">
             <div className="wm-closing-actions">
@@ -59,32 +53,37 @@ export default function WatermarkUpdatesPage({ content, config }: NativeRoutePro
 }
 
 function GuideSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode {
-  if (sec.id === "checker-status") {
+  if (sec.id === "checker-questions") {
+    return (
+      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
+        <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
+        <Rich text={sec.body} className="wm-sec-body" />
+        <div className="wm-faq-list">
+          {(sec.items ?? []).map((it) => (
+            <details key={it.title} className="wm-faq-item">
+              <summary>{it.title}</summary>
+              <p className="wm-faq-a">
+                <Inline text={it.body} />
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  if (sec.id === "scan-anatomy") {
     return (
       <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
         <Rich text={sec.body} className="wm-sec-body" />
         {sec.table ? <StatusTable table={sec.table} s={s} /> : null}
-      </section>
-    );
-  }
-  if (sec.id === "artifact-families") {
-    return (
-      <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
-        <div className="wm-sec-split wm-split-82">
-          <div>
-            <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
-            <Rich text={sec.body} className="wm-sec-body" />
-            <ul className="wm-aside-list">
-              {(sec.items ?? []).map((it) => (
-                <li key={it.title}>
-                  <h3>{it.title}</h3>
-                  <Rich text={it.body} />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <RevealStrip s={s} />
+        <div className="wm-item-grid">
+          {(sec.items ?? []).map((it) => (
+            <div key={it.title} className="wm-item">
+              <h3>{it.title}</h3>
+              <Rich text={it.body} />
+            </div>
+          ))}
         </div>
       </section>
     );
@@ -93,6 +92,7 @@ function GuideSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode
     <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
       <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
       <Rich text={sec.body} className="wm-sec-body" />
+      {sec.table ? <StatusTable table={sec.table} s={s} /> : null}
       {(sec.items ?? []).length > 0 ? (
         <div className="wm-item-grid">
           {(sec.items ?? []).map((it) => (
@@ -143,38 +143,5 @@ function StatusTable({ table, s }: { table: PageTable; s: UiStrings }): ReactNod
         </p>
       ) : null}
     </>
-  );
-}
-
-// The abstract reveal strip: neutral word bars, and the magenta slivers
-// marking where invisible characters sit in a line. Drawn in code — it shows
-// the reveal idea, not a result.
-function RevealStrip({ s }: { s: UiStrings }): ReactNode {
-  const bars: Array<{ w: number; mark: boolean }> = [
-    { w: 64, mark: false },
-    { w: 44, mark: true },
-    { w: 78, mark: false },
-    { w: 58, mark: false },
-    { w: 88, mark: false },
-    { w: 40, mark: true },
-    { w: 70, mark: false },
-    { w: 52, mark: false },
-    { w: 82, mark: true },
-    { w: 60, mark: false },
-    { w: 46, mark: false },
-    { w: 74, mark: false },
-  ];
-  return (
-    <figure className="wm-figure wm-figure-strip">
-      <p className="wm-strip" aria-hidden="true">
-        {bars.map((b, i) => (
-          <span key={i} className="wm-strip-slot">
-            {b.mark ? <span className="mark-sliver" /> : null}
-            <span className="wm-strip-bar" style={{ width: b.w }} />
-          </span>
-        ))}
-      </p>
-      <figcaption>{s.revealCaption}</figcaption>
-    </figure>
   );
 }
