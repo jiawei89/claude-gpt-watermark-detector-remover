@@ -51,7 +51,7 @@
         },
         {
           "title": "Read the findings",
-          "body": "The detector scores invisible characters, leftover markup and stylistic signals, and shows each finding's code point, count, position and verdict. A popular r/claude thread describes the trace as \"pretty much just word ordering choices\" ([read the thread](https://www.reddit.com/r/claude/comments/1xkmuxm/so_who_can_access_the_claude_watermark_checker/), seen 25 Dec 2026)."
+          "body": "Every finding carries the detail you need to act on it. A popular r/claude thread describes the trace as \"pretty much just word ordering choices\" ([read the thread](https://www.reddit.com/r/claude/comments/1xkmuxm/so_who_can_access_the_claude_watermark_checker/), seen 25 Dec 2026)."
         },
         {
           "title": "Clean, compare and re-check",

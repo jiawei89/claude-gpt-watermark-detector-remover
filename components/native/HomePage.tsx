@@ -98,17 +98,12 @@ function HomeSection({
     return (
       <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
-        <Rich text={sec.body} className="wm-sec-body" />
-        <ol className="wm-steps">
-          {(sec.steps ?? []).map((st) => (
-            <li key={st.title}>
-              <h3>{st.title}</h3>
-              <Rich text={st.body} />
-            </li>
-          ))}
-        </ol>
-        {sec.table ? (
-          <div className="wm-table-wrap ss-scroll">
+        {/* The trace table sits beside the prose as the section's aside, so
+            the body never runs as a lone left column with an empty half. */}
+        <div className="wm-sec-split">
+          <Rich text={sec.body} className="wm-sec-body" />
+          {sec.table ? (
+            <div className="wm-table-wrap ss-scroll">
             <table className="wm-table">
               {sec.table.caption ? <caption>{sec.table.caption}</caption> : null}
               <thead>
@@ -128,8 +123,17 @@ function HomeSection({
                 ))}
               </tbody>
             </table>
-          </div>
-        ) : null}
+            </div>
+          ) : null}
+        </div>
+        <ol className="wm-steps wm-steps-cards">
+          {(sec.steps ?? []).map((st) => (
+            <li key={st.title}>
+              <h3>{st.title}</h3>
+              <Rich text={st.body} />
+            </li>
+          ))}
+        </ol>
       </section>
     );
   }
@@ -190,41 +194,52 @@ function MarksFigure({ s }: { s: UiStrings }): ReactNode {
   for (const f of d.findings) {
     if (f.kind === "invisible") for (const p of f.positions) inv.add(p);
   }
-  const tokens: ReactNode[] = [];
-  let word: string[] = [];
-  let k = 0;
-  const chars = Array.from(SAMPLE_TEXT);
-  const flush = () => {
-    if (word.length) {
-      tokens.push(
-        <span key={`w${k++}`} className="wm-marks-word">
-          {word.join("")}
-        </span>,
-      );
-      word = [];
+  // The sample's lines render as separate stanzas (one <p> each) so the
+  // figure scans instead of reading as one long block. Positions stay in the
+  // sample's whole-string code-point space: each stanza adds its length plus
+  // the newline back to the running offset.
+  const stanzas: ReactNode[] = [];
+  let offset = 0;
+  SAMPLE_TEXT.split("\n").forEach((line, li) => {
+    const tokens: ReactNode[] = [];
+    let word: string[] = [];
+    let k = 0;
+    const chars = Array.from(line);
+    const flush = () => {
+      if (word.length) {
+        tokens.push(
+          <span key={`w${li}-${k++}`} className="wm-marks-word">
+            {word.join("")}
+          </span>,
+        );
+        word = [];
+      }
+    };
+    for (let i = 0; i < chars.length; i += 1) {
+      if (inv.has(offset + i)) {
+        flush();
+        tokens.push(<span key={`m${li}-${k++}`} className="mark-sliver" />);
+        continue;
+      }
+      const ch = chars[i];
+      if (ch === " ") {
+        flush();
+        tokens.push(" ");
+      } else {
+        word.push(ch);
+      }
     }
-  };
-  for (let i = 0; i < chars.length; i += 1) {
-    if (inv.has(i)) {
-      flush();
-      tokens.push(<span key={`m${k++}`} className="mark-sliver" />);
-      continue;
-    }
-    const ch = chars[i];
-    if (ch === " ") {
-      flush();
-      tokens.push(" ");
-    } else if (ch === "\n") {
-      flush();
-      tokens.push(<span key={`b${k++}`} style={{ display: "block", height: 12 }} />);
-    } else {
-      word.push(ch);
-    }
-  }
-  flush();
+    flush();
+    stanzas.push(
+      <p key={`line-${li}`} className="wm-marks-line" aria-hidden="true">
+        {tokens}
+      </p>,
+    );
+    offset += chars.length + 1;
+  });
   return (
     <figure className="wm-figure">
-      <p className="wm-marks-line" aria-hidden="true">{tokens}</p>
+      {stanzas}
       <figcaption>{s.marksCaption}</figcaption>
     </figure>
   );
