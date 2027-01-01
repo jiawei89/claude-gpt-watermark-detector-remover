@@ -898,3 +898,43 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 
 /* not-ready primary: same hue, quiet fill, until the tool has its input */
 .wm-btn.wm-notready, .wm-btn.wm-notready:hover { opacity: 0.55; }
+
+/* ============ Caption studio (add-captions page) ============ */
+.cap-tool { background: var(--surface); border-radius: var(--radius); padding: 22px 24px; }
+.cap-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.cap-stage canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-control);
+  background: #dfe7ee;
+}
+.cap-stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.cap-time { font-variant-numeric: tabular-nums; color: var(--text-quiet); font-size: 0.9rem; }
+.cap-src { color: var(--text-quiet); font-size: 0.9rem; overflow-wrap: anywhere; }
+.cap-label { display: block; font-family: var(--font-display); font-weight: 700; margin: 16px 0 6px; }
+.cap-textarea {
+  min-height: 190px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+.cap-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.cap-hint { color: var(--text-quiet); font-size: 0.9rem; margin: 8px 0 0; }
+.cap-file { position: relative; overflow: hidden; }
+label.wm-btn { display: inline-block; cursor: pointer; }
+.cap-result {
+  margin-top: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 14px 16px;
+}
+.cap-result p { margin: 0 0 10px; }
+.cap-crosslink { margin: 0 0 14px; }
+@media (max-width: 860px) { .cap-split { grid-template-columns: minmax(0, 1fr); } }

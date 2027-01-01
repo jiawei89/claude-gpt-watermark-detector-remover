@@ -1,0 +1,144 @@
+{
+  "title": "Add Captions to Video Free, No Watermark Online — Caption Tool",
+  "description": "Paste SRT or WebVTT captions, preview them over your video and render a captioned video right in your browser. Free, no watermark, no account — your video never leaves your device.",
+  "h1": "Add Captions to Video Free, No Watermark Online",
+  "heroText": "Paste your captions, watch them appear over your clip, and render a captioned video — all inside this browser tab. No account, no upload and no watermark: the player and the render engine run on your device, so your video never leaves it.",
+  "ctas": [
+    {
+      "label": "Caption your video",
+      "href": "/add-captions-video-free-no-watermark/",
+      "primary": true
+    },
+    {
+      "label": "Check a transcript for watermark artifacts",
+      "href": "/detector/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-add-captions",
+      "title": "How to add captions to a video here",
+      "body": "Four steps, all inside this page. Nothing is uploaded at any point — the preview, the renderer and the download all run on your device.",
+      "steps": [
+        {
+          "title": "Choose your clip",
+          "body": "Press **Choose a video file** and pick any video from your device. It loads straight into the preview — no upload, no queue."
+        },
+        {
+          "title": "Paste or write captions",
+          "body": "Paste the text of an existing SRT or WebVTT file, or write your own cues: one `start --> end` timing line, then the caption text under it."
+        },
+        {
+          "title": "Preview over the picture",
+          "body": "Press play and watch each cue appear over the frame at its own time codes — exactly where the rendered file will draw it."
+        },
+        {
+          "title": "Render and download",
+          "body": "Press **Render captioned video** to burn the captions into a downloadable WebM, or take just the caption file as a tidy .srt."
+        }
+      ]
+    },
+    {
+      "id": "caption-formats",
+      "title": "Caption formats this tool reads",
+      "body": "You paste the captions as text, so no file picker is needed for them — copy the content of a subtitle file straight into the box.",
+      "table": {
+        "caption": "Accepted caption input formats",
+        "columns": ["Format", "Read here?", "Where it usually comes from"],
+        "rows": [
+          { "cells": ["SRT (.srt)", "Yes — paste its text", "Most video editors, players and subtitle tools"] },
+          { "cells": ["WebVTT (.vtt)", "Yes — paste its text", "Web players and caption editors"] },
+          { "cells": ["Hand-written cues", "Yes — type them in", "Your own script or transcript"] }
+        ]
+      }
+    },
+    {
+      "id": "private-no-watermark",
+      "title": "Free, watermark-free and private by design",
+      "body": "Everything on this page runs in your browser tab: the preview, the caption renderer and the video export use your device's own engine. That is also why the output carries no watermark — the file never passes through a server that could stamp it.",
+      "items": [
+        {
+          "title": "No watermark",
+          "body": "The only text the renderer draws is the captions you wrote. No logo, no stamp, no trial tag to crop out later."
+        },
+        {
+          "title": "Runs on your device",
+          "body": "Your video and captions are processed locally. Closing the tab discards them; nothing is stored on a server."
+        },
+        {
+          "title": "No account",
+          "body": "The page works the same signed out. Free use needs no account here."
+        }
+      ]
+    },
+    {
+      "id": "pair-with-text",
+      "title": "Caption clean text",
+      "body": "Captions usually start as a script or transcript. If that text came out of an AI assistant, run it through the [watermark detector](/detector/) first — the [remover](/remover/) cleans flagged artifacts — and caption the video with the clean lines."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this caption tool really free?",
+      "answer": "Yes. Adding captions costs nothing on this page, the output carries no watermark, and no account is needed — the tool runs the same signed out."
+    },
+    {
+      "question": "Does my video get uploaded anywhere?",
+      "answer": "No. The video, the captions and the rendered file all stay on your device; closing the tab discards them."
+    },
+    {
+      "question": "What do I get when I render?",
+      "answer": "A WebM video with your captions burned into the picture — it plays in any modern browser — plus the option to download the captions alone as an .srt file."
+    },
+    {
+      "question": "How long can my video be?",
+      "answer": "The preview handles any length your device can play. Rendering burns captions in real time, so a one-minute clip takes about a minute; for longer videos, caption them in segments."
+    },
+    {
+      "question": "Which caption formats work?",
+      "answer": "SRT and WebVTT both work — paste the file's text. Plain cues written in the same timing format work too."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Add Captions to Video Free, No Watermark Online — Caption Tool",
+        "description": "Paste SRT or WebVTT captions, preview them over your video and render a captioned video right in your browser. Free, no watermark, no account — your video never leaves your device.",
+        "url": "https://gptwatermarkremover.site/add-captions-video-free-no-watermark/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this caption tool really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Adding captions costs nothing on this page, the output carries no watermark, and no account is needed — the tool runs the same signed out." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my video get uploaded anywhere?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The video, the captions and the rendered file all stay on your device; closing the tab discards them." }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I get when I render?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A WebM video with your captions burned into the picture — it plays in any modern browser — plus the option to download the captions alone as an .srt file." }
+          },
+          {
+            "@type": "Question",
+            "name": "How long can my video be?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The preview handles any length your device can play. Rendering burns captions in real time, so a one-minute clip takes about a minute; for longer videos, caption them in segments." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which caption formats work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "SRT and WebVTT both work — paste the file's text. Plain cues written in the same timing format work too." }
+          }
+        ]
+      }
+    ]
+  }
+}

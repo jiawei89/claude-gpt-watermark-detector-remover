@@ -130,6 +130,32 @@
       "lastModified": "2026-12-28"
     },
     {
+      "path": "/add-captions-video-free-no-watermark/",
+      "contentKey": "captions",
+      "title": "Add Captions to Video Free, No Watermark Online — Caption Tool",
+      "description": "Paste SRT or WebVTT captions, preview them over your video and render a captioned video right in your browser. Free, no watermark, no account — your video never leaves your device.",
+      "index": true,
+      "canonical": "/add-captions-video-free-no-watermark/",
+      "navLabel": "Captions",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/add-captions-video-free-no-watermark/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "AI Text Watermark Remover Pricing – Free Detection, Paid Rewrites",
@@ -335,6 +361,10 @@
     {
       "label": "Remover",
       "href": "/remover/"
+    },
+    {
+      "label": "Captions",
+      "href": "/add-captions-video-free-no-watermark/"
     },
     {
       "label": "Updates",
@@ -1260,6 +1290,10 @@
         {
           "label": "Remover",
           "href": "/remover/"
+        },
+        {
+          "label": "Video captions",
+          "href": "/add-captions-video-free-no-watermark/"
         },
         {
           "label": "Algorithm updates",
