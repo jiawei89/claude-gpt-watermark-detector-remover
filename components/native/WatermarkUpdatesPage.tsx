@@ -73,7 +73,7 @@ function GuideSection({ sec, s }: { sec: PageSection; s: UiStrings }): ReactNode
       </section>
     );
   }
-  if (sec.id === "scan-anatomy") {
+  if (sec.id === "artifact-families") {
     return (
       <section id={sec.id} className="wm-sec" aria-labelledby={`sec-${sec.id}`}>
         <h2 id={`sec-${sec.id}`}>{sec.title}</h2>
