@@ -15,6 +15,7 @@ import RefundPage from "./RefundPage";
 import RemoverPage from "./RemoverPage";
 import TermsPage from "./TermsPage";
 import WatermarkUpdatesPage from "./WatermarkUpdatesPage";
+import CaptionsPage from "./CaptionsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/remover/": RemoverPage,
   "/terms/": TermsPage,
   "/watermark-algorithm-updates/": WatermarkUpdatesPage,
+  "/add-captions-video-free-no-watermark/": CaptionsPage,
 };
 

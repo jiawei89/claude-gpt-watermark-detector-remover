@@ -62,6 +62,9 @@ export default function RemoverPage({ route, content, config }: NativeRouteProps
         </section>
         <section className="wm-sec">
           <div className="wm-closing wm-closing-solo">
+            <p className="cap-crosslink">
+              Working with video instead? <a href="/add-captions-video-free-no-watermark/">Add captions to a video — free, no watermark.</a>
+            </p>
             <div className="wm-closing-actions">
               {content.ctas.map((c) => (
                 <a
