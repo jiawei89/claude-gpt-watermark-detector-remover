@@ -15,6 +15,24 @@
       "primary": false
     }
   ],
+  "faq": [
+    {
+      "question": "Why does this page exist before any checker has shipped?",
+      "answer": "Because “no official tool yet” is itself a fact, and it changes. Every row in the status table carries the date it was last checked and, where one exists, a public source, so you can see how old each claim is. When an official checker or artifact format is published, this page is where the change lands first, and the detector and remover follow if their logic needs to."
+    },
+    {
+      "question": "Who can actually open a Claude watermark checker today?",
+      "answer": "Nobody outside the teams building one, as far as public reporting goes. People asking on r/claude were told the checker has not been released, and no vendor has published a format to check against. The row stays marked “unconfirmed” rather than guessed, because a guessed status is worse than an honest gap."
+    },
+    {
+      "question": "What can a scan settle without the official format?",
+      "answer": "Whether the artifacts themselves are present. Invisible Unicode characters have fixed code points, so they are counted and located exactly. Leftover markup is ordinary text in your paste, so it is found exactly too. Stylistic signals — phrasing and rhythm — are reported with low confidence, because they are patterns, not proof."
+    },
+    {
+      "question": "What can no tool honestly promise today?",
+      "answer": "Matching a finding to an official Claude or GPT watermark format. No such format has been published for either, so a definitive “this text is watermarked by Anthropic” verdict claims more than the evidence supports. This site reports artifacts and confidence levels, and leaves the brand-specific claim out."
+    }
+  ],
   "sections": [
     {
       "id": "checker-questions",
@@ -40,7 +58,7 @@
       ]
     },
     {
-      "id": "scan-anatomy",
+      "id": "artifact-families",
       "title": "Role tags and markup: why a local scan finds them exactly",
       "body": "Role tags and markup attributes are what people mean when they say a chat session “leaks its scaffolding”. A line such as `<div class=\"footer-note\">` survives a copy and paste because it is ordinary text, not a hidden channel — so a scan over the paste finds the tag pair and the class attribute at their exact character positions. Invisible characters work the same way: U+200B (zero-width space) and U+200D (zero-width joiner) have fixed code points, so counting them is arithmetic, not guesswork. Both findings come back with high confidence and a deterministic fix.\n\nHere is the worked example, from input to checked output. Load the sample under the tool — the same paragraph this page describes — and run a scan. The input carries three invisible characters, one footer line wrapped in a div, and AI-flavored phrasing. The scan returns a score of 86 out of 100: 6 mechanical hits and 5 stylistic signals, verdict **Watermark signals found**. The table maps each piece of the input to the finding the scan reports.",
       "table": {
@@ -97,7 +115,7 @@
     {
       "id": "how-we-update",
       "title": "Sourced rows and check dates",
-      "body": "Status rows carry the date they were last checked and the source they came from. A row with no public source is marked as such instead of guessed. When an official checker or artifact format is published, this page changes first and the detector and remover follow if their logic needs to.",
+      "body": "Status rows carry the date they were last checked and the source they came from. A row with no public source is marked as such instead of guessed. A date moves only when that source publishes something new, so the table shows a changed picture and not a re-dated old one.",
       "table": {
         "caption": "Status of watermark checkers and artifact knowledge",
         "columns": [

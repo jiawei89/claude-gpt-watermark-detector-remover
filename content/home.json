@@ -61,7 +61,17 @@
           "title": "Export when it is clean",
           "body": "Copy the result or download it as a .txt. If traces remain that on-device rules cannot clear, the label says not yet clean — a paid cloud deep rewrite can rework those, then re-check again (see [plans](/pricing/) and [recent algorithm changes](/watermark-algorithm-updates/))."
         }
-      ]
+      ],
+      "table": {
+        "caption": "One scan, trace by trace",
+        "columns": ["Trace in your text", "What the scan reports", "What cleanup does"],
+        "rows": [
+          { "cells": ["Zero-width space (U+200B) hidden between two words", "Code-point hit with its character position and count", "Strip the character; the words stay and the space reads again"] },
+          { "cells": ["Zero-width joiner (U+200D) tucked before punctuation", "Code-point hit with its character position and count", "Strip the character; the punctuation stays"] },
+          { "cells": ["Leftover markup such as <div class=\"footer-note\">", "Exact text match at its character positions", "Strip-tags; the wrapper goes and the words inside stay"] },
+          { "cells": ["Stock phrases and a dense em-dash rhythm", "Stylistic signals, reported at low confidence", "Reword the phrase yourself, then re-run the scan; the re-check labels the text verified-clean or not yet clean"] }
+        ]
+      }
     },
     {
       "id": "faq",

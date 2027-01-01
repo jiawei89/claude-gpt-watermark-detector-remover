@@ -107,6 +107,29 @@ function HomeSection({
             </li>
           ))}
         </ol>
+        {sec.table ? (
+          <div className="wm-table-wrap ss-scroll">
+            <table className="wm-table">
+              {sec.table.caption ? <caption>{sec.table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  {sec.table.columns.map((col) => (
+                    <th key={col} scope="col">{col}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sec.table.rows.map((row, index) => (
+                  <tr key={index}>
+                    {row.cells.map((cell, i) => (
+                      <td key={i}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
       </section>
     );
   }

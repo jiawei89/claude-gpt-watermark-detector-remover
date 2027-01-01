@@ -43,7 +43,7 @@
     {
       "id": "when-you-need-more",
       "title": "When a device pass is not enough",
-      "body": "Heavy stylistic signatures sometimes survive a local pass. For that case the paid plans sell a cloud rewrite: a stronger cloud model rewrites the text and the on-device detector re-checks the result. Cloud rewrites are sold, never given free. Free detection and cleanup run entirely in your browser; only a paid cloud rewrite sends text to a server. See the plans on the pricing page.",
+      "body": "Heavy stylistic signatures sometimes survive a local pass. For that case the paid plans sell a cloud rewrite: a stronger cloud model rewrites the text and the on-device detector re-checks the result. Cloud rewrites are sold, never given free. Free detection and cleanup run entirely in your browser. See the plans on the pricing page.",
       "items": [
         {
           "title": "Free device pass",
