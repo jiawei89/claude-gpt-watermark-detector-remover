@@ -229,7 +229,7 @@ a:hover { color: var(--accent-ink); }
 }
 .wm-source {
   width: 100%;
-  min-height: 220px;
+  min-height: 260px;
   resize: vertical;
   background: var(--surface);
   color: var(--text);
@@ -700,8 +700,8 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-choose { cursor: pointer; flex: none; white-space: nowrap; }
 /* --- hero + tool card --- */
 .wm-tool-hero { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad); }
-.wm-hero-head { text-align: center; padding: 30px 0 2px; }
-.wm-hero-head h1 { margin: 0 auto; max-width: 26ch; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.55rem); line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; }
+.wm-hero-head { text-align: center; padding: 14px 0 2px; }
+.wm-hero-head h1 { margin: 0 auto; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.55rem); line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; }
 .wm-toolcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; margin-top: 16px; box-shadow: var(--shadow-float); }
 .wm-toolcard-single { max-width: 780px; margin-left: auto; margin-right: auto; }
 .wm-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 22px; align-items: start; }
@@ -743,7 +743,7 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-or-label { margin: 10px 0 0; font-size: 0.85rem; color: var(--text-muted); }
 .wm-source-sm { min-height: 120px; }
 /* --- intro + sections --- */
-.wm-hero-intro { max-width: 800px; margin: 26px auto 0; text-align: center; }
+.wm-hero-intro { max-width: 72ch; margin: 26px auto 0; text-align: center; }
 .wm-hero-intro p { margin: 0 auto; font-size: 1.04rem; line-height: 1.6; color: var(--text-soft); }
 .wm-intro-ctas { display: flex; gap: 14px; justify-content: center; align-items: center; margin-top: 16px; flex-wrap: wrap; }
 .wm-intro-ctas a.wm-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 18px; }
@@ -754,7 +754,7 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-page-head { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad); min-inline-size: 0; inline-size: 100%; }
 .wm-sec { max-width: var(--max-w); margin: 0 auto; padding: 52px var(--pad) 0; min-inline-size: 0; inline-size: 100%; }
 .wm-sec h2 { margin: 0 0 12px; font-size: 1.55rem; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
-.wm-sec-body { max-width: 72ch; color: var(--text-soft); line-height: 1.6; }
+.wm-sec-body { max-width: 68ch; color: var(--text-soft); line-height: 1.6; }
 .wm-sec-body p { margin: 0 0 10px; }
 .wm-sec-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; align-items: start; }
 .wm-item-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; }
@@ -772,11 +772,22 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
 .wm-steps h3 { margin: 0 0 4px; font-size: 1.02rem; }
 .wm-steps p { margin: 0; color: var(--text-soft); font-size: 0.95rem; line-height: 1.55; }
+/* A full-width step list reads as a wall of long items; on desktop it sits
+   as a 2-up card grid so each numbered step scans at a glance. Narrow
+   splits and phones keep the single numbered column. */
+@media (min-width: 921px) {
+  .wm-steps-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: none; }
+  .wm-steps-cards li { background: var(--surface); border-radius: 12px; padding: 16px 18px 16px 60px; }
+  .wm-steps-cards li::before { left: 16px; top: 14px; }
+}
 .wm-figure { margin: 0; }
 .wm-figure .wm-marks-line { margin: 0; font-weight: 600; line-height: 1.9; letter-spacing: 0.01em; font-size: 1.02rem; }
+/* Each sample line is its own stanza, so the figure scans as three short
+   blocks instead of one long run. */
+.wm-figure .wm-marks-line + .wm-marks-line { margin-top: 14px; }
 .wm-marks-word { background: var(--surface-alt); border-radius: 7px; padding: 2px 9px; margin: 0 3px; white-space: nowrap; display: inline-block; }
 .wm-figure figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
-.wm-closing { background: var(--surface); border-radius: var(--radius-lg); padding: 26px 28px; max-width: 820px; }
+.wm-closing { background: var(--surface); border-radius: var(--radius-lg); padding: 26px 28px; max-width: 80ch; }
 .wm-closing h2 { font-size: 1.5rem; }
 .wm-closing-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
 /* Inside a .wm-closing card a leading .wm-btn hangs back so its label text
@@ -788,7 +799,7 @@ a.wm-primary { display: inline-block; text-decoration: none; }
    it, so the row keeps the card's own padding rhythm instead of the 16px
    margin a heading pair would want. */
 .wm-closing-solo .wm-closing-actions { margin-top: 0; }
-.wm-faq-list { margin: 18px 0 0; display: grid; gap: 10px; max-width: 820px; }
+.wm-faq-list { margin: 18px 0 0; display: grid; gap: 10px; max-width: 72ch; }
 .wm-faq-item { background: var(--surface); border-radius: 12px; }
 .wm-faq-item summary { cursor: pointer; padding: 15px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
 .wm-faq-item summary::-webkit-details-marker { display: none; }
@@ -796,6 +807,9 @@ a.wm-primary { display: inline-block; text-decoration: none; }
 .wm-faq-item[open] summary::after { content: "\2013"; }
 .wm-faq-item .wm-faq-a { margin: 0; padding: 0 18px 16px; color: var(--text-soft); line-height: 1.6; }
 .wm-table-wrap { margin-top: 18px; }
+/* When the trace table serves as a section's aside (beside the prose), it
+   leads at the split's top edge like the figure aside does. */
+.wm-sec-split .wm-table-wrap { margin-top: 0; }
 .wm-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--surface); }
 .wm-table caption { text-align: left; font-weight: 600; padding: 0 0 10px; }
 .wm-table th, .wm-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
