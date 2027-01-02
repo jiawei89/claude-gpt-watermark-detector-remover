@@ -121,6 +121,10 @@
         {
           "title": "Next step",
           "body": "Run your sample through the [watermark detector](/detector/) now, and if it flags hidden characters, [clean and re-check](/remover/) until the report is clear."
+        },
+        {
+          "title": "Related free tool",
+          "body": "Working with video too? The site also offers a free tool to [add captions to a video without a watermark](/add-captions-video-free-no-watermark/), right in your browser."
         }
       ]
     }
